@@ -492,6 +492,53 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
 .applink span{font-weight:500}.applink{color:var(--ink2)}
 .login form p b{font-weight:700;letter-spacing:.04em}
 [data-off]{display:none!important}
+/* ---- CRM ---- */
+.ctags{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.ctag{display:inline-block;font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:99px;background:color-mix(in srgb,var(--acc) 8%,var(--card));border:1px solid var(--line2);color:var(--ink2)}
+.ccount{margin-inline-start:auto;color:var(--mute);font-size:13px}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
+.today{color:var(--amber);font-weight:600}
+.cpdrawer header .btn{min-height:36px}
+.cpstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0 4px}
+.cpstats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.cpstats small{display:block;color:var(--mute);font-size:12px}.cpstats b{font-size:16px}
+.logadd{display:grid;grid-template-columns:130px 1fr auto;gap:8px;align-items:start}.logadd select,.logadd textarea{margin:0}.logadd button{min-height:44px}
+.cplog{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.cplog li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.cplog li.nopay{background:none;border:0;padding:0}
+.cplog p{margin:4px 0;white-space:pre-wrap}.cplog small{color:var(--mute);font-size:12px}
+.lk{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.lk-call{color:var(--blue)}.lk-whatsapp{color:var(--green)}.lk-visit{color:#c2693c}.lk-complaint{color:var(--red)}
+.litems{display:grid;gap:6px}
+.litem{display:flex;align-items:center;gap:10px;justify-content:flex-start;text-align:start;min-height:44px;padding:6px 12px;border-radius:12px;background:var(--card);font-size:14px;flex-wrap:wrap}
+.litem .grow{flex:1;color:var(--ink2);min-width:120px}.litem span{color:var(--ink2)}
+.stg{font-size:12px;font-weight:600;padding:2px 10px;border-radius:99px;color:var(--c);border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.pipe .col h3{border-top:3px solid var(--c);padding-top:8px}
+.colval{margin:-4px 0 2px;font-size:13px;font-weight:600;color:var(--ink2)}
+.lostcol{opacity:.8}
+.ltools{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}.ltools input{flex:1 1 240px;width:auto;margin:0}.ltools select{width:auto;margin:0}
+#lKpis,#fuKpis{margin-bottom:6px}
+.fubox{margin-top:18px;padding:14px;border:1px dashed var(--line2);border-radius:12px}
+.fubox .lbl3{margin-top:0}
+.hist{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:4px;font-size:13px}.hist small{color:var(--mute);margin-inline-start:8px}
+.fulist{padding:4px 0;margin-bottom:16px}
+.fu{display:grid;grid-template-columns:auto 1fr auto auto;gap:12px;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line)}
+.fu:last-child{border-bottom:0}
+.fucheck{width:30px;height:30px;min-height:30px;padding:0;border-radius:50%;border:2px solid var(--line2);background:var(--card);color:var(--onacc);font-size:15px;font-weight:700}
+.fu.done .fucheck{background:var(--green);border-color:var(--green)}
+.fu.done .fumain b{text-decoration:line-through;color:var(--mute)}
+.fumain b{display:block;font-weight:600}.fumain small{display:block;color:var(--mute);font-size:12.5px;margin-top:2px}
+.fk{font-weight:600;color:var(--ink2)}
+.fuwhen{font-size:13px;white-space:nowrap;color:var(--ink2)}
+.fuacts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.fuacts .sm,.fuacts .btn{min-height:36px;padding:0 10px;font-size:13px}
+.fuacts .btn .ic{width:16px;height:16px}
+.fudone summary{cursor:pointer;color:var(--mute);font-size:14px;margin:10px 0;min-height:36px;display:flex;align-items:center}
+#cpFus .fu{padding:8px 0}
+@media(max-width:760px){
+  .fu{grid-template-columns:auto 1fr;row-gap:6px}.fuwhen{grid-column:2}.fuacts{grid-column:1/-1;justify-content:flex-start}
+  .logadd{grid-template-columns:1fr}
+}
+.board.pipe{grid-auto-columns:minmax(150px,1fr)}
+@media(max-width:1100px){.board.pipe{grid-auto-columns:minmax(240px,80vw)}}
+.lk-call{color:#285a8c}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -502,7 +549,7 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
   <form id="loginForm" novalidate>
     <img class="logo" alt="awraaq">
     <p data-app="crm" data-off aria-hidden="true">Sign in to the orders system with the account Awraaq gave you.</p>
-    <p data-app="erp"><b>ERP</b> · Finance and management, for owners and admins.</p>
+    <p data-app="erp"><b>ERP</b> · Operations, finance and management.</p>
     <label>Email<input id="lEmail" type="email" autocomplete="username"></label>
     <label>Password<input id="lPass" type="password" autocomplete="current-password"></label>
     <button class="pri" id="lBtn" type="submit">Sign in</button>
@@ -517,18 +564,21 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
   <aside class="side" id="side">
     <div class="side-head"><img class="logo" alt="awraaq"></div>
     <nav id="tabs" aria-label="Main">
-      <div class="navlabel first" data-app="crm" data-off aria-hidden="true">Take orders</div>
+      <div class="navlabel first" data-app="crm" data-off aria-hidden="true">Sell</div>
       <a href="#walkin" data-v="walkin" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/></svg><span>Walk-in sale</span></a>
       <a href="#take" data-v="take" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Online order</span></a>
       <a href="#requests" data-v="requests" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Requests</span><em id="navReq"></em></a>
-      <div class="navlabel" data-app="crm" data-off aria-hidden="true">Track orders</div>
-      <a href="#orders" data-v="orders" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span><em id="navOpen"></em></a>
-      <a href="#board" data-v="board" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></svg><span>Board</span></a>
-      <a href="#deliveries" data-v="deliveries" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Deliveries</span><em id="navDel"></em></a>
+      <div class="navlabel" data-app="crm" data-off aria-hidden="true">Customers</div>
       <a href="#customers" data-v="customers" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Customers</span></a>
-      <div class="navlabel adm" data-app="crm" data-off aria-hidden="true">Back office</div>
-      <a href="https://erp.awraaq.ae/" class="adm applink" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Open ERP ↗</span></a>
-      <div class="navlabel first" data-app="erp">Money</div>
+      <a href="#leads" data-v="leads" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span>Pipeline</span></a>
+      <a href="#followups" data-v="followups" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Follow-ups</span><em id="navFu"></em></a>
+      <div class="navlabel" data-app="crm" data-off aria-hidden="true">Back office</div>
+      <a href="https://erp.awraaq.ae/" class="applink" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Open ERP ↗</span></a>
+      <div class="navlabel first" data-app="erp">Operations</div>
+      <a href="#orders" data-v="orders" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span><em id="navOpen"></em></a>
+      <a href="#board" data-v="board" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></svg><span>Production</span></a>
+      <a href="#deliveries" data-v="deliveries" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Deliveries</span><em id="navDel"></em></a>
+      <div class="navlabel adm" data-app="erp">Money</div>
       <a href="#reports" data-v="reports" class="adm" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Reports</span></a>
       <a href="#collect" data-v="collect" class="adm" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>To collect</span><em id="navCol"></em></a>
       <a href="#expenses" data-v="expenses" class="adm" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Expenses</span></a>
@@ -550,12 +600,12 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
   <nav class="bnav" aria-label="Main">
     <a href="#walkin" data-v="walkin" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/></svg><span>Walk-in</span></a>
     <a href="#take" data-v="take" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Online</span></a>
-    <a href="#requests" data-v="requests" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Requests</span><i class="dot" id="bReq" hidden data-dyn></i></a>
-    <a href="#orders" data-v="orders" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span></a>
-    <a href="#reports" data-v="reports" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Reports</span></a>
-    <a href="#collect" data-v="collect" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>Collect</span></a>
-    <a href="#expenses" data-v="expenses" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Expenses</span></a>
-    <a href="#approvals" data-v="approvals" class="own" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span>Deletes</span></a>
+    <a href="#leads" data-v="leads" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span>Pipeline</span></a>
+    <a href="#followups" data-v="followups" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Follow-ups</span><i class="dot" id="bFu" hidden data-dyn></i></a>
+    <a href="#orders" data-v="orders" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span></a>
+    <a href="#board" data-v="board" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></svg><span>Production</span></a>
+    <a href="#deliveries" data-v="deliveries" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Deliveries</span></a>
+    <a href="#reports" data-v="reports" class="adm" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Reports</span></a>
     <button type="button" id="moreBtn" aria-controls="side" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></button>
   </nav>
   <div class="content">
@@ -776,8 +826,23 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
 
   <!-- CUSTOMERS -->
   <section id="v-customers" hidden>
-    <div class="panel"><div class="tools"><input type="search" id="cq" placeholder="Search customers" aria-label="Search customers"></div>
+    <div class="panel"><div class="tools"><input type="search" id="cq" placeholder="Search name, phone, company or tag" aria-label="Search customers"><select id="cTag" aria-label="Tag" data-dyn></select><span class="ccount" id="cCount" data-dyn></span></div>
     <div class="tbl" id="custWrap" data-dyn></div></div>
+  </section>
+
+  <!-- PIPELINE -->
+  <section id="v-leads" hidden>
+    <div class="kpis" id="lKpis" data-dyn></div>
+    <div class="tools ltools"><input type="search" id="lq" placeholder="Search leads" aria-label="Search leads"><select id="lWho" aria-label="Assigned to" data-dyn></select></div>
+    <p class="hint">A lead is someone interested who hasn't ordered yet. Drag a card or press the arrow to move it on. Won and Lost show the last 30 days.</p>
+    <div class="board pipe" id="lpipe" data-dyn></div>
+  </section>
+
+  <!-- FOLLOW-UPS -->
+  <section id="v-followups" hidden>
+    <div class="kpis" id="fuKpis" data-dyn></div>
+    <div class="tools ltools"><select id="fuWho" aria-label="Assigned to" data-dyn></select></div>
+    <div id="fuList" data-dyn></div>
   </section>
 
   <!-- EXPENSES -->
@@ -1057,6 +1122,82 @@ button.big2{min-height:50px;padding:0 26px;font-size:16px}
 
 <div id="printArea"><img id="printImg" alt=""></div>
 <div id="printSheet" data-dyn></div>
+<!-- customer profile -->
+<div class="ov" id="cpov" hidden>
+ <div class="drawer cpdrawer" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
+  <header><h2 id="cpTitle" dir="auto" data-dyn></h2><a class="btn sm" id="cpWa" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp</span></a><a class="btn sm" id="cpCall">Call</a><button type="button" class="ghost" id="cpClose">Close</button></header>
+  <div class="fbody">
+   <div class="cpstats" id="cpStats" data-dyn></div>
+   <div class="acts tight"><button type="button" class="pri sm" id="cpNewOrder">New order</button><button type="button" class="sm" id="cpNewLead">New lead</button><button type="button" class="sm" id="cpNewFu">New follow-up</button></div>
+   <fieldset><legend>Notes and contact log</legend>
+    <div class="logadd"><select id="cpLogKind" aria-label="Type"><option value="Note">Note</option><option value="Call">Call</option><option value="WhatsApp">WhatsApp</option><option value="Visit">Visit</option><option value="Complaint">Complaint</option></select><textarea id="cpLogTxt" rows="2" dir="auto" placeholder="What happened? e.g. called about the National Day order, wants gold ribbon" aria-label="Note"></textarea><button type="button" id="cpLogAdd">Add</button></div>
+    <ul class="cplog" id="cpLog" data-dyn></ul>
+   </fieldset>
+   <fieldset><legend>Follow-ups</legend><div id="cpFus" data-dyn></div></fieldset>
+   <fieldset><legend>Leads</legend><div class="litems" id="cpLeads" data-dyn></div></fieldset>
+   <fieldset><legend>Orders</legend><div class="litems" id="cpOrders" data-dyn></div></fieldset>
+   <fieldset><legend>Details</legend>
+    <div class="g3">
+     <label>Name *<input id="cp_name" dir="auto"></label>
+     <label>Phone / WhatsApp *<input id="cp_phone" type="tel" inputmode="tel" dir="ltr"></label>
+     <label>Email<input id="cp_email" type="email"></label>
+     <label>Company<input id="cp_company" dir="auto"></label>
+     <label>Customer type<select id="cp_kind" data-dyn></select></label>
+     <label>Birthday<input id="cp_bday" type="date"></label>
+     <label>Emirate<select id="cp_emirate" data-dyn></select></label>
+     <label>Area<input id="cp_area" dir="auto"></label>
+     <label>Tags<input id="cp_tags" dir="auto" placeholder="e.g. VIP, School, Wholesale"></label>
+    </div>
+    <div class="acts tight"><button type="button" class="pri" id="cpSave">Save details</button><span class="msg" id="cpMsg" role="status" data-dyn></span></div>
+   </fieldset>
+  </div>
+ </div>
+</div>
+<!-- lead -->
+<div class="ov" id="ldov" hidden>
+ <div class="drawer lddrawer" role="dialog" aria-modal="true" aria-labelledby="ldTitle">
+  <header><h2 id="ldTitle" dir="auto" data-dyn></h2><button type="button" class="ghost" id="ldClose">Close</button></header>
+  <div class="fbody">
+   <div class="g3">
+    <label>Phone / WhatsApp *<input id="ld_phone" type="tel" inputmode="tel" dir="ltr" list="phones"></label>
+    <label>Name *<input id="ld_name" dir="auto"></label>
+    <label>Came from<select id="ld_source" data-dyn></select></label>
+    <label class="full">What are they interested in?<input id="ld_interest" dir="auto" placeholder="e.g. 50 printed cups and tags for an engagement"></label>
+    <label>Estimated value (AED)<input id="ld_value" type="number" min="0" step="1" inputmode="decimal"></label>
+    <label>Occasion<select id="ld_occ" data-dyn></select></label>
+    <label>Needed by<input id="ld_need" type="date"></label>
+    <label>Stage<select id="ld_stage" data-dyn></select></label>
+    <label>Assigned to<select id="ld_who" data-dyn></select></label>
+    <label id="ldLostBox">Why was it lost?<select id="ld_lost" data-dyn></select></label>
+    <label class="full">Notes<textarea id="ld_notes" rows="3" dir="auto"></textarea></label>
+   </div>
+   <div class="fubox" id="ldFuBox">
+    <p class="lbl3">Next follow-up</p>
+    <div class="seg quick" id="ldFuQuick"><button type="button" data-d="0">Today</button><button type="button" data-d="1">Tomorrow</button><button type="button" data-d="2">In 2 days</button><button type="button" data-d="7">In a week</button></div>
+    <div class="g2 mt"><label>Date<input id="ld_fu" type="date"></label><label>What to do<input id="ld_fuTitle" dir="auto" placeholder="e.g. send the quote"></label></div>
+   </div>
+   <ul class="hist" id="ldHist" data-dyn></ul>
+   <p class="err" id="ldErr" role="alert" data-dyn></p>
+  </div>
+  <footer><button type="button" class="danger-o" id="ldDel">Delete lead</button><button type="button" id="ldOrderLink">Open the order</button><button type="button" id="ldOrder">Won: make it an order</button><button type="button" class="pri" id="ldSave">Save lead</button></footer>
+ </div>
+</div>
+<!-- follow-up -->
+<div class="ov center" id="fuov" hidden>
+ <div class="rbox dlg" role="dialog" aria-modal="true" aria-labelledby="fuTitle">
+  <header><h2 id="fuTitle" data-dyn></h2><button type="button" class="ghost" id="fuClose">Close</button></header>
+  <div class="dbody">
+   <label>What to do *<input id="fu_title" dir="auto" placeholder="e.g. send the design, remind about payment"></label>
+   <div class="g2 mt"><label>Type<select id="fu_kind" data-dyn></select></label><label>Assigned to<select id="fu_who" data-dyn></select></label></div>
+   <div class="seg quick" id="fuQuick"><button type="button" data-d="0">Today</button><button type="button" data-d="1">Tomorrow</button><button type="button" data-d="3">In 3 days</button><button type="button" data-d="7">In a week</button></div>
+   <label class="mt">When *<input id="fu_due" type="date"></label>
+   <div class="g2 mt"><label>Customer phone<input id="fu_phone" type="tel" inputmode="tel" dir="ltr" list="phones"></label><label>Customer name<input id="fu_name" dir="auto"></label></div>
+   <label class="mt">Note<textarea id="fu_note" rows="2" dir="auto"></textarea></label>
+   <p class="err" id="fuErr" role="alert" data-dyn></p>
+  </div>
+  <footer><button type="button" class="danger-o" id="fuDel">Delete</button><button class="pri" id="fuSave" type="button">Save follow-up</button></footer>
+ </div>
+</div>
 <div class="kpov" id="kpov" hidden>
   <div class="kp" role="dialog" aria-modal="true" aria-labelledby="kpTitle">
     <h3 id="kpTitle" data-dyn></h3>
@@ -1383,7 +1524,116 @@ const AR={
 "Deletes":"الحذف",
 "ERP":"ERP",
 "· Finance and management, for owners and admins.":"· المالية والإدارة، للمالكين والمسؤولين.",
-"The ERP is for owners and admins. Please use the CRM: orders.awraaq.ae":"نظام ERP للمالكين والمسؤولين فقط. استخدم نظام الطلبات: orders.awraaq.ae"
+"The ERP is for owners and admins. Please use the CRM: orders.awraaq.ae":"نظام ERP للمالكين والمسؤولين فقط. استخدم نظام الطلبات: orders.awraaq.ae",
+"Sell":"البيع",
+"Pipeline":"مسار المبيعات",
+"Follow-ups":"المتابعات",
+"Operations":"العمليات",
+"Production":"الإنتاج",
+"· Operations, finance and management.":"· العمليات والمالية والإدارة.",
+"Search name, phone, company or tag":"ابحث بالاسم أو الهاتف أو الشركة أو الوسم",
+"Search leads":"ابحث في العملاء المحتملين",
+"A lead is someone interested who hasn't ordered yet. Drag a card or press the arrow to move it on. Won and Lost show the last 30 days.":"العميل المحتمل هو شخص مهتم لم يطلب بعد. اسحب البطاقة أو اضغط السهم لنقلها. الفائزة والخاسرة تظهر لآخر 30 يوماً.",
+"Notes and contact log":"الملاحظات وسجل التواصل",
+"Note":"ملاحظة",
+"Call":"اتصال",
+"Visit":"زيارة",
+"Complaint":"شكوى",
+"What happened? e.g. called about the National Day order, wants gold ribbon":"ماذا حدث؟ مثلاً اتصل بخصوص طلب اليوم الوطني ويريد شريطاً ذهبياً",
+"Leads":"العملاء المحتملون",
+"Details":"التفاصيل",
+"Area":"المنطقة",
+"Tags":"الوسوم",
+"e.g. VIP, School, Wholesale":"مثلاً VIP، مدرسة، جملة",
+"Save details":"حفظ التفاصيل",
+"New lead":"عميل محتمل جديد",
+"New follow-up":"متابعة جديدة",
+"What are they interested in?":"ما الذي يهتم به؟",
+"e.g. 50 printed cups and tags for an engagement":"مثلاً 50 كوباً مطبوعاً وتاقات لحفل خطوبة",
+"Estimated value (AED)":"القيمة المتوقعة (درهم)",
+"Needed by":"مطلوب قبل",
+"Why was it lost?":"لماذا خسرناه؟",
+"Next follow-up":"المتابعة القادمة",
+"In 2 days":"بعد يومين",
+"What to do":"ما المطلوب",
+"e.g. send the quote":"مثلاً إرسال عرض السعر",
+"Delete lead":"حذف العميل المحتمل",
+"Open the order":"فتح الطلب",
+"Won: make it an order":"تم الفوز: حوّله إلى طلب",
+"Save lead":"حفظ العميل المحتمل",
+"What to do *":"ما المطلوب *",
+"e.g. send the design, remind about payment":"مثلاً إرسال التصميم، التذكير بالدفع",
+"Type":"النوع",
+"When *":"متى *",
+"Customer phone":"هاتف العميل",
+"Customer name":"اسم العميل",
+"Save follow-up":"حفظ المتابعة",
+"Overdue · {d}":"متأخر · {d}",
+"All tags":"كل الوسوم",
+"{n} customers":"{n} عملاء",
+"Customers appear here from their orders, matched by phone number. You can also add one with \"Add customer\".":"يظهر العملاء هنا من طلباتهم حسب رقم الهاتف. يمكنك أيضاً إضافة عميل عبر \"إضافة عميل\".",
+"Next follow-up ":"المتابعة القادمة",
+"{n} open leads":"{n} فرص مفتوحة",
+"New customer":"عميل جديد",
+"Customer since":"عميل منذ",
+"No notes yet. Log calls, WhatsApp chats and visits here so everyone knows the story.":"لا توجد ملاحظات بعد. سجّل المكالمات ومحادثات واتساب والزيارات هنا ليعرف الجميع القصة.",
+"No follow-ups.":"لا توجد متابعات.",
+"Lead":"عميل محتمل",
+"No leads.":"لا يوجد عملاء محتملون.",
+"No orders yet.":"لا توجد طلبات بعد.",
+"Please add the name and phone.":"يرجى إضافة الاسم والهاتف.",
+"Check the phone number.":"تحقق من رقم الهاتف.",
+"Saved.":"تم الحفظ.",
+"Customer saved":"تم حفظ العميل",
+"Everyone":"الجميع",
+"Open leads":"فرص مفتوحة",
+"Pipeline value":"قيمة المسار",
+"Won this month":"تم الفوز هذا الشهر",
+"Win rate this month":"نسبة الفوز هذا الشهر",
+"Follow up":"متابعة",
+"Moved to {s}":"نُقل إلى {s}",
+"Follow up on the quote":"متابعة عرض السعر",
+"Follow up: {x}":"متابعة: {x}",
+"Lead closed":"أُغلق العميل المحتمل",
+"Lead saved":"تم حفظ العميل المحتمل",
+"Turning a lead into an order. Add the items and prices, then save. The lead is marked Won automatically.":"تحويل عميل محتمل إلى طلب. أضف الأصناف والأسعار ثم احفظ. يُعلَّم العميل المحتمل كفائز تلقائياً.",
+"Lead deleted":"تم حذف العميل المحتمل",
+"Mark as not done":"إلغاء الإنجاز",
+"Mark as done":"تم الإنجاز",
+"Done by {x}":"أنجزه {x}",
+"+1 day":"+ يوم",
+"Only mine":"الخاصة بي فقط",
+"Later":"لاحقاً",
+"Done this week":"أُنجز هذا الأسبوع",
+"All caught up":"لا شيء متأخر",
+"No follow-ups waiting. Add one with \"New follow-up\", or set a follow-up date on a lead.":"لا توجد متابعات. أضف واحدة عبر \"متابعة جديدة\" أو حدد تاريخ متابعة لعميل محتمل.",
+"Done in the last 7 days ({n})":"أُنجز في آخر 7 أيام ({n})",
+"Done ✓":"تم ✓",
+"Moved to {d}":"نُقل إلى {d}",
+"Edit follow-up":"تعديل المتابعة",
+"Please add what to do and when.":"يرجى إضافة المطلوب وموعده.",
+"Follow-up saved":"تم حفظ المتابعة",
+"Follow-up deleted":"تم حذف المتابعة",
+"Reply with a quote":"الرد بعرض سعر",
+"Lead created from the order link":"أُنشئ من رابط الطلب",
+"Saved as a lead":"تم الحفظ كعميل محتمل",
+"Save as lead":"حفظ كعميل محتمل",
+"Contacted":"تم التواصل",
+"Negotiating":"تفاوض",
+"Won":"فائز",
+"Lost":"خسارة",
+"Price":"السعر",
+"Timing / date":"التوقيت / الموعد",
+"Went to another shop":"ذهب لمحل آخر",
+"No reply":"لا رد",
+"Changed their mind":"غيّر رأيه",
+"Send quote":"إرسال عرض سعر",
+"Check design":"مراجعة التصميم",
+"Add customer":"إضافة عميل",
+"People interested who have not ordered yet":"أشخاص مهتمون لم يطلبوا بعد",
+"Calls, messages and reminders, so no customer is forgotten":"مكالمات ورسائل وتذكيرات حتى لا يُنسى أي عميل",
+"Your customer list, with notes, tags and history":"قائمة عملائك مع الملاحظات والوسوم والسجل",
+"Tag":"الوسم"
 };
 
 let LANG=(()=>{try{return localStorage.getItem('awraaq-lang')==='ar'?'ar':'en'}catch{return 'en'}})();
@@ -1499,12 +1749,11 @@ $('outBtn').addEventListener('click',()=>endShiftAndSignOut());
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(LANG==='ar'?'en':'ar')));
 
 onAuthStateChanged(auth,async u=>{
-  unsubs.forEach(f=>f());unsubs=[];orders=[];shifts=[];deletedLog=[];myShift=null;expenses=[];staff=[];requests=[];T=null;tReq=null;W=null;me=null;['ov','rov','waov','payov'].forEach(id=>$(id).hidden=true);
+  unsubs.forEach(f=>f());unsubs=[];orders=[];shifts=[];deletedLog=[];custDocs=new Map();leads=[];followups=[];myShift=null;expenses=[];staff=[];requests=[];T=null;tReq=null;W=null;me=null;['ov','rov','waov','payov'].forEach(id=>$(id).hidden=true);
   if(!u){$('appView').hidden=true;$('loginView').hidden=false;return}
   const email=(u.email||'').toLowerCase(),owner=OWNER_EMAILS.includes(email);
   let s=null;try{const d=await getDoc(doc(db,'staff',u.uid));if(d.exists())s=d.data()}catch{}
   if(!owner&&!(s&&s.active)){await signOut(auth);$('lErr').textContent=t('This account does not have access. Ask the Awraaq admin.');return}
-  if(APP==='erp'&&!owner&&!(s.role==='admin'||s.role==='owner')){await signOut(auth);$('lErr').textContent=t('The ERP is for owners and admins. Please use the CRM: orders.awraaq.ae');return}
   const roleOwner=!!(s&&s.active&&s.role==='owner');me={uid:u.uid,email,owner:owner||roleOwner,superOwner:owner,name:s?.name||'Owner',role:owner||roleOwner?'owner':(s.role||'staff')};
   $('whoName').textContent=me.name;
   $('avatar').textContent=(me.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
@@ -1520,6 +1769,9 @@ function start(){
   unsubs.push(onSnapshot(collection(db,'orders'),s=>{note.hidden=true;orders=s.docs.map(d=>({...d.data(),id:d.id}));render()},
     e=>{note.hidden=false;note.textContent=t('Orders could not be loaded:')+' '+failMsg(e)}));
   unsubs.push(onSnapshot(doc(db,'config','main'),s=>{if(s.exists()){const d=s.data();cfg={types:d.types?.length?d.types:cfg.types,cats:d.cats?.length?d.cats:cfg.cats,occasions:d.occasions?.length?d.occasions:cfg.occasions,prefix:d.prefix||'AWR',vat:d.vat!==false,biz:{...DEF_BIZ,...(d.biz||{})},wa:{...DEF_WA,...(d.wa||{})},fees:d.fees||{},seasonOn:Array.isArray(d.seasonOn)?d.seasonOn:[]}}showCfg();fillStaticSelects();if(T&&view==='take')tTiles();if(W&&view==='walkin')wTiles();render();syncPublic()},()=>{}));
+  if(APP==='crm'){unsubs.push(onSnapshot(collection(db,'customers'),s=>{custDocs=new Map(s.docs.map(d=>[d.id,d.data()]));renderCRM()},()=>{}));
+    unsubs.push(onSnapshot(collection(db,'leads'),s=>{leads=s.docs.map(d=>({...d.data(),id:d.id}));renderCRM()},()=>{}));
+    unsubs.push(onSnapshot(collection(db,'followups'),s=>{followups=s.docs.map(d=>({...d.data(),id:d.id}));renderCRM()},()=>{}))}
   if(APP==='crm')unsubs.push(onSnapshot(collection(db,'requests'),s=>{requests=s.docs.map(d=>({...d.data(),id:d.id}));renderRequests()},()=>{}));
   unsubs.push(onSnapshot(collection(db,'staff'),s=>{staff=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.name).localeCompare(b.name));renderStaff()},()=>{}));
   if(APP==='erp'&&isOwner())unsubs.push(onSnapshot(collection(db,'deletedOrders'),s=>{deletedLog=s.docs.map(d=>({...d.data(),id:d.id}));renderApprovals()},()=>{}));
@@ -1737,19 +1989,7 @@ $('waGo').addEventListener('click',()=>{const o=waFor;if(!o)return;const n=intl(
 document.addEventListener('click',e=>{const b=e.target.closest('[data-wa]');if(b&&!b.closest('#waov')){e.stopPropagation();openWa(b.dataset.wa)}},true);
 
 /* ---------- customers ---------- */
-function renderCustomers(){
-  const map=new Map();
-  for(const o of orders){const k=digits(o.phone)||o.name;const c=map.get(k)||{k,name:o.name,phone:o.phone,company:o.company,kind:o.custType,n:0,spent:0,owed:0,last:'',lastId:''};
-    c.n++;if(o.status!=='Cancelled'){const x=calc(o);c.spent+=x.total;c.owed+=Math.max(0,x.balance)}
-    if(String(o.created)>=c.last){c.last=o.created;c.lastId=o.id;c.name=o.name;c.company=o.company||c.company}map.set(k,c)}
-  const q=$('cq').value.trim().toLowerCase();
-  const list=[...map.values()].filter(c=>!q||[c.name,c.phone,c.company].join(' ').toLowerCase().includes(q)).sort((a,b)=>b.n-a.n||b.spent-a.spent);
-  if(!list.length){$('custWrap').innerHTML=`<div class="empty"><h3>${esc(t('No customers yet'))}</h3><p>${esc(t('Customers appear here from their orders, matched by phone number.'))}</p></div>`;return}
-  const money=isAdmin();
-  $('custWrap').innerHTML=`<table class="stack"><thead><tr><th>${esc(t('Customer'))}</th><th>${esc(t('Phone'))}</th><th class="num">${esc(t('Orders'))}</th>${money?`<th class="num">${esc(t('Total spent'))}</th><th class="num">${esc(t('Owes'))}</th>`:''}<th>${esc(t('Last order'))}</th><th></th></tr></thead><tbody>${list.map(c=>`<tr><td>${esc(c.name)}<small>${esc(c.company||t(c.kind||''))}</small></td><td>${esc(c.phone)}</td><td class="num">${c.n}</td>${money?`<td class="num">${esc(aed(c.spent))}</td><td class="num${c.owed>0?' late':''}">${c.owed>0?esc(aed(c.owed)):'–'}</td>`:''}<td>${esc(fmtD(c.last))}</td><td class="acts2"><button type="button" class="sm" data-repeat="${esc(c.lastId)}">${esc(t('Repeat order'))}</button><button type="button" class="sm" data-cust="${esc(c.k)}">${esc(t('Orders'))}</button></td></tr>`).join('')}</tbody></table>`;
-}
-$('custWrap').addEventListener('click',e=>{const b=e.target.closest('[data-cust]');if(b){phoneF=b.dataset.cust;pipeF='';$('fWhen').value='';$('q').value='';location.hash='#orders'}
-  const r=e.target.closest('[data-repeat]');if(r)repeatOrder(r.dataset.repeat)});
+/* customers: see crm.js */
 
 /* ---------- order form ---------- */
 const F=[['c_name','name'],['c_phone','phone'],['c_email','email'],['c_company','company'],['c_kind','custType'],['c_source','source'],['o_date','created'],['o_due','due'],['o_status','status'],['o_pri','priority'],['o_occ','occasion'],['o_staff','assigned'],['o_art','artwork'],['o_artlink','artLink'],['p_design','designFee','n'],['p_deliv','deliveryFee','n'],['p_disc','discount','n'],['p_vat','vat','b'],['p_status','payStatus'],['p_inv','invoice'],['d_method','fulfil'],['d_status','delivStatus'],['d_emirate','emirate'],['d_date','delivDate'],['d_addr','address'],['o_notes','notes']];
@@ -2240,7 +2480,7 @@ function tFill(){
   tSeg('tSource',TSRC.includes(T.source)?T.source:'');tSeg('tFul',T.fulfil);tSeg('tPayMode',T.payMode);
   $('tDelivBox').hidden=T.fulfil!=='Delivery';tDueSeg();tRet();tItems();tSum();
 }
-function tReset(keepPaste){T=tBlank();tReq=null;$('tReqNote').hidden=true;if(!keepPaste){$('tPaste').value='';$('tFound').textContent=''}$('tErr').textContent='';$('tDone').hidden=true;$('tForm').hidden=false;tFill()}
+function tReset(keepPaste){T=tBlank();tReq=null;tLead=null;$('tReqNote').hidden=true;if(!keepPaste){$('tPaste').value='';$('tFound').textContent=''}$('tErr').textContent='';$('tDone').hidden=true;$('tForm').hidden=false;tFill()}
 function tRet(){
   const d=digits(T.phone);const past=d.length>6?orders.filter(o=>digits(o.phone)===d).sort((a,b)=>String(a.created).localeCompare(String(b.created))):[];
   if(!past.length){$('tRet').hidden=true;return}
@@ -2335,6 +2575,7 @@ async function tSave(){
   $('tSave').disabled=$('tBarSave').disabled=true;
   try{data.no=await nextNo();const id=newId();await write(id,data);
     if(tReq){try{await deleteDoc(doc(db,'requests',tReq))}catch{}}
+    if(tLead)await markLeadWon(id,data.no);
     lastSaved=id;tReset();$('tDone').hidden=false;$('tDoneTxt').textContent=t('{no} saved for {name}',{no:data.no,name:data.name});
     $('tDoneSub').textContent=`${itemsShort(data)} · ${aed(data.total)}${data.balance>0?' · '+t('Owes {x}',{x:aed(data.balance)}):''}`;
     window.scrollTo({top:0});toast(t('Order {no} added',{no:data.no}));T=tBlank();tReq=null}
@@ -2382,7 +2623,7 @@ const reqTime=r=>r.createdAt?.toDate?r.createdAt.toDate():r.createdAt?new Date(r
 function ago(d){if(!d)return'';const m=Math.round((Date.now()-d.getTime())/60000);if(m<1)return t('just now');if(m<60)return t('{n} min ago',{n:m});const h=Math.round(m/60);if(h<24)return t('{n} h ago',{n:h});return fmtD(iso(d))}
 function orderLink(){return new URL('order/',location.href.split('#')[0]).href}
 function renderRequests(){
-  $('navReq').textContent=requests.length||'';$('bReq').textContent=requests.length||'';$('bReq').hidden=!requests.length;
+  $('navReq').textContent=requests.length||'';
   $('rqLink').value=orderLink();
   const list=[...requests].sort((a,b)=>(reqTime(b)?.getTime()||0)-(reqTime(a)?.getTime()||0));
   $('rqList').innerHTML=list.length?list.map(r=>{const its=(r.items||[]).map(i=>`<li><b>${esc(i.qty||1)} × ${esc(t(i.type||'Other'))}</b>${i.desc?` · <span dir="auto">${esc(i.desc)}</span>`:''}</li>`).join('');
@@ -2394,6 +2635,7 @@ function renderRequests(){
       ${r.notes?`<p class="rqnote" dir="auto">${esc(r.notes)}</p>`:''}
       ${r.artLink?`<p><a href="${esc(/^https?:\/\//i.test(r.artLink)?r.artLink:'https://'+r.artLink)}" target="_blank" rel="noopener noreferrer">${esc(t('Design or reference link'))}</a></p>`:''}
       <div class="acts"><button type="button" class="pri" data-rqtake="${esc(r.id)}">${esc(t('Take this order'))}</button>
+      <button type="button" data-rqlead="${esc(r.id)}">${esc(t('Save as lead'))}</button>
       <a class="btn" href="https://wa.me/${esc(intl(r.phone))}" target="_blank" rel="noopener">${ICON.wa}<span>${esc(t('Chat on WhatsApp'))}</span></a>
       <button type="button" class="ghost" data-rqdel="${esc(r.id)}">${esc(t('Delete'))}</button></div></article>`}).join('')
     :`<div class="empty card"><b>${esc(t('No new requests'))}</b><p>${esc(t('When a customer sends an order from your link, it appears here.'))}</p></div>`;
@@ -2618,16 +2860,247 @@ $('drApprove').addEventListener('click',async()=>{const o=orders.find(x=>x.id===
   $('drApprove').dataset.sure='';try{await logAndDelete(o,o.deleteReq.reason,o.deleteReq.by);toast(t('Deleted')+' '+o.no);closeForm()}catch(err){$('fErr').textContent=failMsg(err)}});
 $('drReject').addEventListener('click',async()=>{const o=orders.find(x=>x.id===editing);if(!o)return;try{await patchOrder(o,{deleteReq:null},'Delete request rejected');toast(t('Request rejected. {no} stays.',{no:o.no}));closeForm()}catch(err){$('fErr').textContent=failMsg(err)}});
 
+/* ================= CRM: customers, leads, pipeline, follow-ups ================= */
+let custDocs=new Map(),leads=[],followups=[],cpKey=null,ldEditing=null,fuEditing=null,tLead=null;
+const ckey=ph=>{const d=digits(ph);return d.length>=7?'p'+d.slice(-9):''};
+const STAGES=['New','Contacted','Quote sent','Negotiating','Won','Lost'];
+const OPEN_STAGES=['New','Contacted','Quote sent','Negotiating'];
+const LOST_WHY=['Price','Timing / date','Went to another shop','No reply','Changed their mind','Other'];
+const LOG_KINDS=['Note','Call','WhatsApp','Visit','Complaint'];
+const FU_KINDS=['Call','WhatsApp','Send quote','Payment','Check design','Other'];
+const STCOL={'New':'#285a8c','Contacted':'#6b4aa0','Quote sent':'#c27a00','Negotiating':'#c2693c','Won':'#1f7a4d','Lost':'#8a7f78'};
+const nowIso=()=>new Date().toISOString();
+const by=()=>({by:me.name,byUid:me.uid,at:nowIso()});
+const waLink=(ph,txt)=>'https://wa.me/'+intl(ph)+(txt?'?text='+encodeURIComponent(txt):'');
+const tagHtml=tags=>(tags||[]).map(x=>`<span class="ctag">${esc(x)}</span>`).join('');
+const dueClass=d=>!d?'':d<today()?'late':d===today()?'today':'';
+const fuWhen=d=>!d?'':d<today()?t('Overdue · {d}',{d:fmtD(d)}):d===today()?t('Today'):d===addDays(1)?t('Tomorrow'):fmtD(d);
+
+/* ---------- customers ---------- */
+function customerIndex(){
+  const map=new Map();
+  for(const o of orders){const k=ckey(o.phone)||('n:'+String(o.name||'').toLowerCase());const c=map.get(k)||{k,name:o.name,phone:o.phone,company:o.company,kind:o.custType,n:0,spent:0,owed:0,last:'',first:'9999',ids:[]};
+    c.n++;c.ids.push(o.id);if(o.status!=='Cancelled'){const x=calc(o);c.spent+=x.total;c.owed+=Math.max(0,x.balance)}
+    if(String(o.created)>=c.last){c.last=o.created;c.name=o.name||c.name;c.company=o.company||c.company}if(String(o.created)<c.first)c.first=o.created;map.set(k,c)}
+  for(const[k,d]of custDocs){const c=map.get(k)||{k,name:d.name,phone:d.phone,company:d.company,kind:d.custType,n:0,spent:0,owed:0,last:'',first:'',ids:[]};
+    Object.assign(c,{name:d.name||c.name,company:d.company||c.company,kind:d.custType||c.kind,tags:d.tags||[],doc:d});map.set(k,c)}
+  for(const c of map.values()){c.fu=followups.filter(f=>!f.done&&f.ck===c.k).sort((a,b)=>String(a.due).localeCompare(String(b.due)))[0]||null;c.leadsOpen=leads.filter(l=>l.ck===c.k&&OPEN_STAGES.includes(l.stage)).length}
+  return map;
+}
+function renderCustomers(){
+  if(APP!=='crm')return;
+  const map=customerIndex(),q=$('cq').value.trim().toLowerCase(),tag=$('cTag').value;
+  const allTags=[...new Set([...custDocs.values()].flatMap(d=>d.tags||[]))].sort();
+  $('cTag').innerHTML=`<option value="">${esc(t('All tags'))}</option>`+allTags.map(x=>`<option${x===tag?' selected':''}>${esc(x)}</option>`).join('');
+  const list=[...map.values()].filter(c=>(!q||[c.name,c.phone,c.company,(c.tags||[]).join(' ')].join(' ').toLowerCase().includes(q))&&(!tag||(c.tags||[]).includes(tag))).sort((a,b)=>String(b.last||'').localeCompare(String(a.last||''))||b.n-a.n);
+  $('cCount').textContent=t('{n} customers',{n:list.length});
+  if(!list.length){$('custWrap').innerHTML=`<div class="empty"><h3>${esc(t('No customers yet'))}</h3><p>${esc(t('Customers appear here from their orders, matched by phone number. You can also add one with "Add customer".'))}</p></div>`;return}
+  const money=isAdmin();
+  $('custWrap').innerHTML=`<table class="stack"><thead><tr><th>${esc(t('Customer'))}</th><th>${esc(t('Phone'))}</th><th class="num">${esc(t('Orders'))}</th>${money?`<th class="num">${esc(t('Total spent'))}</th>`:''}<th>${esc(t('Last order'))}</th><th>${esc(t('Next follow-up'))}</th></tr></thead><tbody>${list.slice(0,400).map(c=>`<tr class="click" data-cp="${esc(c.k)}"><td><b dir="auto">${esc(c.name||'—')}</b><small>${esc(c.company||t(c.kind||''))}</small>${c.tags?.length?`<div class="ctags">${tagHtml(c.tags)}</div>`:''}</td><td dir="ltr">${esc(c.phone||'')}</td><td class="num">${c.n}${c.leadsOpen?`<small>${esc(t('{n} open leads',{n:c.leadsOpen}))}</small>`:''}</td>${money?`<td class="num">${esc(aed(c.spent))}${c.owed>0?`<small class="late">${esc(t('Owes {x}',{x:aed(c.owed)}))}</small>`:''}</td>`:''}<td>${c.last?esc(fmtD(c.last)):'—'}</td><td>${c.fu?`<span class="${dueClass(c.fu.due)}">${esc(fuWhen(c.fu.due))}</span><small dir="auto">${esc(c.fu.title)}</small>`:'—'}</td></tr>`).join('')}</tbody></table>`;
+}
+$('custWrap').addEventListener('click',e=>{const r=e.target.closest('[data-cp]');if(r)openCustomer(r.dataset.cp)});
+['cq','cTag'].forEach(id=>$(id).addEventListener('input',renderCustomers));
+
+function openCustomer(k,draft){
+  cpKey=k;const c=customerIndex().get(k)||draft||{k,name:'',phone:'',n:0,spent:0,owed:0,ids:[]};const d=custDocs.get(k)||{};
+  $('cpTitle').textContent=c.name||t('New customer');
+  $('cp_name').value=d.name||c.name||'';$('cp_phone').value=d.phone||c.phone||'';$('cp_phone').readOnly=!!(c.n||custDocs.has(k));
+  $('cp_email').value=d.email||'';$('cp_company').value=d.company||c.company||'';$('cp_kind').innerHTML=opts(KINDS,d.custType||c.kind||'Individual');
+  $('cp_emirate').innerHTML=`<option value="">—</option>`+opts(EMIR,d.emirate||'');$('cp_area').value=d.area||'';$('cp_bday').value=d.birthday||'';
+  $('cp_tags').value=(d.tags||[]).join(', ');$('cpMsg').textContent='';$('cpLogTxt').value='';
+  cpRender();$('cpov').hidden=false;setTimeout(()=>(c.n||custDocs.has(k)?$('cpLogTxt'):$('cp_name')).focus(),50);
+}
+function cpRender(){
+  if(!cpKey||$('cpov').hidden&&!cpKey)return;const k=cpKey,c=customerIndex().get(k)||{n:0,spent:0,owed:0,ids:[]},d=custDocs.get(k)||{};
+  const ph=$('cp_phone').value||c.phone||'';
+  $('cpWa').href=waLink(ph);$('cpCall').href='tel:'+ph.replace(/\s/g,'');$('cpWa').hidden=$('cpCall').hidden=!ph;
+  const money=isAdmin();
+  $('cpStats').innerHTML=[[t('Orders'),c.n],money?[t('Total spent'),aed(c.spent)]:null,money&&c.owed>0?[t('Owes'),aed(c.owed)]:null,[t('Customer since'),c.first&&c.first!=='9999'?fmtD(c.first):'—'],[t('Last order'),c.last?fmtD(c.last):'—']].filter(Boolean).map(([l,v])=>`<div><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join('');
+  const log=[...(d.log||[])].reverse();
+  $('cpLog').innerHTML=log.length?log.map(x=>`<li><span class="lk lk-${esc(String(x.kind||'Note').toLowerCase())}">${esc(t(x.kind||'Note'))}</span><p dir="auto">${esc(x.text)}</p><small>${esc(x.by||'')} · ${esc(fmtD(String(x.at).slice(0,10)))} ${esc(new Date(x.at).toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit',hour12:true}))}</small></li>`).join(''):`<li class="nopay">${esc(t('No notes yet. Log calls, WhatsApp chats and visits here so everyone knows the story.'))}</li>`;
+  const fus=followups.filter(f=>f.ck===k).sort((a,b)=>(a.done-b.done)||String(a.due).localeCompare(String(b.due)));
+  $('cpFus').innerHTML=fus.length?fus.slice(0,12).map(fuRow).join(''):`<p class="nopay">${esc(t('No follow-ups.'))}</p>`;
+  const ls=leads.filter(l=>l.ck===k).sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));
+  $('cpLeads').innerHTML=ls.length?ls.map(l=>`<button type="button" class="litem" data-lead="${esc(l.id)}"><span class="stg" style="--c:${STCOL[l.stage]}">${esc(t(l.stage))}</span><b dir="auto">${esc(l.interest||t('Lead'))}</b>${l.value?`<span>${esc(aed(l.value))}</span>`:''}</button>`).join(''):`<p class="nopay">${esc(t('No leads.'))}</p>`;
+  const os=orders.filter(o=>c.ids?.includes(o.id)).sort((a,b)=>String(b.created).localeCompare(String(a.created)));
+  $('cpOrders').innerHTML=os.length?os.slice(0,30).map(o=>`<button type="button" class="litem" data-ord="${esc(o.id)}"><b>${esc(o.no)}</b><span>${esc(fmtD(o.created))}</span><span class="grow">${esc(itemsShort(o))}</span>${money?`<span>${esc(aed(calc(o).total))}</span>`:''}<span class="badge s-${esc(String(o.status).replace(/\s/g,''))}">${esc(t(o.status))}</span></button>`).join(''):`<p class="nopay">${esc(t('No orders yet.'))}</p>`;
+}
+async function cpSave(silent){
+  const name=$('cp_name').value.trim(),phone=$('cp_phone').value.trim();
+  if(!name||!phone){$('cpMsg').textContent=t('Please add the name and phone.');return false}
+  let k=cpKey;if(!k||k.startsWith('n:')||!custDocs.has(k)&&!customerIndex().get(k)?.n){k=ckey(phone);if(!k){$('cpMsg').textContent=t('Check the phone number.');return false}}
+  const old=custDocs.get(k)||{};
+  const data={...old,name,phone,email:$('cp_email').value.trim(),company:$('cp_company').value.trim(),custType:$('cp_kind').value,emirate:$('cp_emirate').value,area:$('cp_area').value.trim(),birthday:$('cp_bday').value,
+    tags:[...new Set($('cp_tags').value.split(/[,،]/).map(x=>x.trim()).filter(Boolean))].slice(0,12),log:old.log||[],createdBy:old.createdBy||me.name,createdAt:old.createdAt||nowIso(),updatedBy:me.name,updatedAt:nowIso()};
+  try{await setDoc(doc(db,'customers',k),data);custDocs.set(k,data);cpKey=k;$('cp_phone').readOnly=true;$('cpTitle').textContent=name;if(!silent){$('cpMsg').textContent=t('Saved.');toast(t('Customer saved'))}render();cpRender();return true}
+  catch(e){$('cpMsg').textContent=failMsg(e);return false}
+}
+async function cpAddLog(){
+  const text=$('cpLogTxt').value.trim();if(!text){$('cpLogTxt').focus();return}
+  if(!custDocs.has(cpKey)||!ckey($('cp_phone').value)){if(!await cpSave(true))return}
+  const d=custDocs.get(cpKey),entry={kind:$('cpLogKind').value,text:text.slice(0,1000),...by()};
+  const log=[...(d.log||[]),entry].slice(-200);
+  try{await updateDoc(doc(db,'customers',cpKey),{log,updatedAt:nowIso(),updatedBy:me.name});custDocs.set(cpKey,{...d,log});$('cpLogTxt').value='';cpRender();render()}catch(e){$('cpMsg').textContent=failMsg(e)}
+}
+$('cpSave').addEventListener('click',()=>cpSave());
+$('cpLogAdd').addEventListener('click',cpAddLog);
+$('cpLogTxt').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();cpAddLog()}});
+$('cpClose').addEventListener('click',()=>{$('cpov').hidden=true;cpKey=null});
+$('cpov').addEventListener('click',e=>{if(e.target===$('cpov')){$('cpov').hidden=true;cpKey=null}
+  const o=e.target.closest('[data-ord]');if(o){$('cpov').hidden=true;openForm(o.dataset.ord);return}
+  const l=e.target.closest('[data-lead]');if(l){openLead(l.dataset.lead);return}});
+$('cpNewOrder').addEventListener('click',()=>{const ph=$('cp_phone').value,nm=$('cp_name').value;$('cpov').hidden=true;location.hash='#walkin';setTimeout(()=>{if(!W)wReset();$('w_phone').value=ph;$('w_name').value=nm;W.phone=ph;W.name=nm;wRet()},60)});
+$('cpNewLead').addEventListener('click',()=>openLead(null,{name:$('cp_name').value,phone:$('cp_phone').value}));
+$('cpNewFu').addEventListener('click',()=>openFu(null,{name:$('cp_name').value,phone:$('cp_phone').value}));
+
+/* ---------- leads & pipeline ---------- */
+function leadValue(l){return +l.value||0}
+function renderPipeline(){
+  if(APP!=='crm')return;
+  const q=$('lq').value.trim().toLowerCase(),who=$('lWho').value,since=addDays(-30);
+  const names=[...new Set(leads.map(l=>l.assigned).filter(Boolean))].sort();$('lWho').innerHTML=`<option value="">${esc(t('Everyone'))}</option>`+names.map(n=>`<option${n===who?' selected':''}>${esc(n)}</option>`).join('');
+  const list=leads.filter(l=>(!q||[l.name,l.phone,l.interest,l.notes].join(' ').toLowerCase().includes(q))&&(!who||l.assigned===who));
+  const open=list.filter(l=>OPEN_STAGES.includes(l.stage)),mStart=today().slice(0,8)+'01';
+  const wonM=list.filter(l=>l.stage==='Won'&&String(l.closedAt||'').slice(0,10)>=mStart),lostM=list.filter(l=>l.stage==='Lost'&&String(l.closedAt||'').slice(0,10)>=mStart);
+  $('lKpis').innerHTML=[[t('Open leads'),open.length],[t('Pipeline value'),aed0(open.reduce((s,l)=>s+leadValue(l),0))],[t('Won this month'),`${wonM.length} · ${aed0(wonM.reduce((s,l)=>s+leadValue(l),0))}`],[t('Win rate this month'),wonM.length+lostM.length?Math.round(100*wonM.length/(wonM.length+lostM.length))+'%':'—']].map(([l,v])=>`<div class="kpi"><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join('');
+  $('lpipe').innerHTML=STAGES.map((s,i)=>{let ls=list.filter(l=>l.stage===s);if(s==='Won'||s==='Lost')ls=ls.filter(l=>String(l.closedAt||l.updatedAt||'').slice(0,10)>=since);
+    ls.sort((a,b)=>String(a.nextFu||'9').localeCompare(String(b.nextFu||'9')));
+    const val=ls.reduce((a,l)=>a+leadValue(l),0),next=i<3?STAGES[i+1]:null;
+    return `<div class="col${s==='Lost'?' lostcol':''}" data-stage="${esc(s)}" style="--c:${STCOL[s]}"><h3>${esc(t(s))}<em>${ls.length}</em></h3>${val?`<p class="colval">${esc(aed0(val))}</p>`:''}${ls.length?ls.map(l=>`<div class="bcard" draggable="true" data-lid="${esc(l.id)}">
+      <div class="bt"><b dir="auto">${esc(l.name)}</b>${next?`<button type="button" class="ghost" data-lnext="${esc(l.id)}" data-to="${esc(next)}" aria-label="${esc(t('Move to {s}',{s:t(next)}))}" title="${esc(t('Move to {s}',{s:t(next)}))}">${ICON.arrow}</button>`:''}</div>
+      <small dir="auto">${esc(l.interest||'')}</small>${l.value?`<small><b>${esc(aed(l.value))}</b></small>`:''}
+      ${l.nextFu&&OPEN_STAGES.includes(s)?`<small class="${dueClass(l.nextFu)}">${esc(t('Follow up'))}: ${esc(fuWhen(l.nextFu))}</small>`:''}${l.neededBy?`<small>${esc(t('Needed by'))} ${esc(fmtD(l.neededBy))}</small>`:''}
+      ${s==='Lost'&&l.lostWhy?`<small>${esc(t(l.lostWhy))}</small>`:''}${l.assigned?`<small>${esc(l.assigned)}</small>`:''}</div>`).join(''):`<div class="none">${esc(t('Nothing here'))}</div>`}</div>`}).join('');
+}
+let ldrag=null;
+$('lpipe').addEventListener('click',e=>{const n=e.target.closest('[data-lnext]');if(n){moveLead(n.dataset.lnext,n.dataset.to);return}const c=e.target.closest('.bcard');if(c)openLead(c.dataset.lid)});
+$('lpipe').addEventListener('dragstart',e=>{const c=e.target.closest('.bcard');if(!c)return;ldrag=c.dataset.lid;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',ldrag)}catch{}});
+$('lpipe').addEventListener('dragend',e=>{e.target.closest('.bcard')?.classList.remove('dragging');document.querySelectorAll('#lpipe .col.over').forEach(c=>c.classList.remove('over'))});
+$('lpipe').addEventListener('dragover',e=>{const col=e.target.closest('.col');if(!col||!ldrag)return;e.preventDefault();col.classList.add('over')});
+$('lpipe').addEventListener('dragleave',e=>{const col=e.target.closest('.col');if(col&&!col.contains(e.relatedTarget))col.classList.remove('over')});
+$('lpipe').addEventListener('drop',e=>{const col=e.target.closest('.col');if(!col||!ldrag)return;e.preventDefault();col.classList.remove('over');moveLead(ldrag,col.dataset.stage);ldrag=null});
+['lq','lWho'].forEach(id=>$(id).addEventListener('input',renderPipeline));
+async function moveLead(id,stage){const l=leads.find(x=>x.id===id);if(!l||l.stage===stage)return;
+  if(stage==='Won'||stage==='Lost'){openLead(id);setTimeout(()=>{$('ld_stage').value=stage;ldStageUi()},30);return}
+  try{await updateDoc(doc(db,'leads',id),{stage,updatedAt:nowIso(),updatedBy:me.name,history:[...(l.history||[]),stamp(`Moved to ${stage}`)].slice(-60)});toast(t('Moved to {s}',{s:t(stage)}))}catch(e){toast(failMsg(e))}}
+
+function openLead(id,draft){
+  ldEditing=id;const l=id?leads.find(x=>x.id===id):{name:'',phone:'',source:'Instagram',interest:'',value:'',occasion:'',neededBy:'',stage:'New',assigned:me.name,notes:'',...(draft||{})};if(!l)return;
+  $('ldTitle').textContent=id?(l.name||t('Lead')):t('New lead');
+  $('ld_name').value=l.name||'';$('ld_phone').value=l.phone||'';$('ld_source').innerHTML=opts(SOURCES,l.source||'Instagram');$('ld_interest').value=l.interest||'';$('ld_value').value=l.value||'';
+  $('ld_occ').innerHTML=`<option value="">${esc(t('None'))}</option>`+opts(withVal(cfg.occasions,l.occasion),l.occasion||'');$('ld_need').value=l.neededBy||'';
+  $('ld_stage').innerHTML=opts(STAGES,l.stage||'New');$('ld_lost').innerHTML=opts(LOST_WHY,l.lostWhy||'Price');$('ld_who').innerHTML=opts(withVal(staffNames(),l.assigned||me.name),l.assigned||me.name);$('ld_notes').value=l.notes||'';
+  $('ld_fu').value=id?'':addDays(1);$('ld_fuTitle').value='';$('ldErr').textContent='';
+  $('ldHist').innerHTML=id&&l.history?.length?[...l.history].reverse().slice(0,15).map(h=>`<li><b>${esc(h.s)}</b><small>${esc(h.by||'')} · ${esc(fmtD(String(h.t).slice(0,10)))}</small></li>`).join(''):'';
+  $('ldDel').hidden=!(id&&isOwner());$('ldOrder').hidden=!id||!!l.orderId;$('ldOrderLink').hidden=!l.orderId;
+  ldStageUi();$('cpov').hidden=true;$('ldov').hidden=false;setTimeout(()=>(id?$('ld_notes'):$('ld_phone')).focus(),50);
+}
+function ldStageUi(ev){const s=$('ld_stage').value;$('ldLostBox').hidden=s!=='Lost';$('ldFuBox').hidden=!OPEN_STAGES.includes(s);
+  if(ev&&s==='Quote sent'){$('ld_fu').value=addDays(2);if(!$('ld_fuTitle').value)$('ld_fuTitle').value=t('Follow up on the quote')}}
+$('ld_stage').addEventListener('change',()=>ldStageUi(true));
+$('ld_phone').addEventListener('input',e=>{const k=ckey(e.target.value);if(!k||$('ld_name').value)return;const c=customerIndex().get(k);if(c?.name){$('ld_name').value=c.name}});
+$('ldFuQuick').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)$('ld_fu').value=addDays(+b.dataset.d)});
+async function saveLead(){
+  const name=$('ld_name').value.trim(),phone=$('ld_phone').value.trim(),stage=$('ld_stage').value;
+  if(!name||!phone){$('ldErr').textContent=t('Please add the name and phone.');return null}
+  const old=ldEditing?leads.find(x=>x.id===ldEditing):null;
+  const data={name,phone,ck:ckey(phone),source:$('ld_source').value,interest:$('ld_interest').value.trim(),value:$('ld_value').value===''?'':r2($('ld_value').value),occasion:$('ld_occ').value,neededBy:$('ld_need').value,stage,
+    lostWhy:stage==='Lost'?$('ld_lost').value:'',assigned:$('ld_who').value,notes:$('ld_notes').value.trim(),updatedAt:nowIso(),updatedBy:me.name};
+  const hist=[...(old?.history||[])];if(!old)hist.push(stamp('Lead created'));else if(old.stage!==stage)hist.push(stamp(`Moved to ${stage}`));
+  data.history=hist.slice(-60);
+  if((stage==='Won'||stage==='Lost')&&old?.stage!==stage)data.closedAt=nowIso();
+  if(!old){data.createdBy=me.name;data.createdByUid=me.uid;data.createdAt=nowIso()}
+  const fu=$('ld_fu').value,fuT=$('ld_fuTitle').value.trim();
+  if(OPEN_STAGES.includes(stage)&&fu)data.nextFu=fu;else if(!OPEN_STAGES.includes(stage))data.nextFu='';
+  try{const id=ldEditing||newId('leads');await setDoc(doc(db,'leads',id),stripUndef({...(old||{}),...data}));
+    if(OPEN_STAGES.includes(stage)&&fu&&(fu!==old?.nextFu||fuT))await addFollow({title:fuT||t('Follow up: {x}',{x:data.interest||name}),due:fu,kind:'WhatsApp',name,phone,leadId:id,assigned:data.assigned});
+    if(!OPEN_STAGES.includes(stage))for(const f of followups.filter(f=>f.leadId===id&&!f.done))await updateDoc(doc(db,'followups',f.id),{done:true,doneBy:me.name,doneAt:nowIso(),closedNote:t('Lead closed')});
+    ldEditing=id;return id}
+  catch(e){$('ldErr').textContent=failMsg(e);return null}
+}
+const stripUndef=o=>{const x={};for(const k in o)if(o[k]!==undefined&&k!=='id')x[k]=o[k];return x};
+$('ldSave').addEventListener('click',async()=>{const id=await saveLead();if(id){$('ldov').hidden=true;toast(t('Lead saved'))}});
+$('ldClose').addEventListener('click',()=>{$('ldov').hidden=true});
+$('ldov').addEventListener('click',e=>{if(e.target===$('ldov'))$('ldov').hidden=true});
+$('ldOrder').addEventListener('click',async()=>{const id=await saveLead();if(!id)return;const l={...leads.find(x=>x.id===id)||{},name:$('ld_name').value,phone:$('ld_phone').value,interest:$('ld_interest').value,occasion:$('ld_occ').value,neededBy:$('ld_need').value,source:$('ld_source').value,notes:$('ld_notes').value};
+  $('ldov').hidden=true;location.hash='#take';setTimeout(()=>{tReset();T={...T,name:l.name,phone:l.phone,source:SOURCES.includes(l.source)&&l.source!=='Walk-in'?l.source:'Instagram',occasion:l.occasion||'',due:l.neededBy||addDays(3),notes:[l.interest,l.notes].filter(Boolean).join('\n')};tLead=id;tFill();tPhone(l.phone);
+    $('tReqNote').hidden=false;$('tReqNote').textContent=t('Turning a lead into an order. Add the items and prices, then save. The lead is marked Won automatically.');window.scrollTo({top:0})},60)});
+$('ldOrderLink').addEventListener('click',()=>{const l=leads.find(x=>x.id===ldEditing);if(l?.orderId){$('ldov').hidden=true;openForm(l.orderId)}});
+$('ldDel').addEventListener('click',async()=>{const b=$('ldDel');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t('Tap again to delete');setTimeout(()=>{b.dataset.sure='';b.textContent=t('Delete lead')},4000);return}
+  try{await deleteDoc(doc(db,'leads',ldEditing));$('ldov').hidden=true;toast(t('Lead deleted'))}catch(e){$('ldErr').textContent=failMsg(e)}});
+async function markLeadWon(orderId,orderNo){if(!tLead)return;const l=leads.find(x=>x.id===tLead);const id=tLead;tLead=null;
+  try{await updateDoc(doc(db,'leads',id),{stage:'Won',orderId,orderNo,closedAt:nowIso(),nextFu:'',updatedAt:nowIso(),updatedBy:me.name,history:[...(l?.history||[]),stamp(`Won · order ${orderNo}`)].slice(-60)});
+    for(const f of followups.filter(f=>f.leadId===id&&!f.done))await updateDoc(doc(db,'followups',f.id),{done:true,doneBy:me.name,doneAt:nowIso()})}catch{}}
+
+/* ---------- follow-ups ---------- */
+async function addFollow(f){const data={title:String(f.title||'').slice(0,200),due:f.due||today(),kind:f.kind||'WhatsApp',name:f.name||'',phone:f.phone||'',ck:ckey(f.phone||''),leadId:f.leadId||'',orderId:f.orderId||'',assigned:f.assigned||me.name,note:f.note||'',done:false,createdBy:me.name,createdByUid:me.uid,createdAt:nowIso()};
+  await setDoc(doc(db,'followups',newId('followups')),data)}
+function fuRow(f){
+  const ph=f.phone||'';const lead=f.leadId?leads.find(l=>l.id===f.leadId):null;
+  return `<div class="fu${f.done?' done':''}" data-fu="${esc(f.id)}">
+    <button type="button" class="fucheck" data-fudone="${esc(f.id)}" aria-label="${esc(t(f.done?'Mark as not done':'Mark as done'))}" aria-pressed="${f.done?'true':'false'}">${f.done?'✓':''}</button>
+    <div class="fumain"><b dir="auto">${esc(f.title)}</b><small><span class="fk">${esc(t(f.kind))}</span> · <span dir="auto">${esc(f.name||'')}</span>${ph?` · <span dir="ltr">${esc(ph)}</span>`:''}${lead?` · ${esc(t('Lead'))}: ${esc(t(lead.stage))}`:''}${f.assigned?` · ${esc(f.assigned)}`:''}</small>${f.note?`<small dir="auto">${esc(f.note)}</small>`:''}${f.done?`<small>${esc(t('Done by {x}',{x:f.doneBy||''}))}</small>`:''}</div>
+    <div class="fuwhen ${f.done?'':dueClass(f.due)}">${esc(f.done?fmtD(String(f.doneAt||'').slice(0,10)):fuWhen(f.due))}</div>
+    <div class="fuacts">${ph&&!f.done?`<a class="btn sm" href="${esc(waLink(ph))}" target="_blank" rel="noopener" aria-label="WhatsApp">${ICON.wa}</a><a class="btn sm" href="tel:${esc(ph.replace(/\s/g,''))}">${esc(t('Call'))}</a>`:''}${!f.done?`<button type="button" class="sm" data-fusnz="${esc(f.id)}">${esc(t('+1 day'))}</button>`:''}<button type="button" class="ghost sm" data-fuopen="${esc(f.id)}">${esc(t('Open'))}</button></div></div>`;
+}
+function renderFollowups(){
+  const open=followups.filter(f=>!f.done),due=open.filter(f=>f.due<=today()).length;
+  $('navFu').textContent=due||'';$('bFu').textContent=due||'';$('bFu').hidden=!due;
+  if(APP!=='crm'||view!=='followups')return;
+  const who=$('fuWho').value,mine=who==='me';
+  const names=[...new Set(followups.map(f=>f.assigned).filter(Boolean))].sort();$('fuWho').innerHTML=`<option value="">${esc(t('Everyone'))}</option><option value="me"${mine?' selected':''}>${esc(t('Only mine'))}</option>`+names.map(n=>`<option${n===who?' selected':''}>${esc(n)}</option>`).join('');
+  const f0=followups.filter(f=>!who||(mine?f.assigned===me.name:f.assigned===who));
+  const td=today(),tm=addDays(1),wk=addDays(7);
+  const groups=[['Overdue',f0.filter(f=>!f.done&&f.due<td)],['Today',f0.filter(f=>!f.done&&f.due===td)],['Tomorrow',f0.filter(f=>!f.done&&f.due===tm)],['Next 7 days',f0.filter(f=>!f.done&&f.due>tm&&f.due<=wk)],['Later',f0.filter(f=>!f.done&&f.due>wk)]];
+  const done=f0.filter(f=>f.done&&String(f.doneAt||'').slice(0,10)>=addDays(-7)).sort((a,b)=>String(b.doneAt).localeCompare(String(a.doneAt)));
+  $('fuKpis').innerHTML=[['Overdue',groups[0][1].length,'late'],['Today',groups[1][1].length,''],['Next 7 days',groups[2][1].length+groups[3][1].length,''],['Done this week',done.length,'ok']].map(([l,v,c])=>`<div class="kpi"><small>${esc(t(l))}</small><b class="${c}">${v}</b></div>`).join('');
+  const any=groups.some(g=>g[1].length);
+  $('fuList').innerHTML=(any?groups.filter(g=>g[1].length).map(([g,l])=>`<h2 class="sech">${esc(t(g))} <em>${l.length}</em></h2><div class="card fulist">${l.sort((a,b)=>String(a.due).localeCompare(String(b.due))).map(fuRow).join('')}</div>`).join(''):`<div class="empty card"><b>${esc(t('All caught up'))}</b><p>${esc(t('No follow-ups waiting. Add one with "New follow-up", or set a follow-up date on a lead.'))}</p></div>`)+
+    (done.length?`<details class="fudone"><summary>${esc(t('Done in the last 7 days ({n})',{n:done.length}))}</summary><div class="card fulist">${done.map(fuRow).join('')}</div></details>`:'');
+}
+$('fuWho').addEventListener('input',renderFollowups);
+document.addEventListener('click',async e=>{
+  const d=e.target.closest('[data-fudone]');if(d){const f=followups.find(x=>x.id===d.dataset.fudone);if(!f)return;
+    try{await updateDoc(doc(db,'followups',f.id),f.done?{done:false,doneBy:'',doneAt:''}:{done:true,doneBy:me.name,doneAt:nowIso()});if(!f.done)toast(t('Done ✓'))}catch(err){toast(failMsg(err))}return}
+  const s=e.target.closest('[data-fusnz]');if(s){const f=followups.find(x=>x.id===s.dataset.fusnz);if(!f)return;const base=f.due<today()?today():f.due;const nd=iso(new Date(new Date(base+'T00:00').getTime()+864e5));
+    try{await updateDoc(doc(db,'followups',f.id),{due:nd});toast(t('Moved to {d}',{d:fmtD(nd)}))}catch(err){toast(failMsg(err))}return}
+  const o=e.target.closest('[data-fuopen]');if(o){const f=followups.find(x=>x.id===o.dataset.fuopen);if(!f)return;if(f.leadId&&leads.find(l=>l.id===f.leadId)){openLead(f.leadId);return}if(f.ck)openCustomer(f.ck,{k:f.ck,name:f.name,phone:f.phone,n:0,ids:[]});else openFu(f.id)}
+});
+function openFu(id,draft){fuEditing=id;const f=id?followups.find(x=>x.id===id):{title:'',kind:'WhatsApp',due:addDays(1),name:'',phone:'',assigned:me.name,note:'',...(draft||{})};if(!f)return;
+  $('fuTitle').textContent=t(id?'Edit follow-up':'New follow-up');$('fu_title').value=f.title||'';$('fu_kind').innerHTML=opts(FU_KINDS,f.kind||'WhatsApp');$('fu_due').value=f.due||addDays(1);
+  $('fu_name').value=f.name||'';$('fu_phone').value=f.phone||'';$('fu_who').innerHTML=opts(withVal(staffNames(),f.assigned||me.name),f.assigned||me.name);$('fu_note').value=f.note||'';$('fuErr').textContent='';$('fuDel').hidden=!id;
+  $('fuov').hidden=false;setTimeout(()=>$('fu_title').focus(),50)}
+$('fu_phone').addEventListener('input',e=>{const c=customerIndex().get(ckey(e.target.value));if(c&&!$('fu_name').value)$('fu_name').value=c.name||''});
+$('fuQuick').addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)$('fu_due').value=addDays(+b.dataset.d)});
+$('fuSave').addEventListener('click',async()=>{const title=$('fu_title').value.trim();if(!title||!$('fu_due').value){$('fuErr').textContent=t('Please add what to do and when.');return}
+  const f={title,kind:$('fu_kind').value,due:$('fu_due').value,name:$('fu_name').value.trim(),phone:$('fu_phone').value.trim(),assigned:$('fu_who').value,note:$('fu_note').value.trim()};
+  try{if(fuEditing)await updateDoc(doc(db,'followups',fuEditing),{...f,ck:ckey(f.phone),updatedAt:nowIso()});else await addFollow(f);$('fuov').hidden=true;toast(t('Follow-up saved'))}catch(e){$('fuErr').textContent=failMsg(e)}});
+$('fuDel').addEventListener('click',async()=>{try{await deleteDoc(doc(db,'followups',fuEditing));$('fuov').hidden=true;toast(t('Follow-up deleted'))}catch(e){$('fuErr').textContent=failMsg(e)}});
+$('fuClose').addEventListener('click',()=>{$('fuov').hidden=true});
+$('fuov').addEventListener('click',e=>{if(e.target===$('fuov'))$('fuov').hidden=true});
+
+/* requests → lead */
+async function requestToLead(id){const r=requests.find(x=>x.id===id);if(!r)return;
+  const interest=(r.items||[]).map(i=>`${i.qty||1} × ${t(i.type||'Other')}${i.desc?' ('+i.desc+')':''}`).join(', ');
+  const lid=newId('leads');
+  try{await setDoc(doc(db,'leads',lid),{name:r.name||'',phone:r.phone||'',ck:ckey(r.phone),source:'Website',interest:interest.slice(0,300),value:'',occasion:'',neededBy:r.due||'',stage:'New',lostWhy:'',assigned:me.name,
+      notes:[r.notes,r.fulfil==='Delivery'?`${t('Delivery')}: ${t(r.emirate||'')} ${r.address||''}`:'',r.artLink].filter(Boolean).join('\n').slice(0,1500),nextFu:addDays(1),history:[stamp('Lead created from the order link')],createdBy:me.name,createdByUid:me.uid,createdAt:nowIso(),updatedAt:nowIso(),updatedBy:me.name});
+    await addFollow({title:t('Reply with a quote'),due:today(),kind:'Send quote',name:r.name,phone:r.phone,leadId:lid});
+    await deleteDoc(doc(db,'requests',id));toast(t('Saved as a lead'));location.hash='#leads'}catch(e){toast(failMsg(e))}}
+$('rqList').addEventListener('click',e=>{const b=e.target.closest('[data-rqlead]');if(b)requestToLead(b.dataset.rqlead)});
+
+function renderCRM(){if(APP!=='crm')return;renderCustomers();renderPipeline();renderFollowups();if(cpKey&&!$('cpov').hidden)cpRender()}
+
 
 /* ---------- routing & events ---------- */
-const APP_VIEWS={crm:['take','walkin','requests','orders','board','deliveries','customers'],erp:['reports','collect','expenses','approvals','shifts','staff','setup']};
-const DEF_VIEW=APP==='erp'?'reports':'orders';
-const VIEWS=APP_VIEWS[APP],ALL_VIEWS=['take','walkin','requests','orders','board','deliveries','customers','expenses','collect','shifts','approvals','reports','setup','staff'],ADMIN_VIEWS=['collect','reports'],OWNER_VIEWS=['setup','staff','shifts','approvals'];
-const TITLES={take:['Online order','Orders from Instagram, WhatsApp and TikTok, in under a minute'],approvals:['Delete requests','Orders staff asked to delete, waiting for an owner'],shifts:['Shifts','Who was working, when they signed in and out, and the orders they took'],walkin:['Walk-in sale','Customers in the shop: items, pickup date and payment in one screen'],requests:['Requests','Orders customers sent from your order link'],orders:['Orders','Track every job from new to completed'],board:['Board','Move jobs through the stages'],deliveries:['Deliveries','What goes out, where, and what to collect'],customers:['Customers','Everyone who has ordered, matched by phone number'],expenses:['Expenses','Record what the shop spends'],collect:['To collect','Orders with money still owed'],reports:['Reports','Sales, expenses and profit for any period'],setup:['Setup','Receipt, WhatsApp messages, delivery fees and lists'],staff:['Staff','Who can sign in, and what they can see']};
+const APP_VIEWS={crm:['walkin','take','requests','customers','leads','followups'],erp:['orders','board','deliveries','reports','collect','expenses','approvals','shifts','staff','setup']};
+const defView=()=>APP==='erp'?(isAdmin()?'reports':'orders'):'walkin';
+const VIEWS=APP_VIEWS[APP],ALL_VIEWS=['take','walkin','requests','orders','board','deliveries','customers','leads','followups','expenses','collect','shifts','approvals','reports','setup','staff'],ADMIN_VIEWS=['collect','reports','expenses'],OWNER_VIEWS=['setup','staff','shifts','approvals'];
+const TITLES={take:['Online order','Orders from Instagram, WhatsApp and TikTok, in under a minute'],approvals:['Delete requests','Orders staff asked to delete, waiting for an owner'],shifts:['Shifts','Who was working, when they signed in and out, and the orders they took'],walkin:['Walk-in sale','Customers in the shop: items, pickup date and payment in one screen'],requests:['Requests','Orders customers sent from your order link'],orders:['Orders','Track every job from new to completed'],board:['Production','Move jobs through the stages'],leads:['Pipeline','People interested who have not ordered yet'],followups:['Follow-ups','Calls, messages and reminders, so no customer is forgotten'],deliveries:['Deliveries','What goes out, where, and what to collect'],customers:['Customers','Your customer list, with notes, tags and history'],expenses:['Expenses','Record what the shop spends'],collect:['To collect','Orders with money still owed'],reports:['Reports','Sales, expenses and profit for any period'],setup:['Setup','Receipt, WhatsApp messages, delivery fees and lists'],staff:['Staff','Who can sign in, and what they can see']};
 let view='orders';
-function route(){if(!me)return;let v=(location.hash||'#'+DEF_VIEW).slice(1);
-  if(!VIEWS.includes(v)||(ADMIN_VIEWS.includes(v)&&!isAdmin())||(OWNER_VIEWS.includes(v)&&!isOwner()))v=DEF_VIEW;const prevView=view;view=v;
-  $('pageTitle').textContent=t(TITLES[v][0]);$('pageSub').textContent=t(TITLES[v][1]);document.title=t(TITLES[v][0])+(APP==='erp'?' · Awraaq ERP':' · Awraaq');$('newBtn').hidden=!['orders','board','customers','deliveries'].includes(v);closeNav();
+function route(){if(!me)return;let v=(location.hash||'#'+defView()).slice(1);
+  if(!VIEWS.includes(v)||(ADMIN_VIEWS.includes(v)&&!isAdmin())||(OWNER_VIEWS.includes(v)&&!isOwner()))v=defView();const prevView=view;view=v;
+  $('pageTitle').textContent=t(TITLES[v][0]);$('pageSub').textContent=t(TITLES[v][1]);document.title=t(TITLES[v][0])+(APP==='erp'?' · Awraaq ERP':' · Awraaq');{const nb=NEWBTN[v];$('newBtn').hidden=!nb;if(nb)$('newBtn').querySelector('.lbl').textContent=t(nb[0]);$('newBtn').setAttribute('aria-label',nb?t(nb[0]):'')}closeNav();
   $('whoRole').textContent=t(me.owner?'Owner':me.role==='admin'?'Admin':'Staff member');
   for(const s of ALL_VIEWS)$('v-'+s).hidden=s!==v;
   document.querySelectorAll('#tabs a,.bnav a').forEach(a=>{const on=a.dataset.v===v;a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -2637,7 +3110,7 @@ function route(){if(!me)return;let v=(location.hash||'#'+DEF_VIEW).slice(1);
   if(v==='take'&&!T)tReset();
   if(v==='walkin'&&!W)wReset();
   render()}
-function render(){if(!me)return;renderRequests();renderApprovals();renderKpis();renderTable();renderBoard();renderDeliveries();renderCustomers();
+function render(){if(!me)return;renderRequests();renderApprovals();renderCRM();renderKpis();renderTable();renderBoard();renderDeliveries();renderCustomers();
   $('navOpen').textContent=orders.filter(o=>OPEN(o.status)).length||'';
   if(isAdmin()){renderExpenses();renderReports();renderCollect();renderShifts()}if(isOwner()){renderStaff();renderSamples()}}
 function closeNav(){$('side').classList.remove('open');$('scrim').hidden=true;$('menuBtn').setAttribute('aria-expanded','false');$('moreBtn').setAttribute('aria-expanded','false')}
@@ -2655,7 +3128,8 @@ $('tblWrap').addEventListener('click',e=>{const r=e.target.closest('[data-rcpt]'
   if(e.target.closest('[data-act]')){openForm();return}
   const row=e.target.closest('tr[data-id],.ocard[data-id]');if(row&&!e.target.closest('select,button,a'))openForm(row.dataset.id)});
 document.addEventListener('change',e=>{const s=e.target.closest('select.st');if(s)quickStatus(s.dataset.id,s.value,s)});
-$('newBtn').addEventListener('click',()=>{location.hash='#take'});
+const NEWBTN={orders:['New order',()=>openForm()],board:['New order',()=>openForm()],deliveries:['New order',()=>openForm()],customers:['Add customer',()=>openCustomer('',{k:'',name:'',phone:'',n:0,ids:[]})],leads:['New lead',()=>openLead(null)],followups:['New follow-up',()=>openFu(null)]};
+$('newBtn').addEventListener('click',()=>{const nb=NEWBTN[view];if(nb)nb[1]()});
 $('fClose').addEventListener('click',closeForm);
 $('fRcpt').addEventListener('click',()=>{const o=orders.find(x=>x.id===editing);if(o)showReceipt(o)});
 $('fWa').addEventListener('click',()=>{if(editing)openWa(editing)});
