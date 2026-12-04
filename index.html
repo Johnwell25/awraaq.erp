@@ -390,7 +390,7 @@ a.btn:hover{background:var(--hov)}
 .rqnote{margin:10px 0 0;padding:10px 12px;background:var(--card2);border-radius:var(--r);font-size:14px;white-space:pre-wrap}
 .req .acts{margin-top:auto;padding-top:16px}
 .navlabel.first{padding-top:4px}
-.bnav a{position:relative}.bnav .dot{position:absolute;top:6px;inset-inline-start:calc(50% + 6px);width:8px;height:8px;border-radius:50%;background:var(--red)}
+.bnav a,.bnav button{position:relative}.bnav .dot{position:absolute;top:6px;inset-inline-start:calc(50% + 6px);width:8px;height:8px;border-radius:50%;background:var(--red)}
 @media(max-width:1100px){
   .take{grid-template-columns:minmax(0,1fr)}
   .take-side{position:static}
@@ -549,7 +549,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
   <form id="loginForm" novalidate>
     <img class="logo" alt="awraaq">
     <p data-app="crm" data-off aria-hidden="true">Sign in to the orders system with the account Awraaq gave you.</p>
-    <p data-app="erp"><b>ERP</b> · Operations, finance and management.</p>
+    <p data-app="erp"><b>ERP</b> · Back office for owners and admin.</p>
     <label>Email<input id="lEmail" type="email" autocomplete="username"></label>
     <label>Password<input id="lPass" type="password" autocomplete="current-password"></label>
     <button class="pri" id="lBtn" type="submit">Sign in</button>
@@ -568,16 +568,17 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
       <a href="#walkin" data-v="walkin" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/></svg><span>Walk-in sale</span></a>
       <a href="#take" data-v="take" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Online order</span></a>
       <a href="#requests" data-v="requests" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg><span>Requests</span><em id="navReq"></em></a>
+      <div class="navlabel" data-app="crm" data-off aria-hidden="true">Orders</div>
+      <div class="navlabel first" data-app="erp">Operations</div>
+      <a href="#orders" data-v="orders"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span><em id="navOpen"></em></a>
+      <a href="#board" data-v="board"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></svg><span>Production</span></a>
+      <a href="#deliveries" data-v="deliveries"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Deliveries</span><em id="navDel"></em></a>
       <div class="navlabel" data-app="crm" data-off aria-hidden="true">Customers</div>
       <a href="#customers" data-v="customers" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Customers</span></a>
       <a href="#leads" data-v="leads" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span>Pipeline</span></a>
       <a href="#followups" data-v="followups" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Follow-ups</span><em id="navFu"></em></a>
-      <div class="navlabel" data-app="crm" data-off aria-hidden="true">Back office</div>
-      <a href="https://erp.awraaq.ae/" class="applink" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Open ERP ↗</span></a>
-      <div class="navlabel first" data-app="erp">Operations</div>
-      <a href="#orders" data-v="orders" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span><em id="navOpen"></em></a>
-      <a href="#board" data-v="board" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></svg><span>Production</span></a>
-      <a href="#deliveries" data-v="deliveries" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Deliveries</span><em id="navDel"></em></a>
+      <div class="navlabel adm" data-app="crm" data-off aria-hidden="true">Back office</div>
+      <a href="https://erp.awraaq.ae/" class="applink adm" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Open ERP ↗</span></a>
       <div class="navlabel adm" data-app="erp">Money</div>
       <a href="#reports" data-v="reports" class="adm" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Reports</span></a>
       <a href="#collect" data-v="collect" class="adm" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>To collect</span><em id="navCol"></em></a>
@@ -600,13 +601,11 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
   <nav class="bnav" aria-label="Main">
     <a href="#walkin" data-v="walkin" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/><path d="M10 21v-5h4v5"/></svg><span>Walk-in</span></a>
     <a href="#take" data-v="take" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Online</span></a>
-    <a href="#leads" data-v="leads" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span>Pipeline</span></a>
-    <a href="#followups" data-v="followups" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Follow-ups</span><i class="dot" id="bFu" hidden data-dyn></i></a>
-    <a href="#orders" data-v="orders" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span></a>
-    <a href="#board" data-v="board" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></svg><span>Production</span></a>
+    <a href="#orders" data-v="orders"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span></a>
+    <a href="#board" data-v="board"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></svg><span>Production</span></a>
     <a href="#deliveries" data-v="deliveries" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span>Deliveries</span></a>
     <a href="#reports" data-v="reports" class="adm" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Reports</span></a>
-    <button type="button" id="moreBtn" aria-controls="side" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span></button>
+    <button type="button" id="moreBtn" aria-controls="side" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span><i class="dot" id="bFu" hidden data-dyn></i></button>
   </nav>
   <div class="content">
     <header class="topbar">
@@ -1633,7 +1632,10 @@ const AR={
 "People interested who have not ordered yet":"أشخاص مهتمون لم يطلبوا بعد",
 "Calls, messages and reminders, so no customer is forgotten":"مكالمات ورسائل وتذكيرات حتى لا يُنسى أي عميل",
 "Your customer list, with notes, tags and history":"قائمة عملائك مع الملاحظات والوسوم والسجل",
-"Tag":"الوسم"
+"Tag":"الوسم",
+"Back office for owners and admin.":"المكتب الخلفي للملاك والإدارة.",
+"The ERP is for owners and admin. Please use orders.awraaq.ae.":"نظام ERP مخصص للملاك والإدارة. يرجى استخدام orders.awraaq.ae.",
+"· Back office for owners and admin.":"· المكتب الخلفي للملاك والإدارة."
 };
 
 let LANG=(()=>{try{return localStorage.getItem('awraaq-lang')==='ar'?'ar':'en'}catch{return 'en'}})();
@@ -1755,6 +1757,7 @@ onAuthStateChanged(auth,async u=>{
   let s=null;try{const d=await getDoc(doc(db,'staff',u.uid));if(d.exists())s=d.data()}catch{}
   if(!owner&&!(s&&s.active)){await signOut(auth);$('lErr').textContent=t('This account does not have access. Ask the Awraaq admin.');return}
   const roleOwner=!!(s&&s.active&&s.role==='owner');me={uid:u.uid,email,owner:owner||roleOwner,superOwner:owner,name:s?.name||'Owner',role:owner||roleOwner?'owner':(s.role||'staff')};
+  if(APP==='erp'&&!isAdmin()){me=null;await signOut(auth);$('lErr').textContent=t('The ERP is for owners and admin. Please use orders.awraaq.ae.');return}
   $('whoName').textContent=me.name;
   $('avatar').textContent=(me.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
   document.querySelectorAll('.adm,.adm2').forEach(a=>a.hidden=!isAdmin());
@@ -3093,8 +3096,8 @@ function renderCRM(){if(APP!=='crm')return;renderCustomers();renderPipeline();re
 
 
 /* ---------- routing & events ---------- */
-const APP_VIEWS={crm:['walkin','take','requests','customers','leads','followups'],erp:['orders','board','deliveries','reports','collect','expenses','approvals','shifts','staff','setup']};
-const defView=()=>APP==='erp'?(isAdmin()?'reports':'orders'):'walkin';
+const APP_VIEWS={crm:['walkin','take','requests','orders','board','deliveries','customers','leads','followups'],erp:['orders','board','deliveries','reports','collect','expenses','approvals','shifts','staff','setup']};
+const defView=()=>APP==='erp'?'reports':'walkin';
 const VIEWS=APP_VIEWS[APP],ALL_VIEWS=['take','walkin','requests','orders','board','deliveries','customers','leads','followups','expenses','collect','shifts','approvals','reports','setup','staff'],ADMIN_VIEWS=['collect','reports','expenses'],OWNER_VIEWS=['setup','staff','shifts','approvals'];
 const TITLES={take:['Online order','Orders from Instagram, WhatsApp and TikTok, in under a minute'],approvals:['Delete requests','Orders staff asked to delete, waiting for an owner'],shifts:['Shifts','Who was working, when they signed in and out, and the orders they took'],walkin:['Walk-in sale','Customers in the shop: items, pickup date and payment in one screen'],requests:['Requests','Orders customers sent from your order link'],orders:['Orders','Track every job from new to completed'],board:['Production','Move jobs through the stages'],leads:['Pipeline','People interested who have not ordered yet'],followups:['Follow-ups','Calls, messages and reminders, so no customer is forgotten'],deliveries:['Deliveries','What goes out, where, and what to collect'],customers:['Customers','Your customer list, with notes, tags and history'],expenses:['Expenses','Record what the shop spends'],collect:['To collect','Orders with money still owed'],reports:['Reports','Sales, expenses and profit for any period'],setup:['Setup','Receipt, WhatsApp messages, delivery fees and lists'],staff:['Staff','Who can sign in, and what they can see']};
 let view='orders';
