@@ -539,6 +539,46 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
 .board.pipe{grid-auto-columns:minmax(150px,1fr)}
 @media(max-width:1100px){.board.pipe{grid-auto-columns:minmax(240px,80vw)}}
 .lk-call{color:#285a8c}
+/* job card (read-only production view) */
+.jcdrawer{width:min(520px,100%)}
+.jcdrawer .fbody{overflow:auto;flex:1;padding:18px 22px 24px}
+.jtop{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.jst{display:inline-flex;align-items:center;gap:6px;font-weight:600;font-size:13px;padding:5px 11px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
+.jst::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.jdue{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:6px}
+.jdue small{color:var(--muted);font-size:13px}.jdue b{font-size:18px}.jdue span{font-weight:600}
+.jh{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:20px 0 8px;font-weight:600}
+.jitems{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.jitems li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px}
+.jitems li small{display:block;color:var(--muted);font-size:14px;margin-top:4px;white-space:pre-wrap}
+.jrow{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
+.jrow span{color:var(--muted)}.jrow b{font-weight:500;text-align:end}
+.jnotes{background:#fff8e6;border:1px solid #f0dfb0;border-radius:12px;padding:12px 14px;margin:0;white-space:pre-wrap;font-size:15px}
+.jcfoot .pri{flex:1;min-width:160px}
+.jcprint .jdue,.jcprint .jitems li{border-color:#999}.jcprint .jnotes{background:#fff;border-color:#999}.jcprint .jh{color:#000}
+.older{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;color:var(--mute);font-size:14px;margin:16px 0 4px;text-align:center}
+.banner{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:#fff8e6;border:1px solid #f0dfb0;border-radius:14px;padding:12px 16px;margin-bottom:16px;font-size:15px}
+.banner .sm{margin-inline-start:auto}
+.wkdlg{width:min(620px,100%)}
+#wkText{width:100%;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--card);margin:12px 0;resize:vertical;min-height:300px}
+/* stock */
+.stq{font-weight:600}.st-low{color:#c27a00}.st-out{color:var(--red)}
+.poline{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(70px,.8fr) minmax(80px,.9fr) auto auto;gap:10px;align-items:end;padding:10px 0;border-bottom:1px solid var(--line)}
+.poline>b,.poline>small{align-self:center}.poline label{margin:0;font-size:13px}.poline select{min-width:0}
+.pol-t{font-weight:600;text-align:end;align-self:center;white-space:nowrap}.pol-t small{display:block;font-weight:400;color:var(--mute);font-size:12px}
+#rcvLines .poline{grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) minmax(90px,1fr) minmax(90px,1fr)}
+.pototal{margin-inline-start:auto;font-size:15px}.pototal b{font-size:17px}
+.pohist,.spPOs,.moves{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px}
+.pohist li,.spPOs li{font-size:14px;color:var(--mute)}.pohist small,.spPOs small{display:block;font-size:12px}
+.spPOs li.click{cursor:pointer;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.moves li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.moves small{display:block;color:var(--mute);font-size:12.5px}
+.mv{min-width:58px;text-align:center;font-weight:700;border-radius:8px;padding:3px 6px;font-size:13px}.mv.pos{background:#e6f3ec;color:#1f7a4d}.mv.neg{background:#fbe9e7;color:#b3261e}
+.onhand{font-size:15px;margin:0 0 12px}.onhand .link{font-size:15px}
+.chk{display:flex!important;flex-direction:row!important;align-items:center;gap:10px}.chk input{width:20px;height:20px}
+@media (max-width:700px){.poline,#rcvLines .poline{grid-template-columns:1fr 1fr}.poline>select,.poline>b{grid-column:1/-1}.pol-t{text-align:start}}
+@media (max-width:700px){#v-stock .filters{flex-wrap:wrap;overflow:visible}#v-stock .filters select{flex:1;min-width:0}#sReorder{width:100%}}
+.permbody fieldset{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 16px}.permbody fieldset legend{grid-column:1/-1}.permbody .chk{font-size:15px;padding:6px 0}#permPresets{align-items:center;flex-wrap:wrap;gap:8px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -549,7 +589,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
   <form id="loginForm" novalidate>
     <img class="logo" alt="awraaq">
     <p data-app="crm" data-off aria-hidden="true">Sign in to the orders system with the account Awraaq gave you.</p>
-    <p data-app="erp"><b>ERP</b> · Money and management, for owners and admin.</p>
+    <p data-app="erp"><b>ERP</b> · Back office: money, stock and management.</p>
     <label>Email<input id="lEmail" type="email" autocomplete="username"></label>
     <label>Password<input id="lPass" type="password" autocomplete="current-password"></label>
     <button class="pri" id="lBtn" type="submit">Sign in</button>
@@ -576,17 +616,21 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
       <a href="#customers" data-v="customers" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Customers</span></a>
       <a href="#leads" data-v="leads" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18l-7 8v6l-4 2v-8z"/></svg><span>Pipeline</span></a>
       <a href="#followups" data-v="followups" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg><span>Follow-ups</span><em id="navFu"></em></a>
-      <div class="navlabel adm" data-app="crm" data-off aria-hidden="true">Back office</div>
-      <a href="https://erp.awraaq.ae/" class="applink adm" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Open ERP ↗</span></a>
-      <div class="navlabel adm first" data-app="erp">Money</div>
-      <a href="#reports" data-v="reports" class="adm" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Reports</span></a>
-      <a href="#collect" data-v="collect" class="adm" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>To collect</span><em id="navCol"></em></a>
-      <a href="#expenses" data-v="expenses" class="adm" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Expenses</span></a>
-      <div class="navlabel own" data-app="erp">Management</div>
-      <a href="#approvals" data-v="approvals" class="own" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span>Delete requests</span><em id="navAppr"></em></a>
-      <a href="#shifts" data-v="shifts" class="own" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Shifts</span><em id="navShift"></em></a>
-      <a href="#staff" data-v="staff" class="own" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span>Staff</span></a>
-      <a href="#setup" data-v="setup" class="own" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Setup</span></a>
+      <div class="navlabel" data-app="crm" data-off aria-hidden="true">Back office</div>
+      <a href="https://erp.awraaq.ae/" class="applink" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Open ERP ↗</span></a>
+      <div class="navlabel first" data-app="erp">Money</div>
+      <a href="#reports" data-v="reports" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Reports</span></a>
+      <a href="#collect" data-v="collect" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>To collect</span><em id="navCol"></em></a>
+      <a href="#expenses" data-v="expenses" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Expenses</span></a>
+        <div class="navlabel" data-app="erp">Stock</div>
+      <a href="#stock" data-v="stock" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg><span>Inventory</span><em id="navLow"></em></a>
+      <a href="#purchases" data-v="purchases" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/></svg><span>Purchasing</span><em id="navPo"></em></a>
+      <a href="#suppliers" data-v="suppliers" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8l-7 5V8l-7 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/><path d="M17 18h1M12 18h1M7 18h1"/></svg><span>Suppliers</span></a>
+      <div class="navlabel" data-app="erp">Management</div>
+      <a href="#approvals" data-v="approvals" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg><span>Delete requests</span><em id="navAppr"></em></a>
+      <a href="#shifts" data-v="shifts" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span>Shifts</span><em id="navShift"></em></a>
+      <a href="#staff" data-v="staff" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg><span>Staff</span></a>
+      <a href="#setup" data-v="setup" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Setup</span></a>
       <div class="navlabel" data-app="erp">Shop</div>
       <a href="https://orders.awraaq.ae/" class="applink" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Open CRM (orders) ↗</span></a>
     </nav>
@@ -602,9 +646,10 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
     <a href="#take" data-v="take" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg><span>Online</span></a>
     <a href="#orders" data-v="orders" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/></svg><span>Orders</span></a>
     <a href="#board" data-v="board" data-app="crm" data-off aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 7v7M12 7v4M16 7v9"/></svg><span>Production</span></a>
-    <a href="#reports" data-v="reports" class="adm" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Reports</span></a>
-    <a href="#collect" data-v="collect" class="adm" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>To collect</span></a>
-    <a href="#expenses" data-v="expenses" class="adm" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Expenses</span></a>
+    <a href="#reports" data-v="reports" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg><span>Reports</span></a>
+    <a href="#collect" data-v="collect" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg><span>To collect</span></a>
+    <a href="#expenses" data-v="expenses" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Expenses</span></a>
+    <a href="#stock" data-v="stock" data-app="erp"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5M12 22V12"/></svg><span>Stock</span></a>
     <button type="button" id="moreBtn" aria-controls="side" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg><span>More</span><i class="dot" id="bFu" hidden data-dyn></i></button>
   </nav>
   <div class="content">
@@ -805,7 +850,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
 
   <!-- BOARD -->
   <section id="v-board" hidden>
-    <p class="hint">Drag a card to another column, or press the arrow to move it to the next stage. Tap a card to open it.</p>
+    <p class="hint">Drag a card to another column, or press the arrow to move it to the next stage. Tap a card to see the job details.</p>
     <div class="board" id="board" data-dyn></div>
   </section>
 
@@ -873,7 +918,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
       <p class="msg" id="xSum" data-dyn></p>
       <div class="tbl" id="expWrap" data-dyn></div>
     </div>
-    <p class="note" id="xStaffNote" hidden>Your entries are saved. Only admins and the owner see the full expense list.</p>
+    <p class="note" id="xStaffNote" hidden>Your entries are saved. Only people with ERP access see the full expense list.</p>
   </section>
 
   <!-- TO COLLECT -->
@@ -894,7 +939,9 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
       <label>From <input type="date" id="rFrom"></label><label>To <input type="date" id="rTo"></label>
       <select id="rPreset" aria-label="Quick period"><option value="">Quick period…</option><option value="m3">Last 3 months</option><option value="month">This month</option><option value="last">Last month</option><option value="week">Last 7 days</option><option value="year">This year</option><option value="all">All time</option></select>
       <select id="rOcc" aria-label="Occasion" data-dyn></select>
+      <button type="button" class="pri" id="wkBtn">Weekly summary</button>
     </div>
+    <div class="banner" id="bkNote" hidden><span id="bkNoteTxt" data-dyn></span> <span>Download a backup to keep on your laptop.</span><button type="button" class="sm" id="bkGo">Go to backup</button></div>
     <div class="kpis" id="rKpis" data-dyn></div>
     <div class="grid2" style="margin-top:16px">
       <div class="card"><h3>Sales by product</h3><div class="bars" id="rProd" data-dyn></div></div>
@@ -923,7 +970,35 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
   </section>
 
   <!-- SETUP -->
+  <section id="v-stock" hidden>
+    <div class="kpis" id="sKpis" data-dyn></div>
+    <div class="tools">
+      <input type="search" id="sq" placeholder="Search item, SKU, supplier, shelf" aria-label="Search stock">
+      <div class="filters"><select id="sCat" aria-label="Category" data-dyn></select>
+      <select id="sShow" aria-label="Show"><option value="">Items in use</option><option value="low">Low or out of stock</option><option value="inactive">Not used any more</option></select>
+      <button type="button" id="sReorder">Order low stock</button></div>
+    </div>
+    <div class="tbl" id="sWrap" data-dyn></div>
+  </section>
+  <section id="v-purchases" hidden>
+    <div class="kpis" id="poKpis" data-dyn></div>
+    <div class="tools">
+      <input type="search" id="poq" placeholder="Search PO no., supplier, item" aria-label="Search purchase orders">
+      <div class="filters"><select id="poF" aria-label="Status"><option value="">Open purchase orders</option><option value="Draft">Draft</option><option value="Ordered">Ordered</option><option value="Partly received">Partly received</option><option value="Received">Received</option><option value="Cancelled">Cancelled</option><option value="all">All</option></select></div>
+    </div>
+    <div class="tbl" id="poWrap" data-dyn></div>
+  </section>
+  <section id="v-suppliers" hidden>
+    <div class="tools"><input type="search" id="spq" placeholder="Search supplier, contact, what they supply" aria-label="Search suppliers"></div>
+    <div class="tbl" id="spWrap" data-dyn></div>
+  </section>
   <section id="v-setup" hidden>
+    <div class="card" id="bkCard">
+      <h2>Backup</h2>
+      <p>Downloads every order, payment, customer, lead, follow-up, expense, stock item and purchase order. You get an Excel file you can open, and a .json copy that can restore everything exactly. Do it once a week and keep both files on your laptop.</p>
+      <div class="row"><button type="button" class="pri" id="bkBtn">Download full backup</button></div>
+      <p class="hint" id="bkInfo" data-dyn></p><p class="hint" id="bkMsg" data-dyn></p>
+    </div>
     <div class="card">
       <h2>Receipt header</h2>
       <p>Printed at the top and bottom of every receipt.</p>
@@ -994,12 +1069,12 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
   <section id="v-staff" hidden>
     <div class="card">
       <h2>Add a staff member</h2>
-      <p>Give them the email and temporary password. They can change it with "Forgot password?" on the sign-in page.</p>
+      <p>Give them the email and temporary password. They can change it with "Forgot password?" on the sign-in page. Afterwards, press "Choose access" in the list to pick exactly which pages they can open.</p>
       <div class="row">
         <label>Name<input id="nName"></label>
         <label>Email<input id="nEmail" type="email" autocomplete="off"></label>
         <label>Temporary password<input id="nPass" autocomplete="new-password" placeholder="At least 8 characters"></label>
-        <label>Role<select id="nRole"><option value="staff">Staff member: takes and updates orders, receipts, WhatsApp, adds expenses</option><option value="admin">Admin: also sees all expenses and money to collect</option><option value="owner">Owner: sees everything (reports, profit, shifts, staff, setup)</option></select></label>
+        <label>Starts with<select id="nRole"><option value="staff">Staff member: the CRM pages</option><option value="admin">Admin: CRM pages plus ERP money and stock</option><option value="owner">Owner: everything</option></select></label>
       </div>
       <div class="acts"><button class="pri" id="nAdd" type="button">Add staff member</button></div>
       <p class="msg" id="nMsg" role="status" data-dyn></p>
@@ -1103,6 +1178,17 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
 </div>
 
 <!-- ============ PAYMENT ============ -->
+<div class="ov center" id="wkov" hidden>
+  <div class="rbox dlg wkdlg" role="dialog" aria-labelledby="wkTitle">
+    <header><h2 id="wkTitle">Weekly summary</h2><button type="button" class="ghost" id="wkClose">Close</button></header>
+    <div class="dbody">
+      <label>Week ending<input type="date" id="wkEnd"></label>
+      <textarea id="wkText" rows="18" aria-label="Summary text" data-dyn></textarea>
+      <div class="row"><button type="button" class="pri" id="wkCopy">Copy</button><button type="button" id="wkWa"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp</span></button><button type="button" id="wkMail">Email</button></div>
+      <p class="hint" id="wkMsg" data-dyn></p>
+    </div>
+  </div>
+</div>
 <div class="ov center" id="payov" hidden>
   <div class="rbox dlg" role="dialog" aria-labelledby="payTitle">
     <header><h2 id="payTitle">Add payment</h2><button type="button" class="ghost" id="payClose">Close</button></header>
@@ -1120,8 +1206,117 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
 </div>
 
 <div id="printArea"><img id="printImg" alt=""></div>
+<div class="ov" id="poov" hidden>
+ <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="poTitle">
+  <header><h2 id="poTitle" data-dyn></h2><button type="button" class="ghost" id="poClose">Close</button></header>
+  <div class="fbody">
+   <div class="g3">
+    <label>Supplier<select id="po_sup" data-dyn></select></label>
+    <label>Order date<input type="date" id="po_date"></label>
+    <label>Expected delivery<input type="date" id="po_exp"></label>
+   </div>
+   <fieldset><legend>Items</legend>
+    <div id="poLines" data-dyn></div>
+    <div class="row"><button type="button" class="sm" id="poAddLine">Add item</button><button type="button" class="sm ghost" id="poNewItem">New stock item</button><span class="pototal">Total <b id="poTotal" data-dyn></b></span></div>
+   </fieldset>
+   <label>Notes for the supplier<textarea id="po_notes" rows="2"></textarea></label>
+   <p class="hint" id="poMsg" data-dyn></p>
+   <ul class="pohist" id="poHist" data-dyn></ul>
+  </div>
+  <footer><button type="button" class="pri" id="poOrder">Mark as ordered</button><button type="button" class="pri" id="poRcv">Receive goods</button><button type="button" id="poSave">Save as draft</button><button type="button" id="poSend"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>Send to supplier</span></button><button type="button" class="ghost" id="poPrint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><span>Print</span></button><button type="button" class="ghost" id="poCancel">Cancel order</button><button type="button" class="danger" id="poDel">Delete</button></footer>
+ </div>
+</div>
+<div class="ov" id="spov" hidden>
+ <div class="drawer cpdrawer" role="dialog" aria-modal="true" aria-labelledby="spTitle">
+  <header><h2 id="spTitle" dir="auto" data-dyn></h2><button type="button" class="ghost" id="spClose">Close</button></header>
+  <div class="fbody">
+   <div class="g2">
+    <label>Supplier name *<input id="sp_name"></label><label>Contact person<input id="sp_contact"></label>
+    <label>Phone / WhatsApp<input id="sp_phone" type="tel" dir="ltr"></label><label>Email<input id="sp_email" type="email" dir="ltr"></label>
+    <label class="full">What they supply<input id="sp_supplies" placeholder="e.g. paper cups, kraft bags"></label>
+    <label>Delivery time (days)<input id="sp_leadDays" type="number" min="0" inputmode="numeric"></label><label>Payment terms<input id="sp_payTerms" placeholder="e.g. cash on delivery, 30 days"></label>
+    <label class="full">Address<input id="sp_address"></label>
+    <label class="full">Notes<textarea id="sp_notes" rows="2"></textarea></label>
+    <label class="chk"><input type="checkbox" id="sp_active"> Still buying from them</label>
+   </div>
+   <p class="hint" id="spMsg" data-dyn></p>
+   <fieldset><legend>Purchase orders</legend><ul class="spPOs" id="spPOs" data-dyn></ul></fieldset>
+  </div>
+  <footer><button type="button" class="pri" id="spSave">Save supplier</button><button type="button" id="spNewPo">New purchase order</button><button type="button" class="danger" id="spDel">Delete</button></footer>
+ </div>
+</div>
+<div class="ov" id="itov" hidden>
+ <div class="drawer cpdrawer" role="dialog" aria-modal="true" aria-labelledby="itTitle">
+  <header><h2 id="itTitle" dir="auto" data-dyn></h2><button type="button" class="ghost" id="itClose">Close</button></header>
+  <div class="fbody">
+   <p class="onhand" id="itOnHand" data-dyn></p>
+   <div class="g2">
+    <label class="full">Item name *<input id="it_name" placeholder="e.g. Paper cup 8oz white"></label>
+    <label>Category<input id="it_cat" list="itCats"><datalist id="itCats" data-dyn></datalist></label>
+    <label>Unit<select id="it_unit" data-dyn></select></label>
+    <label id="itQtyRow">Quantity on hand now<input id="it_qty" type="number" min="0" step="any" inputmode="decimal"></label>
+    <label>Warn me when it drops to<input id="it_reorder" type="number" min="0" step="any" inputmode="decimal"></label>
+    <label>Usual order quantity<input id="it_reqty" type="number" min="0" step="any" inputmode="decimal"></label>
+    <label>Cost per unit (AED)<input id="it_cost" type="number" min="0" step="0.01" inputmode="decimal"></label>
+    <label>Supplier<select id="it_sup" data-dyn></select></label>
+    <label>SKU / code<input id="it_sku"></label><label>Shelf / location<input id="it_loc"></label>
+    <label class="full">Notes<textarea id="it_notes" rows="2"></textarea></label>
+    <label class="chk"><input type="checkbox" id="it_active"> Still in use</label>
+   </div>
+   <p class="hint" id="itMsg" data-dyn></p>
+   <fieldset id="itHist"><legend>Stock history</legend><ul class="moves" id="itMoves" data-dyn></ul></fieldset>
+  </div>
+  <footer><button type="button" class="pri" id="itSave">Save item</button><button type="button" class="danger" id="itDel">Delete</button></footer>
+ </div>
+</div>
+<div class="ov center" id="adjov" hidden>
+  <div class="rbox dlg" role="dialog" aria-labelledby="adjTitle">
+    <header><h2 id="adjTitle">Adjust stock</h2><button type="button" class="ghost" id="adjClose">Close</button></header>
+    <div class="dbody">
+      <p id="adjInfo" data-dyn></p>
+      <div class="seg" id="adjModes" role="group" aria-label="What happened"><button type="button" data-m="Used">Used</button><button type="button" data-m="Received">Received</button><button type="button" data-m="Count">Counted</button><button type="button" data-m="Damaged">Damaged</button></div>
+      <label><span id="adjQtyLbl" data-dyn>Quantity</span><input id="adj_qty" type="number" min="0" step="any" inputmode="decimal"></label>
+      <label>Note (optional)<input id="adj_note" placeholder="e.g. used for AWR-0123"></label>
+      <p class="hint" id="adjMsg" data-dyn></p>
+      <div class="row"><button type="button" class="pri" id="adjSave">Save</button></div>
+    </div>
+  </div>
+</div>
+<div class="ov center" id="rcvov" hidden>
+  <div class="rbox dlg wkdlg" role="dialog" aria-labelledby="rcvTitle">
+    <header><h2 id="rcvTitle">Receive goods</h2><button type="button" class="ghost" id="rcvClose">Close</button></header>
+    <div class="dbody">
+      <p id="rcvInfo" data-dyn></p>
+      <div id="rcvLines" data-dyn></div>
+      <p class="pototal">Value received <b id="rcvAmt" data-dyn></b></p>
+      <label class="chk"><input type="checkbox" id="rcvExp"> Add this amount to Expenses</label>
+      <div class="g2"><label>Payment method<select id="rcvMethod" data-dyn></select></label><label>Date<input type="date" id="rcvDate"></label></div>
+      <p class="hint" id="rcvMsg" data-dyn></p>
+      <div class="row"><button type="button" class="pri" id="rcvSave">Receive and update stock</button></div>
+    </div>
+  </div>
+</div>
+<div class="ov" id="permov" hidden>
+ <div class="drawer cpdrawer" role="dialog" aria-modal="true" aria-labelledby="permTitle">
+  <header><h2 id="permTitle" data-dyn></h2><button type="button" class="ghost" id="permClose">Close</button></header>
+  <div class="fbody">
+   <p class="hint">Tick the pages this person can open. Unticked pages disappear from their menu.</p>
+   <div class="row" id="permPresets"><span class="hint">Quick start:</span><button type="button" class="sm" data-preset="staff">Shop staff</button><button type="button" class="sm" data-preset="erpStaff">Shop staff + ERP</button><button type="button" class="sm" data-preset="admin">Admin</button><button type="button" class="sm" data-preset="all">Everything</button><button type="button" class="sm ghost" data-preset="none">Clear all</button></div>
+   <div id="permBody" class="permbody" data-dyn></div>
+   <p class="hint" id="permMsg" data-dyn></p>
+  </div>
+  <footer><button type="button" class="pri" id="permSave">Save access</button></footer>
+ </div>
+</div>
 <div id="printSheet" data-dyn></div>
 <!-- customer profile -->
+<div class="ov" id="jcov" hidden>
+ <div class="drawer jcdrawer" role="dialog" aria-modal="true" aria-labelledby="jcTitle">
+  <header><h2 id="jcTitle" data-dyn></h2><button type="button" class="ghost" id="jcClose">Close</button></header>
+  <div class="fbody" id="jcBody" data-dyn></div>
+  <footer class="jcfoot"><button type="button" class="pri" id="jcNext" data-dyn></button><button type="button" id="jcPrint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg><span>Print job card</span></button><button type="button" class="ghost" id="jcEdit">Edit in Orders</button></footer>
+ </div>
+</div>
 <div class="ov" id="cpov" hidden>
  <div class="drawer cpdrawer" role="dialog" aria-modal="true" aria-labelledby="cpTitle">
   <header><h2 id="cpTitle" dir="auto" data-dyn></h2><a class="btn sm" id="cpWa" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span>WhatsApp</span></a><a class="btn sm" id="cpCall">Call</a><button type="button" class="ghost" id="cpClose">Close</button></header>
@@ -1212,7 +1407,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, sendPasswordResetEmail, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, onSnapshot, setDoc, updateDoc, deleteDoc, getDoc, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, onSnapshot, setDoc, updateDoc, deleteDoc, getDoc, getDocs, query, where, runTransaction, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 /* ===================== SETTINGS ===================== */
 const firebaseConfig = {
@@ -1638,7 +1833,245 @@ const AR={
 "· Back office for owners and admin.":"· المكتب الخلفي للملاك والإدارة.",
 "Allow pop-ups to print.":"اسمح بالنوافذ المنبثقة للطباعة.",
 "· Money and management, for owners and admin.":"· المالية والإدارة، للملاك والإدارة.",
-"Open CRM (orders) ↗":"فتح نظام الطلبات CRM ↗"
+"Open CRM (orders) ↗":"فتح نظام الطلبات CRM ↗",
+"Print job card":"طباعة بطاقة العمل",
+"Edit in Orders":"تعديل في الطلبات",
+"What to make":"ما المطلوب تنفيذه",
+"File":"الملف",
+"Open artwork":"فتح التصميم",
+"Customer and handover":"العميل والتسليم",
+"Job card":"بطاقة العمل",
+"No date":"بدون تاريخ",
+"Drag a card to another column, or press the arrow to move it to the next stage. Tap a card to see the job details.":"اسحب البطاقة إلى عمود آخر، أو اضغط السهم لنقلها إلى المرحلة التالية. اضغط على البطاقة لرؤية تفاصيل العمل.",
+"Handover":"التسليم",
+"No artwork details yet.":"لا توجد تفاصيل للتصميم بعد.",
+"Unassigned":"غير محدد",
+"Add at least one item with a quantity.":"أضف صنفاً واحداً على الأقل مع الكمية.",
+"Add stock item":"إضافة صنف للمخزون",
+"Add supplier":"إضافة مورد",
+"Add the companies you buy from, with their WhatsApp and how many days they take to deliver.":"أضف الشركات التي تشتري منها، مع رقم الواتساب وعدد أيام التوصيل.",
+"Add the items you are ordering.":"أضف الأصناف التي تطلبها.",
+"Add the materials you buy and keep: paper, cups, bags, vinyl, ink. Set a reorder level and the app warns you before you run out.":"أضف المواد التي تشتريها وتحتفظ بها: ورق، أكواب، أكياس، فينيل، حبر. حدد حد إعادة الطلب وسينبهك النظام قبل نفادها.",
+"Add this amount to Expenses":"أضف هذا المبلغ إلى المصروفات",
+"Adjust":"تعديل",
+"Adjust stock":"تعديل المخزون",
+"All":"الكل",
+"Awraaq · Weekly summary":"أوراق · الملخص الأسبوعي",
+"Backup":"النسخ الاحتياطي",
+"Backup downloaded: {n} records in 2 files (Excel and a .json copy). Keep both on your laptop.":"تم تنزيل النسخة الاحتياطية: {n} سجل في ملفين (إكسل ونسخة .json). احتفظ بهما على جهازك.",
+"Bought":"المشتريات",
+"Cancel order":"إلغاء الطلب",
+"Choose \"All\" to see received and cancelled orders.":"اختر \"الكل\" لرؤية الطلبات المستلمة والملغاة.",
+"Choose an item":"اختر صنفاً",
+"Choose the supplier first.":"اختر المورد أولاً.",
+"Collecting everything…":"جارٍ جمع كل البيانات…",
+"Completed this week":"المكتمل هذا الأسبوع",
+"Contact person":"الشخص المسؤول",
+"Copied. Paste it into WhatsApp or email.":"تم النسخ. الصقه في واتساب أو البريد.",
+"Copy":"نسخ",
+"Cost per unit (AED)":"تكلفة الوحدة (درهم)",
+"Counted":"جرد",
+"Create one when you order materials from a supplier. When the goods arrive, press Receive: stock goes up and the cost goes into Expenses.":"أنشئ أمر شراء عند طلب مواد من مورد. عند وصول البضاعة اضغط استلام: يزيد المخزون وتُضاف التكلفة إلى المصروفات.",
+"Damaged":"تالف",
+"Deliver by":"التسليم بتاريخ",
+"Delivery time (days)":"مدة التوصيل (أيام)",
+"Download a backup to keep on your laptop.":"نزّل نسخة احتياطية واحتفظ بها على جهازك.",
+"Download full backup":"تنزيل نسخة احتياطية كاملة",
+"Downloads every order, payment, customer, lead, follow-up, expense, stock item and purchase order. You get an Excel file you can open, and a .json copy that can restore everything exactly. Do it once a week and keep both files on your laptop.":"ينزّل كل الطلبات والدفعات والعملاء والفرص والمتابعات والمصروفات وأصناف المخزون وأوامر الشراء. ستحصل على ملف إكسل يمكنك فتحه، ونسخة .json لاستعادة كل شيء كما هو. افعل ذلك مرة كل أسبوع واحتفظ بالملفين على جهازك.",
+"Draft":"مسودة",
+"Due in the next 7 days":"مستحق خلال 7 أيام",
+"Expected delivery":"التسليم المتوقع",
+"From purchase order":"من أمر شراء",
+"Go to backup":"اذهب للنسخ الاحتياطي",
+"Inventory":"المخزون",
+"Item":"الصنف",
+"Item added":"تمت إضافة الصنف",
+"Item name *":"اسم الصنف *",
+"Item not found":"الصنف غير موجود",
+"Item saved":"تم حفظ الصنف",
+"Items in use":"الأصناف المستخدمة",
+"Last backup: {d} by {by}.":"آخر نسخة احتياطية: {d} بواسطة {by}.",
+"Late":"متأخر",
+"Load 3 more months":"تحميل 3 أشهر إضافية",
+"Loading older records…":"جارٍ تحميل السجلات الأقدم…",
+"Low or out of stock":"منخفض أو نافد",
+"Mark as ordered":"تم الطلب",
+"New customers":"عملاء جدد",
+"New purchase order":"أمر شراء جديد",
+"New stock item":"صنف مخزون جديد",
+"No backup downloaded yet.":"لم يتم تنزيل نسخة احتياطية بعد.",
+"No backup has been downloaded yet.":"لم يتم تنزيل أي نسخة احتياطية بعد.",
+"No purchase orders yet":"لا توجد أوامر شراء بعد",
+"No purchase orders yet.":"لا توجد أوامر شراء بعد.",
+"No stock items yet":"لا توجد أصناف في المخزون بعد",
+"No stock movements yet.":"لا توجد حركات مخزون بعد.",
+"No supplier":"بدون مورد",
+"No suppliers yet":"لا يوجد موردون بعد",
+"Not used any more":"لم يعد مستخدماً",
+"Notes for the supplier":"ملاحظات للمورد",
+"Nothing matches":"لا توجد نتائج",
+"Nothing to order: low items are already on a purchase order.":"لا شيء للطلب: الأصناف المنخفضة موجودة في أمر شراء.",
+"Older records could not be loaded:":"تعذر تحميل السجلات الأقدم:",
+"On hand":"المتوفر",
+"Open purchase orders":"أوامر الشراء المفتوحة",
+"Order date":"تاريخ الطلب",
+"Order low stock":"اطلب الأصناف المنخفضة",
+"Ordered":"تم الطلب",
+"Ordered {a}, received {b}":"المطلوب {a}، المستلم {b}",
+"Partly received":"مستلم جزئياً",
+"Payment terms":"شروط الدفع",
+"Purchase order":"أمر شراء",
+"Purchase order not found":"أمر الشراء غير موجود",
+"Purchase orders":"أوامر الشراء",
+"Purchasing":"المشتريات",
+"Quantity on hand now":"الكمية المتوفرة الآن",
+"Receive":"استلام",
+"Receive and update stock":"استلام وتحديث المخزون",
+"Receive goods":"استلام البضاعة",
+"Received":"مستلم",
+"Received {n}":"مستلم {n}",
+"Receiving now":"المستلم الآن",
+"SKU / code":"الرمز / الكود",
+"Save":"حفظ",
+"Save as draft":"حفظ كمسودة",
+"Save item":"حفظ الصنف",
+"Save supplier":"حفظ المورد",
+"Search PO no., supplier, item":"ابحث برقم أمر الشراء أو المورد أو الصنف",
+"Search item, SKU, supplier, shelf":"ابحث بالصنف أو الرمز أو المورد أو الرف",
+"Search purchase orders":"البحث في أوامر الشراء",
+"Search stock":"البحث في المخزون",
+"Search supplier, contact, what they supply":"ابحث بالمورد أو الشخص أو ما يورده",
+"Search suppliers":"البحث في الموردين",
+"Select all and copy.":"حدد الكل وانسخ.",
+"Send to supplier":"أرسل للمورد",
+"Sent? Press \"Mark as ordered\" so it shows as waiting for delivery.":"أرسلته؟ اضغط \"تم الطلب\" ليظهر بانتظار التسليم.",
+"Shelf / location":"الرف / المكان",
+"Show":"عرض",
+"Show the last 12 months":"عرض آخر 12 شهراً",
+"Showing open and unpaid orders, plus everything since {d}.":"تُعرض الطلبات المفتوحة وغير المدفوعة، وكل الطلبات منذ {d}.",
+"Still buying from them":"ما زلنا نشتري منهم",
+"Still in use":"ما زال مستخدماً",
+"Stock":"المخزون",
+"Stock could not be loaded:":"تعذر تحميل المخزون:",
+"Stock history":"سجل المخزون",
+"Stock updated.":"تم تحديث المخزون.",
+"Summary text":"نص الملخص",
+"Supplier":"المورد",
+"Supplier name *":"اسم المورد *",
+"Supplier saved":"تم حفظ المورد",
+"Suppliers":"الموردون",
+"Tap again to cancel it":"اضغط مرة أخرى للإلغاء",
+"The expense could not be added:":"تعذرت إضافة المصروف:",
+"The last backup was {n} days ago.":"آخر نسخة احتياطية قبل {n} يوم.",
+"Top products":"أكثر المنتجات مبيعاً",
+"Type how many arrived.":"اكتب الكمية التي وصلت.",
+"Type the item name.":"اكتب اسم الصنف.",
+"Type the quantity.":"اكتب الكمية.",
+"Type the supplier name.":"اكتب اسم المورد.",
+"Unit":"الوحدة",
+"Unit cost":"تكلفة الوحدة",
+"Used":"مستخدم",
+"Usual order quantity":"كمية الطلب المعتادة",
+"Value received":"قيمة المستلم",
+"Warn me when it drops to":"نبهني عندما تنخفض إلى",
+"Week ending":"نهاية الأسبوع",
+"Weekly summary":"الملخص الأسبوعي",
+"What happened":"ماذا حدث",
+"What they supply":"ما يورده",
+"after":"بعد",
+"e.g. Paper cup 8oz white":"مثال: كوب ورقي 8 أونصة أبيض",
+"e.g. cash on delivery, 30 days":"مثال: الدفع عند الاستلام، 30 يوماً",
+"e.g. paper cups, kraft bags":"مثال: أكواب ورقية، أكياس كرافت",
+"e.g. used for AWR-0123":"مثال: استُخدم في AWR-0123",
+"from {n} orders":"من {n} طلبات",
+"vs last week":"مقارنة بالأسبوع الماضي",
+"{a} of {b} lines received":"تم استلام {a} من {b}",
+"{a} walk-in, {b} online":"{a} من المحل، {b} أونلاين",
+"{no} marked as ordered":"{no} تم طلبه",
+"{no} saved":"تم حفظ {no}",
+"{n} draft purchase orders created. Check them, then send.":"تم إنشاء {n} مسودة أمر شراء. راجعها ثم أرسلها.",
+"{n} items low":"{n} أصناف منخفضة",
+"{n} purchase orders waiting":"{n} أوامر شراء بالانتظار",
+"{x} added to Expenses.":"تمت إضافة {x} إلى المصروفات.",
+"{x} now {n}":"{x} الآن {n}",
+"Low stock":"مخزون منخفض",
+"Out of stock":"نفد",
+"Out":"نافد",
+"Low":"منخفض",
+"Waiting value":"قيمة بالانتظار",
+"Late deliveries":"تسليمات متأخرة",
+"Received this month":"المستلم هذا الشهر",
+"Stock value":"قيمة المخزون",
+"Low or out":"منخفض أو نافد",
+"Opening stock":"رصيد افتتاحي",
+"Stock count":"جرد",
+"Counted quantity on the shelf":"الكمية الموجودة فعلياً على الرف",
+"Quantity received":"الكمية المستلمة",
+"Quantity used":"الكمية المستخدمة",
+"Quantity damaged or lost":"الكمية التالفة أو المفقودة",
+"On order":"قيد الطلب",
+"Reorder at":"حد إعادة الطلب",
+"Cost":"التكلفة",
+"Delivery time":"مدة التوصيل",
+"Supplies":"التوريدات",
+"Contact":"التواصل",
+"Expected":"المتوقع",
+"Paper & card":"ورق وكرتون",
+"Cups & mugs":"أكواب ومجات",
+"Bags & boxes":"أكياس وعلب",
+"Vinyl & stickers":"فينيل وملصقات",
+"Fabric & textiles":"أقمشة",
+"Acrylic & wood":"أكريليك وخشب",
+"Ribbons & decor":"شرائط وزينة",
+"sheets":"ورقة",
+"packs":"عبوة",
+"boxes":"علبة",
+"rolls":"لفة",
+"metres":"متر",
+"kg":"كغ",
+"litres":"لتر",
+"bottles":"زجاجة",
+"sets":"طقم",
+"You do not have ERP access. Please use orders.awraaq.ae, or ask an owner.":"ليس لديك صلاحية دخول ERP. استخدم orders.awraaq.ae أو اطلب من أحد الملاك.",
+"ERP access":"صلاحية ERP",
+"ERP access: yes":"صلاحية ERP: نعم",
+"ERP access given":"تم منح صلاحية ERP",
+"ERP access removed":"تم إلغاء صلاحية ERP",
+"Admin: also uses the ERP (money to collect, expenses, stock, purchasing)":"مشرف: يستخدم أيضاً ERP (التحصيل، المصروفات، المخزون، المشتريات)",
+"Only people with ERP access see the full expense list.":"فقط من لديهم صلاحية ERP يرون قائمة المصروفات كاملة.",
+"· Back office: money, stock and management.":"· المكتب الخلفي: المالية والمخزون والإدارة.",
+"Your entries are saved. Only people with ERP access see the full expense list.":"تم حفظ إدخالاتك. فقط من لديهم صلاحية ERP يرون قائمة المصروفات كاملة.",
+"Access for {n}":"صلاحيات {n}",
+"Access saved for {n}. They see it next time they open the app.":"تم حفظ صلاحيات {n}. ستظهر عند فتح التطبيق في المرة القادمة.",
+"Admin: CRM pages plus ERP money and stock":"مشرف: صفحات CRM مع المالية والمخزون في ERP",
+"CRM: {c} of {ct} pages":"CRM: {c} من {ct} صفحات",
+"Choose access":"اختيار الصلاحيات",
+"Clear all":"إلغاء الكل",
+"Delete requests, Shifts, Staff, Setup and backup, changing or removing payments, and editing or deleting expenses always stay with owners. To give someone all of these, set their role to Owner.":"طلبات الحذف، والورديات، والموظفون، والإعدادات والنسخ الاحتياطي، وتعديل أو حذف الدفعات، وتعديل أو حذف المصروفات تبقى دائماً للملاك. لمنح شخص كل ذلك اجعل دوره مالكاً.",
+"ERP: {e} pages":"ERP: {e} صفحات",
+"Everything":"كل شيء",
+"Give them the email and temporary password. They can change it with \"Forgot password?\" on the sign-in page. Afterwards, press \"Choose access\" in the list to pick exactly which pages they can open.":"أعطهم البريد وكلمة المرور المؤقتة، ويمكنهم تغييرها من \"نسيت كلمة المرور؟\" في صفحة الدخول. بعد ذلك اضغط \"اختيار الصلاحيات\" في القائمة لتحديد الصفحات التي يمكنهم فتحها.",
+"No ERP":"بدون ERP",
+"Owner: everything":"مالك: كل شيء",
+"Owners only":"للملاك فقط",
+"Quick start:":"بداية سريعة:",
+"Save access":"حفظ الصلاحيات",
+"Shop staff":"موظف المحل",
+"Shop staff + ERP":"موظف المحل + ERP",
+"Staff member: the CRM pages":"موظف: صفحات CRM",
+"Starts with":"يبدأ بـ",
+"Tick at least one page, or use \"Remove access\" in the list.":"اختر صفحة واحدة على الأقل، أو استخدم \"إيقاف الدخول\" في القائمة.",
+"Tick the pages this person can open. Unticked pages disappear from their menu.":"اختر الصفحات التي يمكن لهذا الشخص فتحها. الصفحات غير المختارة تختفي من قائمته.",
+"CRM: selling":"CRM: البيع",
+"CRM: orders":"CRM: الطلبات",
+"CRM: customers":"CRM: العملاء",
+"ERP: money":"ERP: المالية",
+"ERP: stock":"ERP: المخزون",
+"See totals and amounts owed in the CRM":"رؤية الإجماليات والمبالغ المستحقة في CRM",
+"Expenses (full list)":"المصروفات (القائمة الكاملة)",
+"Reports, profit and weekly summary":"التقارير والأرباح والملخص الأسبوعي",
+"What they can open":"ما يمكنهم فتحه",
+"Your account has no pages switched on yet. Ask an owner.":"لم يتم تفعيل أي صفحة لحسابك بعد. اطلب من أحد الملاك."
 };
 
 let LANG=(()=>{try{return localStorage.getItem('awraaq-lang')==='ar'?'ar':'en'}catch{return 'en'}})();
@@ -1695,6 +2128,25 @@ let orders=[],expenses=[],staff=[],me=null,unsubs=[],editing=null,xEditing=null,
 let formItems=[],formPays=[];
 const isOwner=()=>!!(me&&me.owner);
 const isAdmin=()=>!!(me&&(me.owner||me.role==='admin'));
+/* ERP daily pages (To collect, Expenses, Stock): admins, owners, and any staff member an owner gave ERP access. Reports are owners only. */
+/* ---------- permissions: owners pick, per person, which pages they can open ---------- */
+const PERM_GROUPS=[
+  ['CRM: selling',[['walkin','Walk-in sale'],['take','Online order'],['requests','Requests']]],
+  ['CRM: orders',[['orders','Orders'],['board','Production'],['deliveries','Deliveries']]],
+  ['CRM: customers',[['customers','Customers'],['leads','Pipeline'],['followups','Follow-ups'],['money','See totals and amounts owed in the CRM']]],
+  ['ERP: money',[['collect','To collect'],['expenses','Expenses (full list)'],['reports','Reports, profit and weekly summary']]],
+  ['ERP: stock',[['stock','Inventory'],['purchases','Purchasing'],['suppliers','Suppliers']]]];
+const PERM_KEYS=PERM_GROUPS.flatMap(g=>g[1].map(x=>x[0]));
+const CRM_PERMS=['walkin','take','requests','orders','board','deliveries','customers','leads','followups'],ERP_PERMS=['collect','expenses','reports','stock','purchases','suppliers'];
+const OWNER_ONLY=['approvals','shifts','staff','setup'];
+const PRESETS={staff:CRM_PERMS,erpStaff:[...CRM_PERMS,'collect','expenses','stock','purchases','suppliers'],admin:[...CRM_PERMS,'money','collect','expenses','stock','purchases','suppliers']};
+/* People saved before permissions existed keep what their role gave them. */
+function permsOf(s){if(!s)return{};if(s.perms&&typeof s.perms==='object')return{...s.perms};
+  const list=s.role==='admin'?PRESETS.admin:s.erp?PRESETS.erpStaff:PRESETS.staff;return Object.fromEntries(list.map(k=>[k,true]))}
+const can=k=>!!(me&&(me.owner||(OWNER_ONLY.includes(k)?false:me.perms&&me.perms[k])));
+const canView=v=>OWNER_ONLY.includes(v)?isOwner():can(v);
+const canErp=()=>ERP_PERMS.some(can);
+const canStock=()=>can('stock')||can('purchases')||can('suppliers');
 const staffNames=()=>['Unassigned',...staff.filter(s=>s.active).map(s=>s.name)];
 
 const r2=n=>Math.round((+n||0)*100)/100;
@@ -1702,7 +2154,7 @@ const aed=n=>'AED '+r2(n).toLocaleString('en',{minimumFractionDigits:2,maximumFr
 const aed0=n=>'AED '+r2(n).toLocaleString('en',{maximumFractionDigits:0});
 const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*6e4);return z.toISOString().slice(0,10)};
 const today=()=>iso(new Date());
-const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return iso(d)};
+const addDays=(n,base)=>{const d=base?new Date(base+'T00:00'):new Date();d.setDate(d.getDate()+n);return iso(d)};
 const diff=d=>Math.round((new Date(d+'T00:00')-new Date(today()+'T00:00'))/864e5);
 const LOC=()=>LANG==='ar'?'ar-AE-u-nu-latn':'en-GB';
 const fmtD=d=>d?new Date(d+'T00:00').toLocaleDateString(LOC(),{day:'numeric',month:'short'}):'';
@@ -1754,27 +2206,31 @@ $('outBtn').addEventListener('click',()=>endShiftAndSignOut());
 document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(LANG==='ar'?'en':'ar')));
 
 onAuthStateChanged(auth,async u=>{
-  unsubs.forEach(f=>f());unsubs=[];orders=[];shifts=[];deletedLog=[];custDocs=new Map();leads=[];followups=[];myShift=null;expenses=[];staff=[];requests=[];T=null;tReq=null;W=null;me=null;['ov','rov','waov','payov'].forEach(id=>$(id).hidden=true);
+  unsubs.forEach(f=>f());unsubs=[];orders=[];stItems=[];stSup=[];stPOs=[];live={open:new Map(),owing:new Map(),recent:new Map()};oldOrders=new Map();liveExp=new Map();oldExp=new Map();histFrom=cutoffDate();shifts=[];deletedLog=[];custDocs=new Map();leads=[];followups=[];myShift=null;expenses=[];staff=[];requests=[];T=null;tReq=null;W=null;me=null;['ov','rov','waov','payov'].forEach(id=>$(id).hidden=true);
   if(!u){$('appView').hidden=true;$('loginView').hidden=false;return}
   const email=(u.email||'').toLowerCase(),owner=OWNER_EMAILS.includes(email);
   let s=null;try{const d=await getDoc(doc(db,'staff',u.uid));if(d.exists())s=d.data()}catch{}
   if(!owner&&!(s&&s.active)){await signOut(auth);$('lErr').textContent=t('This account does not have access. Ask the Awraaq admin.');return}
-  const roleOwner=!!(s&&s.active&&s.role==='owner');me={uid:u.uid,email,owner:owner||roleOwner,superOwner:owner,name:s?.name||'Owner',role:owner||roleOwner?'owner':(s.role||'staff')};
-  if(APP==='erp'&&!isAdmin()){me=null;await signOut(auth);$('lErr').textContent=t('The ERP is for owners and admin. Please use orders.awraaq.ae.');return}
+  const roleOwner=!!(s&&s.active&&s.role==='owner');me={uid:u.uid,email,owner:owner||roleOwner,superOwner:owner,name:s?.name||'Owner',perms:permsOf(s),role:owner||roleOwner?'owner':(s.role||'staff')};
+  if(!APP_VIEWS[APP].some(canView)){me=null;await signOut(auth);$('lErr').textContent=t(APP==='erp'?'You do not have ERP access. Please use orders.awraaq.ae, or ask an owner.':'Your account has no pages switched on yet. Ask an owner.');return}
   $('whoName').textContent=me.name;
   $('avatar').textContent=(me.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
-  document.querySelectorAll('.adm,.adm2').forEach(a=>a.hidden=!isAdmin());
-  document.querySelectorAll('.own').forEach(a=>a.hidden=!isOwner());
-  $('xStaffNote').hidden=isAdmin();
+  applyAccess();
   $('loginView').hidden=true;$('appView').hidden=false;$('lPass').value='';
   fillStaticSelects();start();resetExpenseForm();route();if(APP==='crm')startShift();
 });
 
 function start(){
   const note=$('conn');note.hidden=false;note.textContent=t('Loading orders…');
-  unsubs.push(onSnapshot(collection(db,'orders'),s=>{note.hidden=true;orders=s.docs.map(d=>({...d.data(),id:d.id}));render()},
-    e=>{note.hidden=false;note.textContent=t('Orders could not be loaded:')+' '+failMsg(e)}));
-  unsubs.push(onSnapshot(doc(db,'config','main'),s=>{if(s.exists()){const d=s.data();cfg={types:d.types?.length?d.types:cfg.types,cats:d.cats?.length?d.cats:cfg.cats,occasions:d.occasions?.length?d.occasions:cfg.occasions,prefix:d.prefix||'AWR',vat:d.vat!==false,biz:{...DEF_BIZ,...(d.biz||{})},wa:{...DEF_WA,...(d.wa||{})},fees:d.fees||{},seasonOn:Array.isArray(d.seasonOn)?d.seasonOn:[]}}showCfg();fillStaticSelects();if(T&&view==='take')tTiles();if(W&&view==='walkin')wTiles();render();syncPublic()},()=>{}));
+  /* Orders load in three live parts so the app stays fast and inside the free plan as orders grow:
+     everything still open, everything still owed, and everything from the last few months. Older orders load on demand. */
+  const got=new Set(),oerr=e=>{note.hidden=false;note.textContent=t('Orders could not be loaded:')+' '+failMsg(e)};
+  const part=(k,q)=>unsubs.push(onSnapshot(q,s=>{live[k]=new Map(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));got.add(k);if(got.size===3)note.hidden=true;mergeOrders()},oerr));
+  const oc=collection(db,'orders');
+  part('open',query(oc,where('status','in',BOARD)));
+  part('owing',query(oc,where('payStatus','in',['Unpaid','Deposit paid'])));
+  part('recent',query(oc,where('created','>=',histFrom)));
+  unsubs.push(onSnapshot(doc(db,'config','main'),s=>{if(s.exists()){const d=s.data();cfg={types:d.types?.length?d.types:cfg.types,cats:d.cats?.length?d.cats:cfg.cats,occasions:d.occasions?.length?d.occasions:cfg.occasions,prefix:d.prefix||'AWR',vat:d.vat!==false,biz:{...DEF_BIZ,...(d.biz||{})},wa:{...DEF_WA,...(d.wa||{})},fees:d.fees||{},seasonOn:Array.isArray(d.seasonOn)?d.seasonOn:[],lastBackup:d.lastBackup||null}}showCfg();fillStaticSelects();if(T&&view==='take')tTiles();if(W&&view==='walkin')wTiles();render();syncPublic()},()=>{}));
   if(APP==='crm'){unsubs.push(onSnapshot(collection(db,'customers'),s=>{custDocs=new Map(s.docs.map(d=>[d.id,d.data()]));renderCRM()},()=>{}));
     unsubs.push(onSnapshot(collection(db,'leads'),s=>{leads=s.docs.map(d=>({...d.data(),id:d.id}));renderCRM()},()=>{}));
     unsubs.push(onSnapshot(collection(db,'followups'),s=>{followups=s.docs.map(d=>({...d.data(),id:d.id}));renderCRM()},()=>{}))}
@@ -1782,7 +2238,8 @@ function start(){
   unsubs.push(onSnapshot(collection(db,'staff'),s=>{staff=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.name).localeCompare(b.name));renderStaff()},()=>{}));
   if(APP==='erp'&&isOwner())unsubs.push(onSnapshot(collection(db,'deletedOrders'),s=>{deletedLog=s.docs.map(d=>({...d.data(),id:d.id}));renderApprovals()},()=>{}));
   if(APP==='erp'&&isOwner())unsubs.push(onSnapshot(collection(db,'shifts'),s=>{shifts=s.docs.map(d=>({...d.data(),id:d.id})).filter(x=>x.start);renderShifts()},()=>{}));
-  if(APP==='erp'&&isAdmin())unsubs.push(onSnapshot(collection(db,'expenses'),s=>{expenses=s.docs.map(d=>({...d.data(),id:d.id}));renderExpenses();renderReports()},
+  startStock();
+  if(APP==='erp'&&(can('expenses')||can('reports')))unsubs.push(onSnapshot(query(collection(db,'expenses'),where('date','>=',histFrom)),s=>{liveExp=new Map(s.docs.map(d=>[d.id,{...d.data(),id:d.id}]));mergeExpenses()},
     e=>{$('xSum').textContent=t('Expenses could not be loaded:')+' '+failMsg(e)}));
 }
 function fillStaticSelects(){
@@ -1807,8 +2264,27 @@ async function syncPublic(){if(!isOwner())return;
   try{const d=await getDoc(doc(db,'config','public'));if(!d.exists()||JSON.stringify({types:d.data().types,season:d.data().season,typesAr:d.data().typesAr,phone:d.data().phone,ig:d.data().ig,tt:d.data().tt,fees:d.data().fees})!==k)await setDoc(doc(db,'config','public'),pub);syncPublic.last=k}catch{}}
 
 /* ---------- data ---------- */
-const write=(id,data)=>setDoc(doc(db,'orders',id),data);
-const remove=id=>deleteDoc(doc(db,'orders',id));
+const write=(id,data)=>{data={...data,ck:ckey(data.phone)};if(oldOrders.has(id))oldOrders.set(id,{...data,id});return setDoc(doc(db,'orders',id),data)};
+const remove=id=>{oldOrders.delete(id);return deleteDoc(doc(db,'orders',id))};
+
+/* ---------- loading: live window + older history on demand ---------- */
+const WINDOW_MONTHS=3;
+let live={open:new Map(),owing:new Map(),recent:new Map()},oldOrders=new Map(),liveExp=new Map(),oldExp=new Map(),histFrom='',histBusy=null;
+function cutoffDate(){const d=new Date();return iso(new Date(d.getFullYear(),d.getMonth()-WINDOW_MONTHS,1))}
+function mergeOrders(){const m=new Map(oldOrders);for(const k in live)for(const[id,o]of live[k])m.set(id,o);orders=[...m.values()];render()}
+function mergeExpenses(){const m=new Map(oldExp);for(const[id,x]of liveExp)m.set(id,x);expenses=[...m.values()];renderExpenses();renderReports()}
+/* Load orders (and expenses for admins) created on or after `from` that are older than what is already loaded. */
+function ensureHistory(from){
+  from=from||'0000';if(from>=histFrom)return Promise.resolve(false);if(histBusy)return histBusy;
+  const to=histFrom,note=$('conn');note.hidden=false;note.textContent=t('Loading older records…');
+  histBusy=(async()=>{
+    const [os,xs]=await Promise.all([getDocs(query(collection(db,'orders'),where('created','>=',from),where('created','<',to))),
+      APP==='erp'&&(can('expenses')||can('reports'))?getDocs(query(collection(db,'expenses'),where('date','>=',from),where('date','<',to))):null]);
+    os.docs.forEach(d=>oldOrders.set(d.id,{...d.data(),id:d.id}));if(xs)xs.docs.forEach(d=>oldExp.set(d.id,{...d.data(),id:d.id}));
+    histFrom=from;note.hidden=true;mergeOrders();if(xs)mergeExpenses();return true})()
+    .catch(e=>{note.textContent=t('Older records could not be loaded:')+' '+failMsg(e);return false}).finally(()=>{histBusy=null});
+  return histBusy}
+const monthsBack=(n,base)=>{const d=base?new Date(base+'T00:00'):new Date();return iso(new Date(d.getFullYear(),d.getMonth()-n,1))};
 const newId=(c='orders')=>doc(collection(db,c)).id;
 async function nextNo(){
   const maxSeen=orders.reduce((m,o)=>Math.max(m,parseInt(String(o.no||'').split('-').pop(),10)||0),0);
@@ -1818,7 +2294,8 @@ async function nextNo(){
 const stamp=s=>({t:new Date().toISOString(),s,by:me.name});
 async function patchOrder(o,changes,note){
   const hist=[...(o.history||[])];if(note)hist.push(stamp(note));
-  await updateDoc(doc(db,'orders',o.id),{...changes,updatedAt:new Date().toISOString(),updatedBy:me.name,history:hist.slice(-60)});
+  const up={...changes,updatedAt:new Date().toISOString(),updatedBy:me.name,history:hist.slice(-60)};
+  await updateDoc(doc(db,'orders',o.id),up);if(oldOrders.has(o.id))oldOrders.set(o.id,{...oldOrders.get(o.id),...up});
 }
 async function quickStatus(id,s,sel){
   const o=orders.find(x=>x.id===id);if(!o||o.status===s)return;
@@ -1853,7 +2330,7 @@ function renderKpis(){
   const owed=orders.filter(o=>o.status!=='Cancelled').reduce((s,o)=>s+Math.max(0,calc(o).balance),0);
   const month=orders.filter(o=>o.status!=='Cancelled'&&String(o.created||'').startsWith(m)).reduce((s,o)=>s+calc(o).total,0);
   const k=[['Open orders',open.length],['Due today',dueT],['Overdue',over,over>0]];
-  if(isAdmin())k.push(['Still to collect',aed0(owed)],['Sales this month',aed0(month)]);
+  if(can('money'))k.push(['Still to collect',aed0(owed)]);if(can('reports'))k.push(['Sales this month',aed0(month)]);
   $('kpis').innerHTML=k.map(([l,v,w])=>`<div class="kpi${w?' warn':''}"><small>${esc(t(l))}</small><b>${esc(v)}</b></div>`).join('');
   $('pipe').innerHTML=STATUSES.filter(s=>s!=='Cancelled').map(s=>`<button type="button" data-s="${esc(s)}" class="${pipeF===s?'on':''}" style="--c:${SCOL[s]}"><b>${orders.filter(o=>o.status===s).length}</b><span>${esc(t(s))}</span></button>`).join('');
 }
@@ -1869,6 +2346,8 @@ function orderCard(o){
     <div class="oc-foot"><span>${esc(t(o.fulfil))} · ${esc(t(o.delivStatus))}</span><b>${esc(aed(c.total))}</b><button type="button" class="sm" data-rcpt="${esc(o.id)}">${esc(t('Receipt'))}</button></div>
   </div>`;
 }
+const olderBtn=()=>`<p class="older"><span>${esc(t('Showing open and unpaid orders, plus everything since {d}.',{d:fmtLong(histFrom)}))}</span> <button type="button" class="sm" data-older>${esc(t('Load 3 more months'))}</button></p>`;
+$('tblWrap').addEventListener('click',e=>{const b=e.target.closest('[data-older]');if(b){b.disabled=true;ensureHistory(monthsBack(3,histFrom))}});
 function renderTable(){
   {const keep=$('fBy').value,names=[...new Set(orders.map(o=>o.createdBy).filter(Boolean))].sort();$('fBy').innerHTML=`<option value="">${esc(t('Taken by anyone'))}</option>`+names.map(n=>`<option${n===keep?' selected':''}>${esc(n)}</option>`).join('')}
   const list=filtered(),chips=[];
@@ -1876,7 +2355,7 @@ function renderTable(){
   if(phoneF){const c=orders.find(o=>(digits(o.phone)||o.name)===phoneF);chips.push([t('Customer')+': '+(c?c.name:phoneF),'phone'])}
   $('chips').innerHTML=chips.length?`<p>${chips.map(([s,k])=>`<span class="chip">${esc(s)}<button type="button" data-clear="${k}" aria-label="${esc(t('Clear'))}">✕</button></span>`).join(' ')}</p>`:'';
   if(!orders.length){$('tblWrap').innerHTML=`<div class="empty"><h3>${esc(t('No orders yet'))}</h3><p>${esc(t('Add the first order. Old sales can go in too: set their real order date.'))}</p><div class="row"><button class="pri" type="button" data-act="new">+ ${esc(t('New order'))}</button></div></div>`;return}
-  if(!list.length){$('tblWrap').innerHTML=`<div class="empty"><h3>${esc(t('No matching orders'))}</h3><p>${esc(t('Completed and cancelled orders are hidden unless you search or choose "Completed & cancelled".'))}</p></div>`;return}
+  if(!list.length){$('tblWrap').innerHTML=`<div class="empty"><h3>${esc(t('No matching orders'))}</h3><p>${esc(t('Completed and cancelled orders are hidden unless you search or choose "Completed & cancelled".'))}</p></div>`+olderBtn();return}
   const H=['Order','Customer','Items','Due','Status','Payment','Pickup / delivery'].map(h=>`<th>${esc(t(h))}</th>`).join('');
   $('tblWrap').innerHTML=`<div class="tview"><table class="stack"><thead><tr>${H}<th class="num">${esc(t('Total'))}</th><th></th></tr></thead><tbody>${list.map(o=>{
     const c=calc(o);
@@ -1888,7 +2367,7 @@ function renderTable(){
     <td><span class="badge ${payClass(o.payStatus)}">${esc(t(o.payStatus))}</span>${c.balance>0&&o.status!=='Cancelled'?`<small>${esc(t('Owes'))} ${esc(aed(c.balance))}</small>`:''}</td>
     <td>${esc(t(o.fulfil))}<small>${esc(t(o.delivStatus))}</small></td>
     <td class="num">${esc(aed(c.total))}</td>
-    <td class="acts2"><button type="button" class="sm" data-wa="${esc(o.id)}" aria-label="WhatsApp">${ICON.wa}</button><button type="button" class="sm" data-rcpt="${esc(o.id)}">${esc(t('Receipt'))}</button></td></tr>`}).join('')}</tbody></table></div><div class="ocards">${list.map(orderCard).join('')}</div>`;
+    <td class="acts2"><button type="button" class="sm" data-wa="${esc(o.id)}" aria-label="WhatsApp">${ICON.wa}</button><button type="button" class="sm" data-rcpt="${esc(o.id)}">${esc(t('Receipt'))}</button></td></tr>`}).join('')}</tbody></table></div><div class="ocards">${list.map(orderCard).join('')}</div>`+olderBtn();
 }
 
 /* ---------- board ---------- */
@@ -1900,7 +2379,40 @@ function renderBoard(){
       <div class="bt"><b>${esc(o.no)}</b>${pri(o)}<button type="button" class="ghost" data-next="${esc(o.id)}" data-to="${esc(next)}" aria-label="${esc(t('Move to {s}',{s:t(next)}))}" title="${esc(t('Move to {s}',{s:t(next)}))}">${ICON.arrow}</button></div>
       <div class="bn">${esc(o.name)}</div><small>${esc(itemsShort(o)).slice(0,90)}</small><small>${esc(t('Due'))} ${esc(fmtD(o.due))} ${dueTxt(o,'span')} · ${esc(t(o.fulfil))}</small></div>`).join(''):`<div class="none">${esc(t('Nothing here'))}</div>`}</div>`}).join('');
 }
-$('board').addEventListener('click',e=>{const n=e.target.closest('[data-next]');if(n){quickStatus(n.dataset.next,n.dataset.to);return}const c=e.target.closest('.bcard');if(c)openForm(c.dataset.id)});
+$('board').addEventListener('click',e=>{const n=e.target.closest('[data-next]');if(n){quickStatus(n.dataset.next,n.dataset.to);return}const c=e.target.closest('.bcard');if(c)openJob(c.dataset.id)});
+/* ---------- job card: read-only production view (editing happens in Orders) ---------- */
+let jcId=null;
+function jobHTML(o){
+  const it=itemsOf(o),c=calc(o),row=(k,v)=>v?`<div class="jrow"><span>${esc(t(k))}</span><b dir="auto">${v}</b></div>`:'';
+  const del=o.fulfil==='Delivery';
+  return `<div class="jtop"><span class="jst" style="--c:${SCOL[o.status]||'#888'}">${esc(t(o.status))}</span>${pri(o)}</div>
+  <div class="jdue"><small>${esc(t('Due'))}</small><b>${esc(o.due?fmtLong(o.due):t('No date'))}</b>${dueTxt(o,'span')}</div>
+  <h3 class="jh">${esc(t('What to make'))}</h3>
+  <ol class="jitems">${it.map(i=>`<li><b>${esc(+i.qty||1)} ×</b> <span dir="auto">${esc(t(i.type))}</span>${i.desc?`<small dir="auto">${esc(i.desc)}</small>`:''}</li>`).join('')}</ol>
+  <h3 class="jh">${esc(t('Artwork'))}</h3>
+  ${!o.artwork&&!o.artLink?`<p class="hint">${esc(t('No artwork details yet.'))}</p>`:''}${row('Artwork',esc(t(o.artwork||'')))}${o.artLink?`<div class="jrow"><span>${esc(t('File'))}</span><b><a href="${esc(/^https?:/i.test(o.artLink)?o.artLink:'https://'+o.artLink)}" target="_blank" rel="noopener">${esc(t('Open artwork'))} ↗</a></b></div>`:''}
+  ${o.notes?`<h3 class="jh">${esc(t('Notes'))}</h3><p class="jnotes" dir="auto">${esc(o.notes)}</p>`:''}
+  <h3 class="jh">${esc(t('Customer and handover'))}</h3>
+  ${row('Customer',esc(o.name))}${row('Phone',`<a href="tel:${esc(digits(o.phone))}">${esc(o.phone)}</a>`)}
+  ${row('Handover',esc(t(o.fulfil))+(del&&o.delivDate?' · '+esc(fmtD(o.delivDate)):''))}
+  ${del?row('Address',esc([o.emirate,o.address].filter(Boolean).join(', '))):''}
+  ${row('Occasion',esc(t(o.occasion||'')))}${row('Assigned to',esc(t(o.assigned||'')))}
+  ${row('Payment',esc(t(o.payStatus||''))+(c.balance>0&&o.status!=='Cancelled'?` · ${esc(t('Owes'))} ${esc(aed(c.balance))}`:''))}
+  ${row('Taken by',esc(o.createdBy||''))}`;
+}
+function openJob(id){const o=orders.find(x=>x.id===id);if(!o)return;jcId=id;
+  $('jcTitle').textContent=o.no+' · '+o.name;$('jcBody').innerHTML=jobHTML(o);
+  const i=BOARD.indexOf(o.status),next=i>=0&&i<BOARD.length-1?BOARD[i+1]:'Completed';
+  $('jcNext').hidden=!OPEN(o.status);$('jcNext').dataset.to=next;$('jcNext').textContent=t('Move to {s}',{s:t(next)});
+  $('jcov').hidden=false}
+const closeJob=()=>{$('jcov').hidden=true;jcId=null};
+$('jcClose').addEventListener('click',closeJob);
+$('jcov').addEventListener('click',e=>{if(e.target===$('jcov'))closeJob()});
+$('jcNext').addEventListener('click',async()=>{const id=jcId;if(!id)return;await quickStatus(id,$('jcNext').dataset.to);const o=orders.find(x=>x.id===id);if(o&&BOARD.includes(o.status))openJob(id);else closeJob()});
+$('jcEdit').addEventListener('click',()=>{const id=jcId;closeJob();location.hash='#orders';setTimeout(()=>openForm(id),60)});
+$('jcPrint').addEventListener('click',()=>{const o=orders.find(x=>x.id===jcId);if(!o)return;
+  $('printSheet').innerHTML=`<h1>awraaq · ${esc(t('Job card'))} · ${esc(o.no)}</h1><div class="jcprint">${jobHTML(o)}</div>`;
+  printNow('printing-sheet',$('printSheet').innerHTML,t('Job card')+' '+o.no)});
 $('board').addEventListener('dragstart',e=>{const c=e.target.closest('.bcard');if(!c)return;dragId=c.dataset.id;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId)}catch{}});
 $('board').addEventListener('dragend',e=>{e.target.closest('.bcard')?.classList.remove('dragging');document.querySelectorAll('.col.over').forEach(c=>c.classList.remove('over'))});
 $('board').addEventListener('dragover',e=>{const col=e.target.closest('.col');if(!col||!dragId)return;e.preventDefault();document.querySelectorAll('.col.over').forEach(c=>c!==col&&c.classList.remove('over'));col.classList.add('over')});
@@ -1955,7 +2467,7 @@ window.addEventListener('afterprint',()=>document.body.classList.remove('printin
 
 /* ---------- to collect ---------- */
 function renderCollect(){
-  if(!isAdmin())return;
+  if(!can('collect'))return;
   const all=orders.filter(o=>o.status!=='Cancelled'&&calc(o).balance>0);
   $('navCol').textContent=all.length||'';
   const q=$('colq').value.trim().toLowerCase(),f=$('colF').value;
@@ -2108,7 +2620,8 @@ function expFiltered(){
     .sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 }
 function renderExpenses(){
-  if(!isAdmin())return;
+  if(!can('expenses'))return;
+  {const xf=$('xFrom').value;if((xf||'0000')<histFrom)ensureHistory(xf)}
   const list=expFiltered(),tot=list.reduce((s,e)=>s+(+e.amount||0),0);
   $('xSum').textContent=t('{n} expenses · total {t}',{n:list.length,t:aed(tot)});
   if(!expenses.length){$('expWrap').innerHTML=`<div class="empty"><h3>${esc(t('No expenses yet'))}</h3><p>${esc(t('Use the form above. Old expenses can be entered with their real date.'))}</p></div>`;return}
@@ -2140,7 +2653,7 @@ function group(list,key,val){const m=new Map();for(const r of list){const k=r[ke
 function bars(el,rows){const max=Math.max(1,...rows.map(r=>r[1]));$(el).innerHTML=rows.length?rows.map(([k,v])=>`<p><span class="l"><span>${esc(t(k))}</span><b>${esc(aed0(v))}</b></span><span class="t"><i style="width:${Math.max(1,v/max*100).toFixed(1)}%"></i></span></p>`).join(''):`<p style="color:var(--mute)">${esc(t('Nothing in this period.'))}</p>`}
 function monthly(){
   const out=[],d=new Date();d.setDate(1);
-  for(let i=11;i>=0;i--){const m=new Date(d.getFullYear(),d.getMonth()-i,1),key=iso(m).slice(0,7);
+  for(let i=11;i>=0;i--){const m=new Date(d.getFullYear(),d.getMonth()-i,1),key=iso(m).slice(0,7);if(key<histFrom.slice(0,7))continue;
     const s=orders.filter(o=>o.status!=='Cancelled'&&String(o.created||'').startsWith(key)).map(o=>calc(o));
     const ex=expenses.filter(e=>String(e.date||'').startsWith(key)).reduce((a,e)=>a+(+e.amount||0),0);
     const sales=s.reduce((a,c)=>a+c.total,0),paid=paysIn(key+'-01',key+'-31').reduce((a,p)=>a+(+p.amount||0),0);
@@ -2148,7 +2661,8 @@ function monthly(){
   return out;
 }
 function renderReports(){
-  if(!isAdmin())return;
+  if(!can('reports'))return;
+  {const[f0]=period();if((f0||'0000')<histFrom)ensureHistory(f0)}
   const[f,tt]=period(),s=salesIn(f,tt),e=expIn(f,tt),p=paysIn(f,tt);
   const sales=s.reduce((a,o)=>a+o.total,0),owed=s.reduce((a,o)=>a+Math.max(0,o.balance),0),coll=p.reduce((a,x)=>a+(+x.amount||0),0),exp=e.reduce((a,x)=>a+(+x.amount||0),0),profit=sales-exp;
   const k=[['Sales',aed0(sales)],['Payments received',aed0(coll)],['Still to collect',aed0(owed),owed>0?'warn':''],['Expenses',aed0(exp)],['Profit',aed0(profit),profit<0?'warn':'good'],['Orders',s.length]];
@@ -2157,11 +2671,12 @@ function renderReports(){
   bars('rProd',group(it,'type','amount'));bars('rChan',group(s,'source','total'));bars('rStaff',group(s,'assigned','total'));bars('rCat',group(e,'category','amount'));
   bars('rOccB',group(s.map(o=>({...o,occasion:o.occasion||'No occasion'})),'occasion','total'));bars('rPay',group(p.map(x=>({...x,method:x.method||'Not recorded'})),'method','amount'));
   const M=monthly();
-  $('rMonthly').innerHTML=`<table class="stack"><thead><tr><th>${esc(t('Month'))}</th>${['Sales','Payments received','Expenses','Profit','Orders'].map(h=>`<th class="num">${esc(t(h))}</th>`).join('')}</tr></thead><tbody>${M.map(m=>`<tr><td>${esc(m.label)}</td><td class="num">${esc(aed0(m.sales))}</td><td class="num">${esc(aed0(m.paid))}</td><td class="num">${esc(aed0(m.exp))}</td><td class="num${m.profit<0?' late':''}">${esc(aed0(m.profit))}</td><td class="num">${m.n}</td></tr>`).join('')}</tbody></table>`;
+  $('rMonthly').innerHTML=`<table class="stack"><thead><tr><th>${esc(t('Month'))}</th>${['Sales','Payments received','Expenses','Profit','Orders'].map(h=>`<th class="num">${esc(t(h))}</th>`).join('')}</tr></thead><tbody>${M.map(m=>`<tr><td>${esc(m.label)}</td><td class="num">${esc(aed0(m.sales))}</td><td class="num">${esc(aed0(m.paid))}</td><td class="num">${esc(aed0(m.exp))}</td><td class="num${m.profit<0?' late':''}">${esc(aed0(m.profit))}</td><td class="num">${m.n}</td></tr>`).join('')}</tbody></table>`+(histFrom>monthsBack(11)?`<p class="older"><button type="button" class="sm" data-older12>${esc(t('Show the last 12 months'))}</button></p>`:'');
 }
 function setPreset(pr){const d=new Date(),y=d.getFullYear(),m=d.getMonth();
   const map={m3:[iso(new Date(y,m-3,d.getDate())),today()],month:[iso(new Date(y,m,1)),today()],last:[iso(new Date(y,m-1,1)),iso(new Date(y,m,0))],week:[addDays(-6),today()],year:[iso(new Date(y,0,1)),today()],all:['','']};
   if(map[pr]){[$('rFrom').value,$('rTo').value]=map[pr];renderReports()}}
+$('rMonthly').addEventListener('click',e=>{const b=e.target.closest('[data-older12]');if(b){b.disabled=true;ensureHistory(monthsBack(11))}});
 $('rPreset').addEventListener('change',e=>{setPreset(e.target.value);e.target.value=''});
 ['rFrom','rTo','rOcc'].forEach(id=>$(id).addEventListener('input',renderReports));
 
@@ -2380,7 +2895,7 @@ $('rPrint').addEventListener('click',()=>{if(!rUrl)return;$('printImg').src=rUrl
 
 /* ---------- setup ---------- */
 const BF=[['b_name','name'],['b_nameAr','nameAr'],['b_tag','tag'],['b_addr','addr'],['b_phone','phone'],['b_email','email'],['b_ig','ig'],['b_tt','tt'],['b_web','web'],['b_trn','trn'],['b_title','title'],['b_foot','foot']];
-function showCfg(){
+function showCfg(){renderBackupInfo();
   $('sTypes').value=cfg.types.join('\n');$('sCats').value=cfg.cats.join('\n');$('sOcc').value=cfg.occasions.join('\n');$('sPrefix').value=cfg.prefix;$('sVat').checked=!!cfg.vat;
   for(const[id,k]of BF)if(document.activeElement!==$(id))$(id).value=cfg.biz[k]||'';
   showLogo(pendingLogo??cfg.biz.logo);
@@ -2418,20 +2933,41 @@ $('bPrev').addEventListener('click',()=>{
 
 /* ---------- staff ---------- */
 const secondary=initializeApp(firebaseConfig,'staff-creator');const secAuth=getAuth(secondary);
+const roleName=r=>r==='owner'?'Owner':r==='admin'?'Admin':'Staff member';
+function accessSummary(s){if((s.role||'staff')==='owner')return t('Everything');const p=permsOf(s),c=CRM_PERMS.filter(k=>p[k]).length,e=ERP_PERMS.filter(k=>p[k]).length;
+  return t('CRM: {c} of {ct} pages',{c,ct:CRM_PERMS.length})+' · '+(e?t('ERP: {e} pages',{e}):t('No ERP'))}
 function renderStaff(){
   if(!isOwner())return;
-  const owners=OWNER_EMAILS.map(e=>`<tr><td>${esc(t('Owner'))}<small>${esc(t('Set in the system settings'))}</small></td><td>${esc(e)}</td><td>${esc(t('Owner'))}</td><td>${esc(t('Active'))}</td><td></td></tr>`).join('');
-  $('staffWrap').innerHTML=`<table class="stack"><thead><tr>${['Name','Email','Role','Access'].map(h=>`<th>${esc(t(h))}</th>`).join('')}<th></th></tr></thead><tbody>${owners}${staff.map(s=>`<tr><td>${esc(s.name)}<small>${esc(t('Added'))} ${esc(fmtD(s.created))}</small></td><td>${esc(s.email)}</td>
-    <td>${s.id===me.uid?esc(t((r=>r==='owner'?'Owner':r==='admin'?'Admin':'Staff member')(s.role))):`<select data-role="${esc(s.id)}" aria-label="${esc(t('Role'))}">${['staff','admin','owner'].map(r=>`<option value="${r}"${r===(s.role||'staff')?' selected':''}>${esc(t((r=>r==='owner'?'Owner':r==='admin'?'Admin':'Staff member')(r)))}</option>`).join('')}</select>`}</td>
-    <td>${s.active?esc(t('Active')):`<span class="late">${esc(t('Removed'))}</span>`}</td>
+  const owners=OWNER_EMAILS.map(e=>`<tr><td>${esc(t('Owner'))}<small>${esc(t('Set in the system settings'))}</small></td><td>${esc(e)}</td><td>${esc(t('Owner'))}</td><td>${esc(t('Everything'))}</td><td></td></tr>`).join('');
+  $('staffWrap').innerHTML=`<table class="stack"><thead><tr>${['Name','Email','Role','What they can open'].map(h=>`<th>${esc(t(h))}</th>`).join('')}<th></th></tr></thead><tbody>${owners}${staff.map(s=>`<tr><td>${esc(s.name)}<small>${esc(t('Added'))} ${esc(fmtD(s.created))}</small>${s.active?'':`<small class="late">${esc(t('Removed'))}</small>`}</td><td>${esc(s.email)}</td>
+    <td>${s.id===me.uid?esc(t(roleName(s.role))):`<select data-role="${esc(s.id)}" aria-label="${esc(t('Role'))}">${['staff','admin','owner'].map(r=>`<option value="${r}"${r===(s.role||'staff')?' selected':''}>${esc(t(roleName(r)))}</option>`).join('')}</select>`}</td>
+    <td>${esc(accessSummary(s))}${(s.role||'staff')!=='owner'?`<div><button type="button" class="sm" data-perm="${esc(s.id)}">${esc(t('Choose access'))}</button></div>`:''}</td>
     <td>${s.id===me.uid?'':`<button type="button" class="sm" data-active="${esc(s.id)}">${esc(t(s.active?'Remove access':'Give access back'))}</button>`}</td></tr>`).join('')}</tbody></table>`;
+  if(!$('permov').hidden&&permFor)permDraw();
 }
+/* ---------- access drawer ---------- */
+let permFor=null,permDraft={};
+function openPerms(id){const s=staff.find(x=>x.id===id);if(!s)return;permFor=id;permDraft=permsOf(s);$('permTitle').textContent=t('Access for {n}',{n:s.name});$('permMsg').textContent='';permDraw();$('permov').hidden=false}
+function permDraw(){
+  $('permBody').innerHTML=PERM_GROUPS.map(([g,list])=>`<fieldset><legend>${esc(t(g))}</legend>${list.map(([k,l])=>`<label class="chk"><input type="checkbox" data-pk="${k}"${permDraft[k]?' checked':''}> ${esc(t(l))}</label>`).join('')}</fieldset>`).join('')+
+    `<fieldset><legend>${esc(t('Owners only'))}</legend><p class="hint">${esc(t('Delete requests, Shifts, Staff, Setup and backup, changing or removing payments, and editing or deleting expenses always stay with owners. To give someone all of these, set their role to Owner.'))}</p></fieldset>`;
+}
+$('permBody').addEventListener('change',e=>{const c=e.target.closest('[data-pk]');if(c)permDraft[c.dataset.pk]=c.checked});
+$('permPresets').addEventListener('click',e=>{const b=e.target.closest('[data-preset]');if(!b)return;const list=b.dataset.preset==='none'?[]:b.dataset.preset==='all'?PERM_KEYS:PRESETS[b.dataset.preset];permDraft=Object.fromEntries(PERM_KEYS.map(k=>[k,list.includes(k)]));permDraw()});
+$('permClose').addEventListener('click',()=>{$('permov').hidden=true;permFor=null});
+$('permov').addEventListener('click',e=>{if(e.target===$('permov')){$('permov').hidden=true;permFor=null}});
+$('permSave').addEventListener('click',async()=>{const s=staff.find(x=>x.id===permFor);if(!s)return;
+  const perms=Object.fromEntries(PERM_KEYS.map(k=>[k,!!permDraft[k]]));
+  if(!CRM_PERMS.some(k=>perms[k])&&!ERP_PERMS.some(k=>perms[k])){$('permMsg').textContent=t('Tick at least one page, or use "Remove access" in the list.');return}
+  $('permSave').disabled=true;
+  try{await updateDoc(doc(db,'staff',s.id),{perms});toast(t('Access saved for {n}. They see it next time they open the app.',{n:s.name}));$('permov').hidden=true;permFor=null}
+  catch(e){$('permMsg').textContent=failMsg(e)}finally{$('permSave').disabled=false}});
 $('nAdd').addEventListener('click',async()=>{
   const name=$('nName').value.trim(),email=$('nEmail').value.trim().toLowerCase(),pw=$('nPass').value,role=$('nRole').value,m=$('nMsg');
   if(!name||!email||pw.length<8){m.textContent=t('Add a name, an email and a password of at least 8 characters.');return}
   $('nAdd').disabled=true;m.textContent=t('Adding…');
   try{const cred=await createUserWithEmailAndPassword(secAuth,email,pw);
-    await setDoc(doc(db,'staff',cred.user.uid),{name,email,role,active:true,created:today()});
+    await setDoc(doc(db,'staff',cred.user.uid),{name,email,role,active:true,created:today(),perms:Object.fromEntries(PERM_KEYS.map(k=>[k,(PRESETS[role]||PRESETS.staff).includes(k)]))});
     await signOut(secAuth);
     m.textContent=t('{name} can now sign in with {email} and the temporary password.',{name,email});$('nName').value=$('nEmail').value=$('nPass').value=''}
   catch(e){m.textContent=e.code==='auth/email-already-in-use'?t('This email already has an account. If they were removed, use "Give access back" in the list.'):e.code==='auth/invalid-email'?t('That email is not valid.'):e.code==='auth/weak-password'?t('Choose a stronger password.'):failMsg(e)}
@@ -2439,6 +2975,7 @@ $('nAdd').addEventListener('click',async()=>{
 });
 $('staffWrap').addEventListener('click',async e=>{const b=e.target.closest('[data-active]');if(!b)return;const s=staff.find(x=>x.id===b.dataset.active);if(!s)return;
   try{await updateDoc(doc(db,'staff',s.id),{active:!s.active});toast(s.name+' · '+t(s.active?'can no longer sign in':'can sign in again'))}catch(err){toast(failMsg(err))}});
+$('staffWrap').addEventListener('click',e=>{const b=e.target.closest('[data-perm]');if(b)openPerms(b.dataset.perm)});
 $('staffWrap').addEventListener('change',async e=>{const sel=e.target.closest('[data-role]');if(!sel)return;
   try{await updateDoc(doc(db,'staff',sel.dataset.role),{role:sel.value});toast(t('Role changed'))}catch(err){toast(failMsg(err))}});
 
@@ -2913,7 +3450,7 @@ function renderCustomers(){
   const list=[...map.values()].filter(c=>(!q||[c.name,c.phone,c.company,(c.tags||[]).join(' ')].join(' ').toLowerCase().includes(q))&&(!tag||(c.tags||[]).includes(tag))).sort((a,b)=>String(b.last||'').localeCompare(String(a.last||''))||b.n-a.n);
   $('cCount').textContent=t('{n} customers',{n:list.length});
   if(!list.length){$('custWrap').innerHTML=`<div class="empty"><h3>${esc(t('No customers yet'))}</h3><p>${esc(t('Customers appear here from their orders, matched by phone number. You can also add one with "Add customer".'))}</p></div>`;return}
-  const money=isAdmin();
+  const money=can('money');
   $('custWrap').innerHTML=`<table class="stack"><thead><tr><th>${esc(t('Customer'))}</th><th>${esc(t('Phone'))}</th><th class="num">${esc(t('Orders'))}</th>${money?`<th class="num">${esc(t('Total spent'))}</th>`:''}<th>${esc(t('Last order'))}</th><th>${esc(t('Next follow-up'))}</th></tr></thead><tbody>${list.slice(0,400).map(c=>`<tr class="click" data-cp="${esc(c.k)}"><td><b dir="auto">${esc(c.name||'—')}</b><small>${esc(c.company||t(c.kind||''))}</small>${c.tags?.length?`<div class="ctags">${tagHtml(c.tags)}</div>`:''}</td><td dir="ltr">${esc(c.phone||'')}</td><td class="num">${c.n}${c.leadsOpen?`<small>${esc(t('{n} open leads',{n:c.leadsOpen}))}</small>`:''}</td>${money?`<td class="num">${esc(aed(c.spent))}${c.owed>0?`<small class="late">${esc(t('Owes {x}',{x:aed(c.owed)}))}</small>`:''}</td>`:''}<td>${c.last?esc(fmtD(c.last)):'—'}</td><td>${c.fu?`<span class="${dueClass(c.fu.due)}">${esc(fuWhen(c.fu.due))}</span><small dir="auto">${esc(c.fu.title)}</small>`:'—'}</td></tr>`).join('')}</tbody></table>`;
 }
 $('custWrap').addEventListener('click',e=>{const r=e.target.closest('[data-cp]');if(r)openCustomer(r.dataset.cp)});
@@ -2926,13 +3463,21 @@ function openCustomer(k,draft){
   $('cp_email').value=d.email||'';$('cp_company').value=d.company||c.company||'';$('cp_kind').innerHTML=opts(KINDS,d.custType||c.kind||'Individual');
   $('cp_emirate').innerHTML=`<option value="">—</option>`+opts(EMIR,d.emirate||'');$('cp_area').value=d.area||'';$('cp_bday').value=d.birthday||'';
   $('cp_tags').value=(d.tags||[]).join(', ');$('cpMsg').textContent='';$('cpLogTxt').value='';
-  cpRender();$('cpov').hidden=false;setTimeout(()=>(c.n||custDocs.has(k)?$('cpLogTxt'):$('cp_name')).focus(),50);
+  cpRender();$('cpov').hidden=false;loadCustomerHistory(k,d.phone||c.phone);setTimeout(()=>(c.n||custDocs.has(k)?$('cpLogTxt'):$('cp_name')).focus(),50);
 }
+const custLoaded=new Set();
+/* Older orders for this customer (outside the live window) are fetched when their profile opens. */
+async function loadCustomerHistory(k,phone){
+  if(!k||k.startsWith('n:')||custLoaded.has(k))return;custLoaded.add(k);
+  try{const qs=[getDocs(query(collection(db,'orders'),where('ck','==',k)))];if(phone)qs.push(getDocs(query(collection(db,'orders'),where('phone','==',phone))));
+    const have=new Set(orders.map(o=>o.id));let added=0;
+    for(const s of await Promise.all(qs))for(const d of s.docs)if(!have.has(d.id)){oldOrders.set(d.id,{...d.data(),id:d.id});have.add(d.id);added++}
+    if(added)mergeOrders()}catch(e){custLoaded.delete(k)}}
 function cpRender(){
   if(!cpKey||$('cpov').hidden&&!cpKey)return;const k=cpKey,c=customerIndex().get(k)||{n:0,spent:0,owed:0,ids:[]},d=custDocs.get(k)||{};
   const ph=$('cp_phone').value||c.phone||'';
   $('cpWa').href=waLink(ph);$('cpCall').href='tel:'+ph.replace(/\s/g,'');$('cpWa').hidden=$('cpCall').hidden=!ph;
-  const money=isAdmin();
+  const money=can('money');
   $('cpStats').innerHTML=[[t('Orders'),c.n],money?[t('Total spent'),aed(c.spent)]:null,money&&c.owed>0?[t('Owes'),aed(c.owed)]:null,[t('Customer since'),c.first&&c.first!=='9999'?fmtD(c.first):'—'],[t('Last order'),c.last?fmtD(c.last):'—']].filter(Boolean).map(([l,v])=>`<div><small>${esc(l)}</small><b>${esc(v)}</b></div>`).join('');
   const log=[...(d.log||[])].reverse();
   $('cpLog').innerHTML=log.length?log.map(x=>`<li><span class="lk lk-${esc(String(x.kind||'Note').toLowerCase())}">${esc(t(x.kind||'Note'))}</span><p dir="auto">${esc(x.text)}</p><small>${esc(x.by||'')} · ${esc(fmtD(String(x.at).slice(0,10)))} ${esc(new Date(x.at).toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit',hour12:true}))}</small></li>`).join(''):`<li class="nopay">${esc(t('No notes yet. Log calls, WhatsApp chats and visits here so everyone knows the story.'))}</li>`;
@@ -3109,15 +3654,378 @@ $('rqList').addEventListener('click',e=>{const b=e.target.closest('[data-rqlead]
 
 function renderCRM(){if(APP!=='crm')return;renderCustomers();renderPipeline();renderFollowups();if(cpKey&&!$('cpov').hidden)cpRender()}
 
+/* ================= Backup (Setup) and weekly summary (Reports) ================= */
+const BACKUP_COLS=['orders','expenses','customers','leads','followups','requests','staff','shifts','deletedOrders','config','counters','items','suppliers','purchases','stockMoves'];
+const flat=v=>v==null?'':typeof v==='object'?(v.toDate?v.toDate().toISOString():JSON.stringify(v)):v;
+const cut=v=>{const x=flat(v);return typeof x==='string'&&x.length>32000?x.slice(0,32000)+'…':x};
+function backupAge(){const b=cfg.lastBackup;return b&&b.at?Math.floor((Date.now()-new Date(b.at))/864e5):null}
+function renderBackupInfo(){
+  if(!$('bkInfo'))return;const b=cfg.lastBackup,age=backupAge();
+  $('bkInfo').textContent=b&&b.at?t('Last backup: {d} by {by}.',{d:fmtLong(String(b.at).slice(0,10)),by:b.by||''}):t('No backup downloaded yet.');
+  const due=isOwner()&&APP==='erp'&&(age===null||age>=7);
+  if($('bkNote')){$('bkNote').hidden=!due;if(due)$('bkNoteTxt').textContent=age===null?t('No backup has been downloaded yet.'):t('The last backup was {n} days ago.',{n:age})}
+}
+async function downloadBackup(){
+  const btn=$('bkBtn'),msg=$('bkMsg');
+  if(!window.XLSX){msg.textContent=t('Excel export could not load. Check the internet and reload.');return}
+  btn.disabled=true;msg.textContent=t('Collecting everything…');
+  try{
+    const data={};for(const c of BACKUP_COLS){try{const s=await getDocs(collection(db,c));data[c]=s.docs.map(d=>({id:d.id,...d.data()}))}catch(e){data[c]=[]}}
+    const wb=XLSX.utils.book_new(),when=new Date().toISOString();
+    const about=[['Awraaq full backup'],['Downloaded',when],['By',me.name],[],['Collection','Records'],...BACKUP_COLS.map(c=>[c,data[c].length])];
+    XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(about),'About');
+    const items=[],pays=[];
+    for(const o of data.orders){for(const i of itemsOf(o))items.push({order:o.no,orderId:o.id,created:o.created,customer:o.name,type:i.type,description:i.desc||'',qty:i.qty,unit:i.unit,amount:r2((+i.qty||0)*(+i.unit||0))});
+      for(const p of paymentsOf(o))pays.push({order:o.no,orderId:o.id,customer:o.name,date:p.date,amount:p.amount,method:p.method,by:p.by,at:p.at||''})}
+    const add=(name,rows)=>{const keys=[...new Set(rows.flatMap(r=>Object.keys(r)))];const ws=XLSX.utils.aoa_to_sheet([keys,...rows.map(r=>keys.map(k=>cut(r[k])))]);if(rows.length)ws['!autofilter']={ref:ws['!ref']};XLSX.utils.book_append_sheet(wb,ws,name.slice(0,31))};
+    for(const c of BACKUP_COLS){add(c,data[c]);if(c==='orders'){add('order items',items);add('order payments',pays)}}
+    const day=today();
+    download(`awraaq-backup-${day}.xlsx`,new Blob([XLSX.write(wb,{bookType:'xlsx',type:'array'})],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+    setTimeout(()=>download(`awraaq-backup-${day}.json`,new Blob([JSON.stringify({app:'awraaq',version:1,at:when,by:me.name,data},(k,v)=>v&&v.toDate?v.toDate().toISOString():v)],{type:'application/json'})),600);
+    const total=BACKUP_COLS.reduce((a,c)=>a+data[c].length,0);
+    try{cfg={...cfg,lastBackup:{at:when,by:me.name,records:total}};await saveCfgDoc(cfg)}catch{}
+    /* one-time tidy-up: give old orders a customer key so customer history can find them */
+    const miss=data.orders.filter(o=>!o.ck&&ckey(o.phone)).slice(0,300);
+    for(const o of miss){try{await updateDoc(doc(db,'orders',o.id),{ck:ckey(o.phone)})}catch{break}}
+    msg.textContent=t('Backup downloaded: {n} records in 2 files (Excel and a .json copy). Keep both on your laptop.',{n:total});renderBackupInfo();
+  }catch(e){msg.textContent=failMsg(e)}finally{btn.disabled=false}
+}
+if($('bkBtn'))$('bkBtn').addEventListener('click',downloadBackup);
+if($('bkGo'))$('bkGo').addEventListener('click',()=>{location.hash='#setup';setTimeout(()=>$('bkCard')?.scrollIntoView({behavior:'smooth'}),80)});
+
+/* ---------- weekly summary ---------- */
+const pct=(a,b)=>b>0?Math.round((a-b)/b*100):null;
+function weekText(end){
+  end=end||today();const start=addDays(-6,end),pStart=addDays(-13,end),pEnd=addDays(-7,end);
+  const sales=(f,tt)=>orders.filter(o=>o.status!=='Cancelled'&&inR(o.created||'',f,tt)).map(o=>({...o,...calc(o)}));
+  const pay=(f,tt)=>{let n=0;for(const o of orders){if(o.status==='Cancelled')continue;for(const p of paymentsOf(o)){const d=p.date||o.created||'';if(inR(d,f,tt))n+=+p.amount||0}}return n};
+  const exp=(f,tt)=>expenses.filter(e=>inR(e.date||'',f,tt)).reduce((a,e)=>a+(+e.amount||0),0);
+  const s=sales(start,end),ps=sales(pStart,pEnd),tot=s.reduce((a,o)=>a+o.total,0),ptot=ps.reduce((a,o)=>a+o.total,0);
+  const walk=s.filter(o=>o.source==='Walk-in').length,col=pay(start,end),ex=exp(start,end);
+  const owing=orders.filter(o=>o.status!=='Cancelled'&&calc(o).balance>0.009),owed=owing.reduce((a,o)=>a+calc(o).balance,0);
+  const tdy=today(),wk=addDays(7,tdy),open=orders.filter(o=>OPEN(o.status));
+  const dueSoon=open.filter(o=>o.due&&o.due>=tdy&&o.due<=wk).length,late=open.filter(o=>o.due&&o.due<tdy).length;
+  const done=orders.filter(o=>o.status==='Completed'&&inR(o.completedOn||'',start,end)).length;
+  const top=group(itemsIn(s),'type','amount').slice(0,3);
+  const firstBy=new Map();for(const o of orders){const k=ckey(o.phone)||o.name;const c=o.created||'';if(!firstBy.has(k)||c<firstBy.get(k))firstBy.set(k,c)}
+  const newCust=[...firstBy.values()].filter(d=>inR(d,start,end)).length;
+  const ch=pct(tot,ptot),arrow=ch===null?'':ch>=0?` (▲ ${ch}% ${t('vs last week')})`:` (▼ ${Math.abs(ch)}% ${t('vs last week')})`;
+  const L=[`${t('Awraaq · Weekly summary')}`,`${fmtD(start)} – ${fmtLong(end)}`,'',
+    `${t('Sales')}: ${aed0(tot)}${arrow}`,
+    `${t('Orders')}: ${s.length} (${t('{a} walk-in, {b} online',{a:walk,b:s.length-walk})})`,
+    `${t('Payments received')}: ${aed0(col)}`,`${t('Expenses')}: ${aed0(ex)}`,`${t('Profit')}: ${aed0(tot-ex)}`,'',
+    `${t('Still to collect')}: ${aed0(owed)} ${t('from {n} orders',{n:owing.length})}`,
+    `${t('Due in the next 7 days')}: ${dueSoon}${late?' · '+t('{n} late',{n:late}):''}`,
+    `${t('Completed this week')}: ${done}`,`${t('New customers')}: ${newCust}`];
+  if(top.length){L.push('',t('Top products')+':');top.forEach(([k,v],i)=>L.push(`${i+1}. ${t(k)} — ${aed0(v)}`))}
+  if(typeof stockSummary==='function'){const st=stockSummary();if(st)L.push('',`${t('Stock')}: ${t('{n} items low',{n:st.low})}${st.openPo?' · '+t('{n} purchase orders waiting',{n:st.openPo}):''}`)}
+  return L.join('\n');
+}
+function openWeekly(){$('wkEnd').value=today();$('wkText').value=weekText(today());$('wkMsg').textContent='';$('wkov').hidden=false}
+if($('wkBtn')){
+  $('wkBtn').addEventListener('click',async()=>{await ensureHistory(addDays(-13));openWeekly()});
+  $('wkEnd').addEventListener('input',async()=>{const e=$('wkEnd').value||today();await ensureHistory(addDays(-13,e));$('wkText').value=weekText(e)});
+  $('wkClose').addEventListener('click',()=>$('wkov').hidden=true);
+  $('wkov').addEventListener('click',e=>{if(e.target===$('wkov'))$('wkov').hidden=true});
+  $('wkCopy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('wkText').value);$('wkMsg').textContent=t('Copied. Paste it into WhatsApp or email.')}catch{$('wkText').select();$('wkMsg').textContent=t('Select all and copy.')}});
+  $('wkWa').addEventListener('click',()=>{const a=document.createElement('a');a.href='https://wa.me/?text='+encodeURIComponent($('wkText').value);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
+  $('wkMail').addEventListener('click',()=>{location.href='mailto:?subject='+encodeURIComponent(t('Awraaq · Weekly summary')+' '+fmtLong($('wkEnd').value||today()))+'&body='+encodeURIComponent($('wkText').value)});
+}
+
+/* ================= ERP stock: inventory, purchasing, suppliers ================= */
+let stItems=[],stSup=[],stPOs=[],itEditing=null,adjFor=null,adjMode='Received',poEditing=null,poDraft=null,rcvFor=null,spEditing=null;
+const UNITS=['pcs','sheets','packs','boxes','rolls','metres','kg','litres','bottles','sets'];
+const STOCK_CATS=['Paper & card','Cups & mugs','Bags & boxes','Vinyl & stickers','Ink & toner','Fabric & textiles','Packaging','Acrylic & wood','Ribbons & decor','Other'];
+const PO_ST=['Draft','Ordered','Partly received','Received','Cancelled'],PO_OPEN=['Draft','Ordered','Partly received'];
+const POCOL={Draft:'#8a7f78',Ordered:'#285a8c','Partly received':'#c27a00',Received:'#1f7a4d',Cancelled:'#b3261e'};
+const ADJ={Received:1,Used:-1,Count:0,Damaged:-1};
+const q2=n=>Math.round((+n||0)*1000)/1000;
+const fq=n=>(+n||0).toLocaleString('en',{maximumFractionDigits:2});
+const itemById=id=>stItems.find(i=>i.id===id);
+const supById=id=>stSup.find(s=>s.id===id);
+const itemState=i=>{const q=+i.qty||0,r=+i.reorderAt||0;return q<=0?'Out':r>0&&q<=r?'Low':'OK'};
+function onOrder(){const m=new Map();for(const p of stPOs)if(PO_OPEN.includes(p.status)&&p.status!=='Draft')for(const l of p.lines||[])if(l.itemId)m.set(l.itemId,(m.get(l.itemId)||0)+Math.max(0,(+l.qty||0)-(+l.received||0)));return m}
+function stockSummary(){if(APP!=='erp'||!canStock()||(!stItems.length&&!stPOs.length))return null;return{low:stItems.filter(i=>i.active!==false&&itemState(i)!=='OK').length,openPo:stPOs.filter(p=>PO_OPEN.includes(p.status)).length}}
+const poTotal=lines=>r2((lines||[]).reduce((a,l)=>a+(+l.qty||0)*(+l.unitCost||0),0));
+
+function startStock(){
+  if(APP!=='erp'||!canStock())return;
+  unsubs.push(onSnapshot(collection(db,'items'),s=>{stItems=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));renderStock()},e=>{$('sWrap').innerHTML=`<p class="hint">${esc(t('Stock could not be loaded:')+' '+failMsg(e))}</p>`}));
+  unsubs.push(onSnapshot(collection(db,'suppliers'),s=>{stSup=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.name).localeCompare(String(b.name)));renderStock()},()=>{}));
+  unsubs.push(onSnapshot(collection(db,'purchases'),s=>{stPOs=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(b.no).localeCompare(String(a.no)));renderStock()},()=>{}));
+}
+function renderStock(){if(APP!=='erp'||!canStock())return;renderStockItems();renderPOs();renderSuppliers();stockBadges();if(!$('itov').hidden&&itEditing)itMoves();if(!$('spov').hidden&&spEditing)spRenderPOs()}
+function stockBadges(){
+  const low=stItems.filter(i=>i.active!==false&&itemState(i)!=='OK').length;$('navLow').textContent=low||'';
+  const late=stPOs.filter(p=>['Ordered','Partly received'].includes(p.status)&&p.expected&&p.expected<today()).length;$('navPo').textContent=late||'';
+}
+
+/* ---------- inventory ---------- */
+function renderStockItems(){
+  const q=$('sq').value.trim().toLowerCase(),cat=$('sCat').value,show=$('sShow').value,oo=onOrder();
+  const cats=[...new Set([...STOCK_CATS,...stItems.map(i=>i.category).filter(Boolean)])];
+  $('sCat').innerHTML=`<option value="">${esc(t('All categories'))}</option>`+cats.map(c=>`<option value="${esc(c)}"${c===cat?' selected':''}>${esc(t(c))}</option>`).join('');
+  $('itCats').innerHTML=cats.map(c=>`<option value="${esc(c)}">`).join('');
+  const act=stItems.filter(i=>i.active!==false),low=act.filter(i=>itemState(i)!=='OK');
+  const value=act.reduce((a,i)=>a+Math.max(0,+i.qty||0)*(+i.cost||0),0);
+  $('sKpis').innerHTML=[['Items',act.length],['Low or out',low.length,low.length?'warn':''],['Stock value',aed0(value)],['Open purchase orders',stPOs.filter(p=>PO_OPEN.includes(p.status)).length]].map(([l,v,c])=>`<div class="kpi ${c||''}"><small>${esc(t(l))}</small><b>${esc(v)}</b></div>`).join('');
+  const list=stItems.filter(i=>(show==='inactive'?i.active===false:i.active!==false)&&(show!=='low'||itemState(i)!=='OK')&&(!cat||i.category===cat)&&(!q||[i.name,i.sku,i.category,supById(i.supplierId)?.name,i.location].join(' ').toLowerCase().includes(q)));
+  if(!stItems.length){$('sWrap').innerHTML=`<div class="empty"><h3>${esc(t('No stock items yet'))}</h3><p>${esc(t('Add the materials you buy and keep: paper, cups, bags, vinyl, ink. Set a reorder level and the app warns you before you run out.'))}</p><div class="row"><button type="button" class="pri" data-itnew>${esc(t('Add item'))}</button></div></div>`;return}
+  if(!list.length){$('sWrap').innerHTML=`<div class="empty"><h3>${esc(t('Nothing matches'))}</h3></div>`;return}
+  const H=['Item','Category','On hand','Reorder at','On order','Cost','Supplier',''].map((h,i)=>`<th${[2,3,4,5].includes(i)?' class="num"':''}>${esc(t(h))}</th>`).join('');
+  $('sWrap').innerHTML=`<table class="stack"><thead><tr>${H}</tr></thead><tbody>${list.map(i=>{const st=itemState(i),o=oo.get(i.id)||0;
+    return `<tr class="click" data-it="${esc(i.id)}"><td><b dir="auto">${esc(i.name)}</b><small>${esc([i.sku,i.location].filter(Boolean).join(' · '))}</small></td><td>${esc(t(i.category||''))}</td>
+    <td class="num"><span class="stq st-${st.toLowerCase()}">${esc(fq(i.qty))} ${esc(t(i.unit||'pcs'))}</span>${st!=='OK'?`<small class="late">${esc(t(st==='Out'?'Out of stock':'Low stock'))}</small>`:''}</td>
+    <td class="num">${i.reorderAt?esc(fq(i.reorderAt)):'—'}</td><td class="num">${o?esc(fq(o)):'—'}</td><td class="num">${i.cost?esc(aed(i.cost)):'—'}</td><td>${esc(supById(i.supplierId)?.name||'—')}</td>
+    <td class="acts2"><button type="button" class="sm" data-adj="${esc(i.id)}">${esc(t('Adjust'))}</button></td></tr>`}).join('')}</tbody></table>`;
+}
+['sq','sCat','sShow'].forEach(id=>$(id).addEventListener('input',renderStockItems));
+$('sWrap').addEventListener('click',e=>{const a=e.target.closest('[data-adj]');if(a){openAdjust(a.dataset.adj);return}if(e.target.closest('[data-itnew]')){openItem(null);return}const r=e.target.closest('[data-it]');if(r)openItem(r.dataset.it)});
+
+function supOptions(sel){return `<option value="">${esc(t('No supplier'))}</option>`+stSup.filter(s=>s.active!==false||s.id===sel).map(s=>`<option value="${esc(s.id)}"${s.id===sel?' selected':''}>${esc(s.name)}</option>`).join('')}
+function openItem(id,prefill){
+  itEditing=id;const i=id?itemById(id):{name:'',sku:'',category:'',unit:'pcs',qty:0,reorderAt:0,reorderQty:0,cost:0,supplierId:'',location:'',notes:'',active:true,...(prefill||{})};if(!i)return;
+  $('itTitle').textContent=id?i.name:t('Add stock item');
+  $('it_name').value=i.name||'';$('it_sku').value=i.sku||'';$('it_cat').value=i.category||'';$('it_unit').innerHTML=opts(UNITS,i.unit||'pcs');
+  $('it_qty').value=id?'':(i.qty||'');$('itQtyRow').hidden=!!id;$('itOnHand').hidden=!id;if(id)$('itOnHand').innerHTML=`${esc(t('On hand'))}: <b>${esc(fq(i.qty))} ${esc(t(i.unit||'pcs'))}</b> · <button type="button" class="link" data-adj="${esc(id)}">${esc(t('Adjust stock'))}</button>`;
+  $('it_reorder').value=i.reorderAt||'';$('it_reqty').value=i.reorderQty||'';$('it_cost').value=i.cost||'';$('it_sup').innerHTML=supOptions(i.supplierId||'');
+  $('it_loc').value=i.location||'';$('it_notes').value=i.notes||'';$('it_active').checked=i.active!==false;$('itMsg').textContent='';
+  $('itDel').hidden=!(id&&isOwner());$('itHist').hidden=!id;if(id)itMoves();else $('itMoves').innerHTML='';
+  $('itov').hidden=false;if(!id)$('it_name').focus();
+}
+async function itMoves(){
+  const id=itEditing;if(!id)return;
+  try{const s=await getDocs(query(collection(db,'stockMoves'),where('itemId','==',id)));if(itEditing!==id)return;
+    const m=s.docs.map(d=>d.data()).sort((a,b)=>String(b.at).localeCompare(String(a.at))).slice(0,40);
+    $('itMoves').innerHTML=m.length?m.map(x=>`<li><span class="mv ${+x.change<0?'neg':'pos'}">${+x.change>0?'+':''}${esc(fq(x.change))}</span><div><b>${esc(t(x.reason))}</b>${x.ref?` · ${esc(x.ref)}`:''}${x.note?`<small dir="auto">${esc(x.note)}</small>`:''}<small>${esc(x.by||'')} · ${esc(fmtD(String(x.at).slice(0,10)))} · ${esc(t('after'))}: ${esc(fq(x.qtyAfter))}</small></div></li>`).join(''):`<li class="nopay">${esc(t('No stock movements yet.'))}</li>`}
+  catch(e){$('itMoves').innerHTML=`<li class="nopay">${esc(failMsg(e))}</li>`}
+}
+$('itClose').addEventListener('click',()=>{$('itov').hidden=true;itEditing=null});
+$('itov').addEventListener('click',e=>{if(e.target===$('itov')){$('itov').hidden=true;itEditing=null}const a=e.target.closest('[data-adj]');if(a)openAdjust(a.dataset.adj)});
+$('itSave').addEventListener('click',async()=>{
+  const name=$('it_name').value.trim();if(!name){$('itMsg').textContent=t('Type the item name.');$('it_name').focus();return}
+  const old=itEditing?itemById(itEditing):null;
+  const data={name,sku:$('it_sku').value.trim(),category:$('it_cat').value.trim(),unit:$('it_unit').value,reorderAt:q2($('it_reorder').value),reorderQty:q2($('it_reqty').value),cost:r2($('it_cost').value),supplierId:$('it_sup').value,location:$('it_loc').value.trim(),notes:$('it_notes').value.trim(),active:$('it_active').checked,updatedAt:nowIso(),updatedBy:me.name};
+  $('itSave').disabled=true;
+  try{
+    if(old){await updateDoc(doc(db,'items',old.id),data);toast(t('Item saved'))}
+    else{const id=newId('items'),q=q2($('it_qty').value);await setDoc(doc(db,'items',id),{...data,qty:0,createdAt:nowIso(),createdBy:me.name});
+      if(q)await moveStock(id,q,'Opening stock','');toast(t('Item added'));if(poDraft){poAddLine(id);}}
+    $('itov').hidden=true;itEditing=null}
+  catch(e){$('itMsg').textContent=failMsg(e)}finally{$('itSave').disabled=false}
+});
+$('itDel').addEventListener('click',async()=>{const i=itemById(itEditing);if(!i)return;const b=$('itDel');
+  if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t('Tap again to delete');setTimeout(()=>{b.dataset.sure='';b.textContent=t('Delete')},4000);return}
+  try{await deleteDoc(doc(db,'items',i.id));toast(t('Deleted')+' '+i.name);$('itov').hidden=true;itEditing=null}catch(e){$('itMsg').textContent=failMsg(e)}});
+
+/* One stock change, saved together with its log line. setTo: counted quantity instead of a change. */
+async function moveStock(itemId,change,reason,note,ref,setTo){
+  return runTransaction(db,async tr=>{
+    const r=doc(db,'items',itemId),s=await tr.get(r);if(!s.exists())throw new Error(t('Item not found'));
+    const it=s.data(),before=q2(it.qty),after=setTo!=null?q2(setTo):q2(before+change);
+    tr.set(r,{...it,qty:after,updatedAt:nowIso(),updatedBy:me.name});
+    tr.set(doc(collection(db,'stockMoves')),{itemId,itemName:it.name||'',unit:it.unit||'',change:q2(after-before),qtyBefore:before,qtyAfter:after,reason,note:note||'',ref:ref||'',by:me.name,byUid:me.uid,at:nowIso()});
+    return after});
+}
+function openAdjust(id){const i=itemById(id);if(!i)return;adjFor=id;
+  $('adjInfo').innerHTML=`<b dir="auto">${esc(i.name)}</b> · ${esc(t('On hand'))}: ${esc(fq(i.qty))} ${esc(t(i.unit||'pcs'))}`;
+  $('adj_qty').value='';$('adj_note').value='';$('adjMsg').textContent='';setAdjMode('Used');$('adjov').hidden=false;setTimeout(()=>$('adj_qty').focus(),50)}
+function setAdjMode(m){adjMode=m;$('adjModes').querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  $('adjQtyLbl').textContent=t(m==='Count'?'Counted quantity on the shelf':m==='Received'?'Quantity received':m==='Used'?'Quantity used':'Quantity damaged or lost')}
+$('adjModes').addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)setAdjMode(b.dataset.m)});
+$('adjClose').addEventListener('click',()=>$('adjov').hidden=true);
+$('adjov').addEventListener('click',e=>{if(e.target===$('adjov'))$('adjov').hidden=true});
+$('adjSave').addEventListener('click',async()=>{
+  const i=itemById(adjFor);if(!i)return;const raw=$('adj_qty').value;const n=q2(raw);
+  if(raw===''||n<0||(adjMode!=='Count'&&!(n>0))){$('adjMsg').textContent=t('Type the quantity.');return}
+  $('adjSave').disabled=true;
+  try{const after=await moveStock(i.id,adjMode==='Count'?0:n*ADJ[adjMode],adjMode==='Count'?'Stock count':adjMode,$('adj_note').value.trim(),'',adjMode==='Count'?n:null);
+    $('adjov').hidden=true;toast(t('{x} now {n}',{x:i.name,n:fq(after)}));if(!$('itov').hidden)openItem(i.id)}
+  catch(e){$('adjMsg').textContent=failMsg(e)}finally{$('adjSave').disabled=false}
+});
+
+/* ---------- purchase orders ---------- */
+async function nextPoNo(){const n=await runTransaction(db,async tr=>{const r=doc(db,'counters','purchases'),s=await tr.get(r);const v=(s.exists()?s.data().n||0:0)+1;tr.set(r,{n:v});return v});return 'PO-'+String(n).padStart(4,'0')}
+function renderPOs(){
+  const q=$('poq').value.trim().toLowerCase(),f=$('poF').value;
+  const open=stPOs.filter(p=>PO_OPEN.includes(p.status)),late=open.filter(p=>p.status!=='Draft'&&p.expected&&p.expected<today());
+  const m0=today().slice(0,7),spent=stPOs.filter(p=>String(p.receivedAt||'').startsWith(m0)).reduce((a,p)=>a+(+p.receivedValue||0),0);
+  $('poKpis').innerHTML=[['Open purchase orders',open.length],['Late deliveries',late.length,late.length?'warn':''],['Waiting value',aed0(open.reduce((a,p)=>a+poTotal(p.lines)-(+p.receivedValue||0),0))],['Received this month',aed0(spent)]].map(([l,v,c])=>`<div class="kpi ${c||''}"><small>${esc(t(l))}</small><b>${esc(v)}</b></div>`).join('');
+  const list=stPOs.filter(p=>(f==='all'?true:f?p.status===f:PO_OPEN.includes(p.status))&&(!q||[p.no,p.supplierName,(p.lines||[]).map(l=>l.name).join(' '),p.notes].join(' ').toLowerCase().includes(q)));
+  if(!stPOs.length){$('poWrap').innerHTML=`<div class="empty"><h3>${esc(t('No purchase orders yet'))}</h3><p>${esc(t('Create one when you order materials from a supplier. When the goods arrive, press Receive: stock goes up and the cost goes into Expenses.'))}</p><div class="row"><button type="button" class="pri" data-ponew>${esc(t('New purchase order'))}</button></div></div>`;return}
+  if(!list.length){$('poWrap').innerHTML=`<div class="empty"><h3>${esc(t('Nothing here'))}</h3><p>${esc(t('Choose "All" to see received and cancelled orders.'))}</p></div>`;return}
+  $('poWrap').innerHTML=`<table class="stack"><thead><tr>${['Purchase order','Supplier','Items','Expected','Status'].map(h=>`<th>${esc(t(h))}</th>`).join('')}<th class="num">${esc(t('Total'))}</th><th></th></tr></thead><tbody>${list.map(p=>{const ln=p.lines||[],rc=ln.filter(l=>(+l.received||0)>=(+l.qty||0)).length,lt=p.status!=='Draft'&&PO_OPEN.includes(p.status)&&p.expected&&p.expected<today();
+    return `<tr class="click" data-po="${esc(p.id)}"><td><b>${esc(p.no)}</b><small>${esc(fmtD(p.date))}${p.createdBy?' · '+esc(p.createdBy):''}</small></td><td dir="auto">${esc(p.supplierName||'—')}</td>
+    <td>${esc(ln.map(l=>l.name).slice(0,3).join(', '))}${ln.length>3?' +'+(ln.length-3):''}<small>${esc(t('{a} of {b} lines received',{a:rc,b:ln.length}))}</small></td>
+    <td>${esc(p.expected?fmtD(p.expected):'—')}${lt?`<small class="late">${esc(t('Late'))}</small>`:''}</td><td><span class="jst" style="--c:${POCOL[p.status]||'#888'}">${esc(t(p.status))}</span></td>
+    <td class="num">${esc(aed(poTotal(ln)))}</td><td class="acts2">${['Ordered','Partly received'].includes(p.status)?`<button type="button" class="sm pri" data-rcv="${esc(p.id)}">${esc(t('Receive'))}</button>`:''}</td></tr>`}).join('')}</tbody></table>`;
+}
+['poq','poF'].forEach(id=>$(id).addEventListener('input',renderPOs));
+$('poWrap').addEventListener('click',e=>{const r=e.target.closest('[data-rcv]');if(r){openReceive(r.dataset.rcv);return}if(e.target.closest('[data-ponew]')){openPO(null);return}const p=e.target.closest('[data-po]');if(p)openPO(p.dataset.po)});
+
+function openPO(id,draft){
+  const p=id?stPOs.find(x=>x.id===id):{no:'',supplierId:'',supplierName:'',date:today(),expected:'',status:'Draft',lines:[],notes:'',...(draft||{})};if(!p)return;
+  poEditing=id;poDraft={...p,lines:(p.lines||[]).map(l=>({...l}))};
+  const locked=id&&!['Draft','Ordered'].includes(p.status);
+  $('poTitle').textContent=id?`${p.no} · ${t(p.status)}`:t('New purchase order');
+  $('po_sup').innerHTML=supOptions(p.supplierId);$('po_sup').disabled=locked;$('po_date').value=p.date||today();$('po_exp').value=p.expected||'';$('po_notes').value=p.notes||'';
+  [$('po_date'),$('po_exp'),$('po_notes')].forEach(x=>x.disabled=!!locked);
+  $('poMsg').textContent='';poLines();poButtons();$('poHist').innerHTML=(p.history||[]).slice().reverse().map(h=>`<li>${esc(h.s)}<small>${esc(h.by||'')} · ${esc(fmtD(String(h.t).slice(0,10)))}</small></li>`).join('');
+  $('poov').hidden=false;
+}
+function poButtons(){const p=poDraft,st=poEditing?p.status:'Draft',got=(p.lines||[]).some(l=>(+l.received||0)>0);
+  $('poSave').hidden=!['Draft','Ordered'].includes(st)&&!!poEditing;$('poSave').textContent=t(poEditing?'Save changes':'Save as draft');
+  $('poOrder').hidden=st!=='Draft';$('poRcv').hidden=!poEditing||!['Ordered','Partly received'].includes(st);
+  $('poSend').hidden=$('poPrint').hidden=!(p.lines||[]).length;
+  $('poCancel').hidden=!poEditing||got||!PO_OPEN.includes(st);$('poDel').hidden=!(poEditing&&isOwner()&&!got&&['Draft','Cancelled'].includes(st));
+  $('poAddLine').hidden=$('poNewItem').hidden=!!poEditing&&!['Draft','Ordered'].includes(st)}
+function poLines(){
+  const p=poDraft,edit=!poEditing||['Draft','Ordered'].includes(p.status);
+  const itemOpts=sel=>`<option value="">${esc(t('Choose an item'))}</option>`+stItems.filter(i=>i.active!==false||i.id===sel).map(i=>`<option value="${esc(i.id)}"${i.id===sel?' selected':''}>${esc(i.name)} (${esc(t(i.unit||'pcs'))})</option>`).join('');
+  $('poLines').innerHTML=p.lines.length?p.lines.map((l,k)=>`<div class="poline" data-k="${k}">
+    ${edit?`<select data-f="itemId" aria-label="${esc(t('Item'))}">${itemOpts(l.itemId)}</select>`:`<b dir="auto">${esc(l.name)}</b>`}
+    <label>${esc(t('Qty'))}<input type="number" min="0" step="any" inputmode="decimal" data-f="qty" value="${esc(l.qty||'')}"${edit?'':' disabled'}></label>
+    <label>${esc(t('Unit cost'))}<input type="number" min="0" step="0.01" inputmode="decimal" data-f="unitCost" value="${esc(l.unitCost||'')}"${edit?'':' disabled'}></label>
+    <span class="pol-t">${esc(aed(r2((+l.qty||0)*(+l.unitCost||0))))}${(+l.received||0)>0?`<small>${esc(t('Received {n}',{n:fq(l.received)}))}</small>`:''}</span>
+    ${edit&&!(+l.received)?`<button type="button" class="ghost sm" data-rm="${k}" aria-label="${esc(t('Remove'))}">✕</button>`:''}</div>`).join(''):`<p class="nopay">${esc(t('Add the items you are ordering.'))}</p>`;
+  $('poTotal').textContent=aed(poTotal(p.lines));
+}
+function poAddLine(itemId){const i=itemId?itemById(itemId):null;poDraft.lines.push({itemId:itemId||'',name:i?.name||'',unit:i?.unit||'pcs',qty:i?(i.reorderQty||''):'',unitCost:i?.cost||'',received:0});poLines();poButtons()}
+$('poAddLine').addEventListener('click',()=>poAddLine(''));
+$('poNewItem').addEventListener('click',()=>openItem(null,{supplierId:$('po_sup').value}));
+$('poLines').addEventListener('input',e=>{const row=e.target.closest('[data-k]');if(!row)return;const l=poDraft.lines[+row.dataset.k],f=e.target.dataset.f;
+  if(f==='itemId'){const i=itemById(e.target.value);l.itemId=e.target.value;l.name=i?.name||'';l.unit=i?.unit||'pcs';if(i&&!l.unitCost)l.unitCost=i.cost||'';if(i&&!l.qty)l.qty=i.reorderQty||'';poLines()}
+  else{l[f]=e.target.value;row.querySelector('.pol-t').firstChild.textContent=aed(r2((+l.qty||0)*(+l.unitCost||0)));$('poTotal').textContent=aed(poTotal(poDraft.lines))}});
+$('poLines').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b){poDraft.lines.splice(+b.dataset.rm,1);poLines();poButtons()}});
+$('po_sup').addEventListener('input',()=>{const s=supById($('po_sup').value);if(s&&s.leadDays&&!$('po_exp').value)$('po_exp').value=addDays(+s.leadDays,$('po_date').value||today())});
+function poCollect(){const s=supById($('po_sup').value),lines=poDraft.lines.filter(l=>l.itemId).map(l=>({itemId:l.itemId,name:l.name||itemById(l.itemId)?.name||'',unit:l.unit||'pcs',qty:q2(l.qty),unitCost:r2(l.unitCost),received:q2(l.received)}));
+  return{supplierId:s?.id||'',supplierName:s?.name||'',supplierPhone:s?.phone||'',date:$('po_date').value||today(),expected:$('po_exp').value,notes:$('po_notes').value.trim(),lines,total:poTotal(lines)}}
+async function poWrite(status,note){
+  const d=poCollect();if(!d.lines.length||d.lines.some(l=>!(l.qty>0))){$('poMsg').textContent=t('Add at least one item with a quantity.');return null}
+  if(status==='Ordered'&&!d.supplierId){$('poMsg').textContent=t('Choose the supplier first.');return null}
+  const old=poEditing?stPOs.find(x=>x.id===poEditing):null,id=poEditing||newId('purchases');
+  const hist=[...(old?.history||[])];hist.push(stamp(note));
+  const data={...(old?(({id,...r})=>r)(old):{createdBy:me.name,createdByUid:me.uid,createdAt:nowIso(),receivedValue:0}),...d,status:status||old?.status||'Draft',history:hist.slice(-40),updatedAt:nowIso(),updatedBy:me.name};
+  if(!data.no)data.no=await nextPoNo();
+  if(status==='Ordered'&&!data.orderedAt)data.orderedAt=nowIso();
+  await setDoc(doc(db,'purchases',id),data);poEditing=id;poDraft={...data,id};return data}
+$('poSave').addEventListener('click',async()=>{$('poSave').disabled=true;try{const d=await poWrite(null,poEditing?'Edited':'Created as draft');if(d){toast(t('{no} saved',{no:d.no}));$('poov').hidden=true}}catch(e){$('poMsg').textContent=failMsg(e)}finally{$('poSave').disabled=false}});
+$('poOrder').addEventListener('click',async()=>{$('poOrder').disabled=true;try{const d=await poWrite('Ordered','Marked as ordered');if(d){toast(t('{no} marked as ordered',{no:d.no}));openPO(poEditing)}}catch(e){$('poMsg').textContent=failMsg(e)}finally{$('poOrder').disabled=false}});
+$('poCancel').addEventListener('click',async()=>{const b=$('poCancel');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t('Tap again to cancel it');setTimeout(()=>{b.dataset.sure='';b.textContent=t('Cancel order')},4000);return}
+  try{await poWrite('Cancelled','Cancelled');toast(t('Cancelled'));$('poov').hidden=true}catch(e){$('poMsg').textContent=failMsg(e)}});
+$('poDel').addEventListener('click',async()=>{const b=$('poDel');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t('Tap again to delete');setTimeout(()=>{b.dataset.sure='';b.textContent=t('Delete')},4000);return}
+  try{await deleteDoc(doc(db,'purchases',poEditing));toast(t('Deleted'));$('poov').hidden=true}catch(e){$('poMsg').textContent=failMsg(e)}});
+$('poClose').addEventListener('click',()=>{$('poov').hidden=true;poDraft=null});
+$('poov').addEventListener('click',e=>{if(e.target===$('poov')){$('poov').hidden=true;poDraft=null}});
+function poText(p){const ln=p.lines||[];const biz=cfg.biz?.name||'Awraaq';
+  return [`Purchase order ${p.no||''} from ${biz}`,'',...ln.map(l=>`• ${fq(l.qty)} × ${l.name} (${l.unit||'pcs'})`),'',p.expected?`Please deliver by ${fmtLongEn(p.expected)}.`:'',p.notes?`Notes: ${p.notes}`:'','Thank you.','',
+    `أمر شراء ${p.no||''} من ${cfg.biz?.nameAr||'أوراق'}`,...ln.map(l=>`• ${fq(l.qty)} × ${l.name}`),p.expected?`يرجى التسليم بتاريخ ${fmtLongAr(p.expected)}.`:'','شكراً لكم.'].filter((x,i,a)=>x!==''||a[i-1]!=='').join('\n')}
+$('poSend').addEventListener('click',async()=>{let p=poDraft;if(!poEditing||p.status==='Draft'){const d=await poWrite(poEditing?null:'Draft',poEditing?'Edited':'Created as draft').catch(e=>{$('poMsg').textContent=failMsg(e)});if(!d)return;p=d}
+  const ph=supById(p.supplierId)?.phone||p.supplierPhone||'';const a=document.createElement('a');a.href=(ph?'https://wa.me/'+intl(ph):'https://wa.me/')+'?text='+encodeURIComponent(poText(p));a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  if(p.status==='Draft')$('poMsg').textContent=t('Sent? Press "Mark as ordered" so it shows as waiting for delivery.')});
+$('poPrint').addEventListener('click',()=>{const p={...poDraft,...poCollect()};
+  const rows=p.lines.map(l=>`<tr><td>${esc(l.name)}</td><td>${esc(fq(l.qty))} ${esc(l.unit)}</td><td>${esc(aed(l.unitCost))}</td><td>${esc(aed(r2(l.qty*l.unitCost)))}</td></tr>`).join('');
+  $('printSheet').innerHTML=`<h1>${esc(cfg.biz?.name||'Awraaq')} · ${esc(t('Purchase order'))} ${esc(p.no||'')}</h1><p>${esc(t('Supplier'))}: ${esc(p.supplierName||'—')} · ${esc(t('Date'))}: ${esc(fmtLong(p.date))}${p.expected?' · '+esc(t('Deliver by'))+': '+esc(fmtLong(p.expected)):''}</p><table><thead><tr><th>${esc(t('Item'))}</th><th>${esc(t('Qty'))}</th><th>${esc(t('Unit cost'))}</th><th>${esc(t('Amount'))}</th></tr></thead><tbody>${rows}</tbody></table><p><b>${esc(t('Total'))}: ${esc(aed(poTotal(p.lines)))}</b></p>${p.notes?`<p>${esc(p.notes)}</p>`:''}`;
+  printNow('printing-sheet',$('printSheet').innerHTML,t('Purchase order')+' '+(p.no||''))});
+$('poRcv').addEventListener('click',()=>openReceive(poEditing));
+
+/* ---------- receiving goods ---------- */
+function openReceive(id){const p=stPOs.find(x=>x.id===id);if(!p)return;rcvFor=id;
+  $('rcvInfo').textContent=`${p.no} · ${p.supplierName||''}`;
+  $('rcvLines').innerHTML=(p.lines||[]).map((l,k)=>{const left=Math.max(0,q2((+l.qty||0)-(+l.received||0)));return `<div class="poline" data-k="${k}"><b dir="auto">${esc(l.name)}</b><small>${esc(t('Ordered {a}, received {b}',{a:fq(l.qty),b:fq(l.received||0)}))}</small>
+    <label>${esc(t('Receiving now'))}<input type="number" min="0" step="any" inputmode="decimal" data-r="qty" value="${left||''}"></label><label>${esc(t('Unit cost'))}<input type="number" min="0" step="0.01" inputmode="decimal" data-r="cost" value="${esc(l.unitCost||'')}"></label></div>`}).join('');
+  $('rcvExp').checked=true;$('rcvMethod').innerHTML=opts(METHODS,'Bank transfer');$('rcvDate').value=today();$('rcvMsg').textContent='';rcvTotal();$('rcvov').hidden=false}
+function rcvTotal(){let v=0;$('rcvLines').querySelectorAll('[data-k]').forEach(r=>{v+=(+r.querySelector('[data-r=qty]').value||0)*(+r.querySelector('[data-r=cost]').value||0)});$('rcvAmt').textContent=aed(r2(v));return r2(v)}
+$('rcvLines').addEventListener('input',rcvTotal);
+$('rcvClose').addEventListener('click',()=>$('rcvov').hidden=true);
+$('rcvov').addEventListener('click',e=>{if(e.target===$('rcvov'))$('rcvov').hidden=true});
+$('rcvSave').addEventListener('click',async()=>{
+  const p=stPOs.find(x=>x.id===rcvFor);if(!p)return;
+  const got=[...$('rcvLines').querySelectorAll('[data-k]')].map(r=>({k:+r.dataset.k,qty:q2(r.querySelector('[data-r=qty]').value),cost:r2(r.querySelector('[data-r=cost]').value)})).filter(g=>g.qty>0);
+  if(!got.length){$('rcvMsg').textContent=t('Type how many arrived.');return}
+  const value=r2(got.reduce((a,g)=>a+g.qty*g.cost,0)),date=$('rcvDate').value||today();
+  $('rcvSave').disabled=true;
+  try{
+    await runTransaction(db,async tr=>{
+      const pr=doc(db,'purchases',p.id),ps=await tr.get(pr);if(!ps.exists())throw new Error(t('Purchase order not found'));const po=ps.data();
+      const ids=[...new Set(got.map(g=>po.lines[g.k]?.itemId).filter(Boolean))],snaps={};
+      for(const id of ids){const s=await tr.get(doc(db,'items',id));if(s.exists())snaps[id]={...s.data()}}
+      const lines=po.lines.map(l=>({...l}));
+      for(const g of got){const l=lines[g.k];if(!l)continue;l.received=q2((+l.received||0)+g.qty);l.unitCost=g.cost||l.unitCost;const it=snaps[l.itemId];if(!it)continue;
+        const before=q2(it.qty),after=q2(before+g.qty);it.qty=after;if(g.cost)it.cost=g.cost;
+        tr.set(doc(collection(db,'stockMoves')),{itemId:l.itemId,itemName:it.name||l.name,unit:it.unit||'',change:g.qty,qtyBefore:before,qtyAfter:after,reason:'Received',note:po.supplierName||'',ref:po.no,by:me.name,byUid:me.uid,at:nowIso()})}
+      for(const id of ids)tr.set(doc(db,'items',id),{...snaps[id],updatedAt:nowIso(),updatedBy:me.name});
+      const all=lines.every(l=>(+l.received||0)>=(+l.qty||0)),hist=[...(po.history||[]),stamp(`Received ${got.length} line(s), ${aed(value)}`)];
+      tr.set(pr,{...po,lines,status:all?'Received':'Partly received',receivedValue:r2((+po.receivedValue||0)+value),receivedAt:date,history:hist.slice(-40),updatedAt:nowIso(),updatedBy:me.name});
+    });
+    let msg=t('Stock updated.');
+    if($('rcvExp').checked&&value>0){const cat=cfg.cats.find(c=>/paper|material/i.test(c))||cfg.cats[0];
+      try{await setDoc(doc(db,'expenses',newId('expenses')),{date,category:cat,amount:value,description:`${p.no} · ${p.supplierName||t('Supplier')}`,paidTo:p.supplierName||'',method:$('rcvMethod').value,paidBy:me.name,receiptNo:p.no,receiptLink:'',notes:t('From purchase order'),enteredBy:me.name,enteredByUid:me.uid,enteredAt:nowIso(),updatedBy:me.name,updatedAt:nowIso()});msg+=' '+t('{x} added to Expenses.',{x:aed(value)})}
+      catch(e){msg+=' '+t('The expense could not be added:')+' '+failMsg(e)}}
+    $('rcvov').hidden=true;if(!$('poov').hidden)$('poov').hidden=true;toast(msg)}
+  catch(e){$('rcvMsg').textContent=failMsg(e)}finally{$('rcvSave').disabled=false}
+});
+
+/* Low stock → draft purchase orders, one per supplier. */
+$('sReorder').addEventListener('click',async()=>{
+  const oo=onOrder(),draftQ=new Map();for(const p of stPOs)if(p.status==='Draft')for(const l of p.lines||[])draftQ.set(l.itemId,(draftQ.get(l.itemId)||0)+(+l.qty||0));
+  const need=stItems.filter(i=>i.active!==false&&itemState(i)!=='OK').map(i=>{const want=+i.reorderQty||Math.max(1,(+i.reorderAt||0)*2-(+i.qty||0));return{i,q:q2(want-(oo.get(i.id)||0)-(draftQ.get(i.id)||0))}}).filter(x=>x.q>0);
+  if(!need.length){toast(t('Nothing to order: low items are already on a purchase order.'));return}
+  const groups=new Map();for(const x of need){const k=x.i.supplierId||'';if(!groups.has(k))groups.set(k,[]);groups.get(k).push(x)}
+  $('sReorder').disabled=true;
+  try{for(const[sid,list]of groups){const s=supById(sid),lines=list.map(({i,q})=>({itemId:i.id,name:i.name,unit:i.unit||'pcs',qty:q,unitCost:r2(i.cost),received:0}));
+      await setDoc(doc(db,'purchases',newId('purchases')),{no:await nextPoNo(),supplierId:sid,supplierName:s?.name||'',supplierPhone:s?.phone||'',date:today(),expected:s?.leadDays?addDays(+s.leadDays):'',status:'Draft',lines,notes:'',total:poTotal(lines),receivedValue:0,createdBy:me.name,createdByUid:me.uid,createdAt:nowIso(),history:[stamp('Created from low stock')],updatedAt:nowIso(),updatedBy:me.name})}
+    toast(t('{n} draft purchase orders created. Check them, then send.',{n:groups.size}));location.hash='#purchases';$('poF').value='Draft';renderPOs()}
+  catch(e){toast(failMsg(e))}finally{$('sReorder').disabled=false}
+});
+
+/* ---------- suppliers ---------- */
+function renderSuppliers(){
+  const q=$('spq').value.trim().toLowerCase();
+  const list=stSup.filter(s=>!q||[s.name,s.contact,s.phone,s.supplies,s.email].join(' ').toLowerCase().includes(q));
+  if(!stSup.length){$('spWrap').innerHTML=`<div class="empty"><h3>${esc(t('No suppliers yet'))}</h3><p>${esc(t('Add the companies you buy from, with their WhatsApp and how many days they take to deliver.'))}</p><div class="row"><button type="button" class="pri" data-spnew>${esc(t('Add supplier'))}</button></div></div>`;return}
+  $('spWrap').innerHTML=`<table class="stack"><thead><tr>${['Supplier','Contact','Supplies','Delivery time','Open orders'].map(h=>`<th>${esc(t(h))}</th>`).join('')}<th class="num">${esc(t('Bought'))}</th><th></th></tr></thead><tbody>${list.map(s=>{const pos=stPOs.filter(p=>p.supplierId===s.id),open=pos.filter(p=>PO_OPEN.includes(p.status)).length,bought=pos.reduce((a,p)=>a+(+p.receivedValue||0),0);
+    return `<tr class="click" data-sp="${esc(s.id)}"><td><b dir="auto">${esc(s.name)}</b>${s.active===false?`<small>${esc(t('Not used any more'))}</small>`:''}</td><td>${esc(s.contact||'')}<small dir="ltr">${esc(s.phone||'')}</small></td><td>${esc(s.supplies||'—')}</td><td>${s.leadDays?esc(t('{n} days',{n:s.leadDays})):'—'}</td><td>${open||'—'}</td><td class="num">${esc(aed0(bought))}</td>
+    <td class="acts2">${s.phone?`<a class="btn sm" href="${esc(waLink(s.phone))}" target="_blank" rel="noopener" aria-label="WhatsApp">${ICON.wa}</a>`:''}</td></tr>`}).join('')}</tbody></table>`;
+}
+$('spq').addEventListener('input',renderSuppliers);
+$('spWrap').addEventListener('click',e=>{if(e.target.closest('a'))return;if(e.target.closest('[data-spnew]')){openSupplier(null);return}const r=e.target.closest('[data-sp]');if(r)openSupplier(r.dataset.sp)});
+function openSupplier(id){const s=id?supById(id):{name:'',contact:'',phone:'',email:'',address:'',supplies:'',leadDays:'',payTerms:'',notes:'',active:true};if(!s)return;spEditing=id;
+  $('spTitle').textContent=id?s.name:t('Add supplier');
+  for(const k of ['name','contact','phone','email','address','supplies','leadDays','payTerms','notes'])$('sp_'+k).value=s[k]??'';$('sp_active').checked=s.active!==false;$('spMsg').textContent='';
+  $('spDel').hidden=!(id&&isOwner());$('spNewPo').hidden=!id;spRenderPOs();$('spov').hidden=false;if(!id)$('sp_name').focus()}
+function spRenderPOs(){const pos=spEditing?stPOs.filter(p=>p.supplierId===spEditing):[];
+  $('spPOs').innerHTML=pos.length?pos.slice(0,20).map(p=>`<li class="click" data-po="${esc(p.id)}"><b>${esc(p.no)}</b> · ${esc(t(p.status))} · ${esc(aed(poTotal(p.lines)))}<small>${esc(fmtD(p.date))}</small></li>`).join(''):`<li class="nopay">${esc(t('No purchase orders yet.'))}</li>`}
+$('spPOs').addEventListener('click',e=>{const r=e.target.closest('[data-po]');if(r){$('spov').hidden=true;openPO(r.dataset.po)}});
+$('spNewPo').addEventListener('click',()=>{const s=supById(spEditing);$('spov').hidden=true;openPO(null,{supplierId:s.id,supplierName:s.name,expected:s.leadDays?addDays(+s.leadDays):''})});
+$('spClose').addEventListener('click',()=>{$('spov').hidden=true;spEditing=null});
+$('spov').addEventListener('click',e=>{if(e.target===$('spov')){$('spov').hidden=true;spEditing=null}});
+$('spSave').addEventListener('click',async()=>{
+  const name=$('sp_name').value.trim();if(!name){$('spMsg').textContent=t('Type the supplier name.');return}
+  const old=spEditing?supById(spEditing):null,data={name,contact:$('sp_contact').value.trim(),phone:$('sp_phone').value.trim(),email:$('sp_email').value.trim(),address:$('sp_address').value.trim(),supplies:$('sp_supplies').value.trim(),leadDays:Math.max(0,parseInt($('sp_leadDays').value,10)||0),payTerms:$('sp_payTerms').value.trim(),notes:$('sp_notes').value.trim(),active:$('sp_active').checked,updatedAt:nowIso(),updatedBy:me.name};
+  $('spSave').disabled=true;
+  try{await setDoc(doc(db,'suppliers',spEditing||newId('suppliers')),old?{...(({id,...r})=>r)(old),...data}:{...data,createdAt:nowIso(),createdBy:me.name});toast(t('Supplier saved'));$('spov').hidden=true;spEditing=null}
+  catch(e){$('spMsg').textContent=failMsg(e)}finally{$('spSave').disabled=false}
+});
+$('spDel').addEventListener('click',async()=>{const b=$('spDel');if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=t('Tap again to delete');setTimeout(()=>{b.dataset.sure='';b.textContent=t('Delete')},4000);return}
+  try{await deleteDoc(doc(db,'suppliers',spEditing));toast(t('Deleted'));$('spov').hidden=true;spEditing=null}catch(e){$('spMsg').textContent=failMsg(e)}});
+
 
 /* ---------- routing & events ---------- */
-const APP_VIEWS={crm:['walkin','take','requests','orders','board','deliveries','customers','leads','followups'],erp:['reports','collect','expenses','approvals','shifts','staff','setup']};
-const defView=()=>APP==='erp'?'reports':'walkin';
-const VIEWS=APP_VIEWS[APP],ALL_VIEWS=['take','walkin','requests','orders','board','deliveries','customers','leads','followups','expenses','collect','shifts','approvals','reports','setup','staff'],ADMIN_VIEWS=['collect','reports','expenses'],OWNER_VIEWS=['setup','staff','shifts','approvals'];
-const TITLES={take:['Online order','Orders from Instagram, WhatsApp and TikTok, in under a minute'],approvals:['Delete requests','Orders staff asked to delete, waiting for an owner'],shifts:['Shifts','Who was working, when they signed in and out, and the orders they took'],walkin:['Walk-in sale','Customers in the shop: items, pickup date and payment in one screen'],requests:['Requests','Orders customers sent from your order link'],orders:['Orders','Track every job from new to completed'],board:['Production','Move jobs through the stages'],leads:['Pipeline','People interested who have not ordered yet'],followups:['Follow-ups','Calls, messages and reminders, so no customer is forgotten'],deliveries:['Deliveries','What goes out, where, and what to collect'],customers:['Customers','Your customer list, with notes, tags and history'],expenses:['Expenses','Record what the shop spends'],collect:['To collect','Orders with money still owed'],reports:['Reports','Sales, expenses and profit for any period'],setup:['Setup','Receipt, WhatsApp messages, delivery fees and lists'],staff:['Staff','Who can sign in, and what they can see']};
+const APP_VIEWS={crm:['walkin','take','requests','orders','board','deliveries','customers','leads','followups'],erp:['reports','collect','expenses','stock','purchases','suppliers','approvals','shifts','staff','setup']};
+const defView=()=>{const order=APP==='erp'?['reports','collect','expenses','stock','purchases','suppliers','approvals','shifts','staff','setup']:APP_VIEWS.crm;return order.find(canView)||APP_VIEWS[APP][0]};
+const VIEWS=APP_VIEWS[APP],ALL_VIEWS=['take','walkin','requests','orders','board','deliveries','customers','leads','followups','expenses','collect','shifts','approvals','reports','setup','staff','stock','purchases','suppliers'],ADMIN_VIEWS=['collect','expenses','stock','purchases','suppliers'],OWNER_VIEWS=['reports','setup','staff','shifts','approvals'];
+const TITLES={stock:['Inventory','Materials in the shop, what is running low, and every change'],purchases:['Purchasing','Orders to suppliers, from sending to receiving the goods'],suppliers:['Suppliers','Who you buy from, how to reach them, and what you bought'],take:['Online order','Orders from Instagram, WhatsApp and TikTok, in under a minute'],approvals:['Delete requests','Orders staff asked to delete, waiting for an owner'],shifts:['Shifts','Who was working, when they signed in and out, and the orders they took'],walkin:['Walk-in sale','Customers in the shop: items, pickup date and payment in one screen'],requests:['Requests','Orders customers sent from your order link'],orders:['Orders','Track every job from new to completed'],board:['Production','Move jobs through the stages'],leads:['Pipeline','People interested who have not ordered yet'],followups:['Follow-ups','Calls, messages and reminders, so no customer is forgotten'],deliveries:['Deliveries','What goes out, where, and what to collect'],customers:['Customers','Your customer list, with notes, tags and history'],expenses:['Expenses','Record what the shop spends'],collect:['To collect','Orders with money still owed'],reports:['Reports','Sales, expenses and profit for any period'],setup:['Setup','Receipt, WhatsApp messages, delivery fees and lists'],staff:['Staff','Who can sign in, and what they can see']};
 let view='orders';
+/* Show only the menu items this person may open, and hide a menu heading when nothing under it is left. */
+function applyAccess(){
+  document.querySelectorAll('[data-v]').forEach(a=>{if(a.closest('nav'))a.hidden=!canView(a.dataset.v)});
+  document.querySelectorAll('.applink').forEach(a=>a.hidden=APP==='crm'?!canErp():!CRM_PERMS.some(can));
+  document.querySelectorAll('#tabs .navlabel').forEach(l=>{let n=l.nextElementSibling,any=false;while(n&&!n.classList.contains('navlabel')){if(!n.hidden&&!n.hasAttribute('data-off'))any=true;n=n.nextElementSibling}l.hidden=!any});
+  document.querySelectorAll('.adm2').forEach(a=>a.hidden=!can('expenses'));$('xStaffNote').hidden=can('expenses');
+}
 function route(){if(!me)return;let v=(location.hash||'#'+defView()).slice(1);
-  if(!VIEWS.includes(v)||(ADMIN_VIEWS.includes(v)&&!isAdmin())||(OWNER_VIEWS.includes(v)&&!isOwner()))v=defView();const prevView=view;view=v;
+  if(!VIEWS.includes(v)||!canView(v))v=defView();const prevView=view;view=v;
   $('pageTitle').textContent=t(TITLES[v][0]);$('pageSub').textContent=t(TITLES[v][1]);document.title=t(TITLES[v][0])+(APP==='erp'?' · Awraaq ERP':' · Awraaq');{const nb=NEWBTN[v];$('newBtn').hidden=!nb;if(nb)$('newBtn').querySelector('.lbl').textContent=t(nb[0]);$('newBtn').setAttribute('aria-label',nb?t(nb[0]):'')}closeNav();
   $('whoRole').textContent=t(me.owner?'Owner':me.role==='admin'?'Admin':'Staff member');
   for(const s of ALL_VIEWS)$('v-'+s).hidden=s!==v;
@@ -3128,9 +4036,9 @@ function route(){if(!me)return;let v=(location.hash||'#'+defView()).slice(1);
   if(v==='take'&&!T)tReset();
   if(v==='walkin'&&!W)wReset();
   render()}
-function render(){if(!me)return;renderRequests();renderApprovals();renderCRM();renderKpis();renderTable();renderBoard();renderDeliveries();renderCustomers();
+function render(){if(!me)return;if(jcId&&!$('jcov').hidden){const o=orders.find(x=>x.id===jcId);if(o)$('jcBody').innerHTML=jobHTML(o);else closeJob()}renderRequests();renderApprovals();renderCRM();renderKpis();renderTable();renderBoard();renderDeliveries();renderCustomers();
   $('navOpen').textContent=orders.filter(o=>OPEN(o.status)).length||'';
-  if(isAdmin()){renderExpenses();renderReports();renderCollect();renderShifts()}if(isOwner()){renderStaff();renderSamples()}}
+  renderExpenses();renderCollect();renderReports();if(isOwner())renderShifts();if(isOwner()){renderStaff();renderSamples()}}
 function closeNav(){$('side').classList.remove('open');$('scrim').hidden=true;$('menuBtn').setAttribute('aria-expanded','false');$('moreBtn').setAttribute('aria-expanded','false')}
 function openNav(){$('side').classList.add('open');$('scrim').hidden=false;$('menuBtn').setAttribute('aria-expanded','true');$('moreBtn').setAttribute('aria-expanded','true')}
 $('moreBtn').addEventListener('click',()=>$('side').classList.contains('open')?closeNav():openNav());
@@ -3146,14 +4054,14 @@ $('tblWrap').addEventListener('click',e=>{const r=e.target.closest('[data-rcpt]'
   if(e.target.closest('[data-act]')){openForm();return}
   const row=e.target.closest('tr[data-id],.ocard[data-id]');if(row&&!e.target.closest('select,button,a'))openForm(row.dataset.id)});
 document.addEventListener('change',e=>{const s=e.target.closest('select.st');if(s)quickStatus(s.dataset.id,s.value,s)});
-const NEWBTN={orders:['New order',()=>openForm()],board:['New order',()=>openForm()],deliveries:['New order',()=>openForm()],customers:['Add customer',()=>openCustomer('',{k:'',name:'',phone:'',n:0,ids:[]})],leads:['New lead',()=>openLead(null)],followups:['New follow-up',()=>openFu(null)]};
+const NEWBTN={stock:['Add item',()=>openItem(null)],purchases:['New purchase order',()=>openPO(null)],suppliers:['Add supplier',()=>openSupplier(null)],orders:['New order',()=>openForm()],board:['New order',()=>openForm()],deliveries:['New order',()=>openForm()],customers:['Add customer',()=>openCustomer('',{k:'',name:'',phone:'',n:0,ids:[]})],leads:['New lead',()=>openLead(null)],followups:['New follow-up',()=>openFu(null)]};
 $('newBtn').addEventListener('click',()=>{const nb=NEWBTN[view];if(nb)nb[1]()});
 $('fClose').addEventListener('click',closeForm);
 $('fRcpt').addEventListener('click',()=>{const o=orders.find(x=>x.id===editing);if(o)showReceipt(o)});
 $('fWa').addEventListener('click',()=>{if(editing)openWa(editing)});
 $('fRepeat').addEventListener('click',()=>{if(editing)repeatOrder(editing)});
 $('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeForm()});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const id of ['waov','payov','rov','wDone','tDone'])if(!$(id).hidden){$(id).hidden=true;return}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const id of ['permov','adjov','rcvov','wkov','itov','spov','poov','waov','payov','rov','wDone','tDone','jcov'])if(!$(id).hidden){$(id).hidden=true;return}
   if($('side').classList.contains('open')){closeNav();return}if(!$('ov').hidden)closeForm()});
 $('f').addEventListener('submit',saveForm);
 $('f').addEventListener('input',e=>{
