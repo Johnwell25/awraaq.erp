@@ -579,6 +579,87 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--hov)}
 @media (max-width:700px){.poline,#rcvLines .poline{grid-template-columns:1fr 1fr}.poline>select,.poline>b{grid-column:1/-1}.pol-t{text-align:start}}
 @media (max-width:700px){#v-stock .filters{flex-wrap:wrap;overflow:visible}#v-stock .filters select{flex:1;min-width:0}#sReorder{width:100%}}
 .permbody fieldset{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 16px}.permbody fieldset legend{grid-column:1/-1}.permbody .chk{font-size:15px;padding:6px 0}#permPresets{align-items:center;flex-wrap:wrap;gap:8px}
+
+/* ================= UI/UX polish layer (5 Dec): consistent sizes, touch targets, wrapping ================= */
+/* 1. One height for every text field and dropdown */
+input:not([type=checkbox]):not([type=radio]):not([type=file]):not([type=range]),select{min-height:44px;box-sizing:border-box}
+textarea{min-height:88px}
+select.st{min-height:36px;padding-block:0}
+/* 2. Touch screens (phones, iPads): every button at least 40px tall, icon buttons square */
+@media (max-width:1100px),(pointer:coarse){
+  button,.btn{min-height:44px}
+  button.sm,.btn.sm,button.ghost.sm{min-height:40px;padding-inline:14px}
+  select.st{min-height:40px}
+  .fucheck{min-width:40px;min-height:40px}
+  button.link{min-height:40px;padding-inline:4px}
+  .bcard .bt button,.acts2 button[aria-label],.dact button[aria-label]{min-width:40px;min-height:40px}
+}
+/* card arrow buttons stay small squares, never stretch */
+.bcard .bt{align-items:flex-start}
+.bcard .bt b{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.bcard .bt button{flex:0 0 auto!important;width:40px!important;min-width:40px;height:40px;min-height:40px;padding:0!important;display:inline-flex;align-items:center;justify-content:center}
+/* 3. Nothing smaller than 12px */
+.rush,small.rush,span.rush{font-size:12px;letter-spacing:.03em}
+.stack td::before,small.late,.late small{font-size:12px}
+/* 4. Action buttons wrap instead of running off the edge */
+.acts2{white-space:normal}
+td.acts2{display:table-cell}
+.acts2>*,.dact>*{margin:2px 0}
+.acts2{text-align:end}.acts2 button,.acts2 .btn{margin-inline-start:6px}
+.tbl,.tview{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* 5. Tablets: wide tables become cards, two per row */
+@media (min-width:601px) and (max-width:1100px){
+  table.stack thead{display:none}
+  table.stack,table.stack tbody{display:block}
+  table.stack tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:12px}
+  table.stack tr{display:grid;align-content:start;padding:10px 0;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:var(--sh)}
+  table.stack td{display:flow-root;border:0;padding:4px 14px;padding-inline-start:8.5em;text-align:start}
+  table.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+  table.stack td.num,table.stack td.acts2{text-align:start}
+  table.stack td:empty{display:none}
+  table.stack td.acts2{padding-inline-start:14px;padding-top:8px}
+  table.stack td.acts2::before{display:none}
+  table.stack td.acts2 button,table.stack td.acts2 .btn{margin:0 6px 6px 0}
+  .tview table.stack tbody{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* phones: action row in cards starts at the left edge and wraps */
+@media (max-width:600px){
+  table.stack td.acts2{padding-inline-start:16px;padding-top:8px}
+  table.stack td.acts2::before{display:none}
+  table.stack td.acts2 button,table.stack td.acts2 .btn{margin:0 6px 6px 0}
+  .kpi small{font-size:12.5px;line-height:1.3}
+}
+/* 6. Equal-height summary boxes with consistent inner spacing */
+.kpis{align-items:stretch}
+.kpi{display:flex;flex-direction:column;justify-content:space-between;gap:6px;min-height:88px}
+.kpi b{line-height:1.15;overflow-wrap:anywhere}
+@media (max-width:699px){.kpi{min-height:76px}}
+/* 7. Drawer and dialog headers: long names wrap neatly, buttons stay together */
+.drawer header{flex-wrap:wrap;row-gap:8px}
+.drawer header h2{min-width:0;overflow-wrap:anywhere}
+@media (max-width:600px){
+  .cpdrawer header h2{flex:1 1 100%;order:-1}
+  .cpdrawer header{justify-content:flex-start}
+  .cpdrawer header .ghost{margin-inline-start:auto}
+  .drawer footer{gap:8px}
+  .drawer footer>button{flex:1 1 auto}
+}
+/* 8. Consistent spacing between stacked form fields and button rows */
+.row,.acts{gap:10px;flex-wrap:wrap}
+fieldset{margin-top:18px}
+.fbody label{margin-bottom:0}
+/* keep the RTL layout mirrored for the action rows */
+[dir=rtl] table.stack td.acts2 button,[dir=rtl] table.stack td.acts2 .btn{margin:0 0 6px 6px}
+.cpdrawer header .btn,.cpdrawer header .btn.sm{min-height:40px}
+@media (max-width:1100px),(pointer:coarse){.chip button,#poLines [data-rm],.ghost.sm{min-width:40px;min-height:40px}}
+.fucheck{min-width:36px;min-height:36px}
+.oc-top small.late,.ctag,.lk,.navlabel{font-size:12px}
+@media (min-width:700px) and (max-width:1200px){.side nav a{font-size:12px}}
+@media (max-width:1100px),(pointer:coarse){.fucheck{min-width:40px;min-height:40px}button.ghost{min-width:40px;min-height:40px}}
+@media (max-width:1500px) and (min-width:1101px){.tview table th,.tview table td{padding-inline:9px}.tview .acts2 button{margin-inline-start:4px}}
+.cpstats>:last-child:nth-child(odd){grid-column:1/-1}
+@media (max-width:1360px){#v-orders .tview{display:none}#v-orders .ocards{display:grid}}
+@media (min-width:701px){#pipe.pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));overflow:visible}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -2071,7 +2152,10 @@ const AR={
 "Expenses (full list)":"المصروفات (القائمة الكاملة)",
 "Reports, profit and weekly summary":"التقارير والأرباح والملخص الأسبوعي",
 "What they can open":"ما يمكنهم فتحه",
-"Your account has no pages switched on yet. Ask an owner.":"لم يتم تفعيل أي صفحة لحسابك بعد. اطلب من أحد الملاك."
+"Your account has no pages switched on yet. Ask an owner.":"لم يتم تفعيل أي صفحة لحسابك بعد. اطلب من أحد الملاك.",
+"Materials in the shop, what is running low, and every change":"المواد في المحل، وما ينخفض منها، وكل تغيير",
+"Orders to suppliers, from sending to receiving the goods":"طلبات الموردين، من الإرسال حتى استلام البضاعة",
+"Who you buy from, how to reach them, and what you bought":"من تشتري منهم، وكيف تتواصل معهم، وماذا اشتريت"
 };
 
 let LANG=(()=>{try{return localStorage.getItem('awraaq-lang')==='ar'?'ar':'en'}catch{return 'en'}})();
